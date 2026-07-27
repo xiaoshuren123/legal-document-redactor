@@ -13,7 +13,7 @@ and export a controlled redacted copy before sharing documents with an LLM or an
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
 ![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
 
-[简体中文](README.md) · [Why this project](#why-this-project) · [Quick start](#quick-start) · [Report an issue](https://github.com/xiaoshuren123/legal-document-redactor/issues)
+[简体中文](README.md) · [Why this project](#why-this-project) · [Quick start](#quick-start) · [Synthetic dataset](#synthetic-dataset) · [Report an issue](https://github.com/xiaoshuren123/legal-document-redactor/issues)
 
 </div>
 
@@ -189,6 +189,20 @@ Start the desktop application:
 python run_gui.py
 ```
 
+## Synthetic dataset
+
+After installation, use the public [`datasets/synthetic-v1/`](datasets/synthetic-v1/) collection to try the full workflow without preparing a real contract or case file.
+
+- `documents/` contains eight downloadable UTF-8 TXT files covering Chinese contracts and litigation documents, multilingual text, Korean text, edge cases, and negative samples.
+- `annotations/ground_truth.jsonl` contains 19 partial character-level annotations for representative entities and false-positive boundaries.
+- `annotation.schema.json` defines each annotation record.
+- `manifest.json` records file size, line count, and SHA-256.
+- [`DATA_CARD.md`](datasets/synthetic-v1/DATA_CARD.md) documents provenance, release-time sanitization, intended uses, and limitations.
+
+Pick any file from [`documents/`](datasets/synthetic-v1/documents/) and open it in the application. External email domains were replaced with reserved domains, and the collection contains no intentionally gathered customer documents or real case materials.
+
+Version 1 is a **downloadable synthetic TXT collection**, not a complete accuracy benchmark. Its annotations cover only selected examples, and public samples can be used during development. Any future performance claim must therefore use a separate, unpublished evaluation set that was not used to tune the implementation.
+
 ## Security boundaries
 
 > [!IMPORTANT]
@@ -200,16 +214,34 @@ python run_gui.py
 - Natural aliases support only best-effort restoration; use marked aliases when strict restoration is required.
 - Do not disclose a vulnerability in a public issue. Follow [SECURITY.md](SECURITY.md).
 
-## Tests
+## Tests and validation
 
 ```powershell
 pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-The public suite currently contains 471 passing source-level tests covering multilingual rules, review decisions, location-based edits, strict TXT/DOCX/XLSX workflows, encrypted mappings, residual scans, read-back checks, restoration diagnostics, and known regressions.
+The public suite currently contains 471 passing source-level tests. It covers more than entity detection:
 
-All public samples are synthetic. Internal Office/PDF fixtures and historical datasets are not included.
+| Test layer | Main location | Focus |
+| --- | --- | --- |
+| Recognition and legal rules | [`tests/legal_rules/`](tests/legal_rules/), [`tests/test_recognizers_ip.py`](tests/test_recognizers_ip.py) | Multilingual rules, legal-role context, boundaries, and false positives |
+| File workflows | [`tests/formats/`](tests/formats/) | TXT, DOCX, and XLSX masking, restoration, preflight, read-back, and structure checks |
+| Security boundaries | [`tests/security/`](tests/security/) | Encrypted mappings, wrong passwords, tamper detection, and offline boundaries |
+| Human review and GUI | [`tests/gui/`](tests/gui/), [`tests/regression/test_review_location_slice.py`](tests/regression/test_review_location_slice.py) | Candidate decisions, manual additions, boundary edits, location-based replacement, and GUI flows |
+| Regression and generalization | [`tests/regression/`](tests/regression/), [`tests/holdout/`](tests/holdout/) | Fixed defects, similar expressions, negative samples, and resistance to hard-coded examples |
+
+These tests act as both regression protection and executable behavior documentation. `471 passed` means that the current code passed the declared scenarios; it is not a claim of production precision, recall, or zero missed entities.
+
+### How tests and the dataset differ
+
+| Location | Primary audience | Form | Purpose |
+| --- | --- | --- | --- |
+| [`tests/`](tests/) | Developers and contributors | pytest code, embedded synthetic cases, and temporary documents generated at runtime | Detect behavioral regressions after code changes |
+| [`datasets/synthetic-v1/`](datasets/synthetic-v1/) | Users, researchers, and contributors | Downloadable TXT documents, partial JSONL annotations, a schema, and a data card | Manual trials, issue reproduction, and public collaboration |
+| Independent evaluation set | Maintainers | Unpublished, development-independent safety cases | Detect overfitting and support future performance reporting |
+
+The public dataset excludes pytest artifacts, mappings, internal Office/PDF fixtures, and historical business data. Because `tests/holdout/` is visible to everyone, it is a public generalization and regression check rather than a confidential blind evaluation.
 
 ## Roadmap
 
@@ -217,6 +249,8 @@ All public samples are synthetic. Internal Office/PDF fixtures and historical da
 - [ ] Add GitHub Actions and a dynamic test badge
 - [ ] Improve the English, Japanese, and Korean UI experience
 - [ ] Add jurisdiction-specific legal rules and evaluation sets
+- [x] Publish a v1 TXT synthetic collection with a schema, manifest, and data card
+- [ ] Add DOCX, XLSX, and PDF synthetic samples and establish an independent evaluation set
 - [ ] Add batch processing and richer audit records
 - [ ] Evaluate OCR only with explicit security boundaries
 
