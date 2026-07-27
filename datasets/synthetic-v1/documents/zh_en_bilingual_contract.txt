@@ -1,0 +1,412 @@
+CONTRACT FOR JOINT VENTURE TECHNOLOGY DEVELOPMENT AND COMMERCIALIZATION
+合资技术开发与商业化合同
+合同编号/Contract No.: JV-2024-SH-INTL-0892
+
+DATE OF SIGNING/签署日期：2024年3月15日
+PLACE OF SIGNING/签署地点：中国上海市
+
+====================================================================
+PARTY A / 甲方
+====================================================================
+
+Party Name (English): Pacific Horizon Holdings Corporation
+甲方名称（英文）：Pacific Horizon Holdings Corporation
+
+Party Name (Chinese): 上海浩远科技集团股份有限公司
+甲方名称（中文）：上海浩远科技集团股份有限公司
+
+Registered Address/注册地址：上海市浦东新区陆家嘴金融贸易区世纪大道1088号汇丰大厦北座38楼3801室
+Registered Address (English): 38th Floor, Suite 3801, North Tower, HSBC Building, 1088 Century Avenue, Lujiazui Financial Trade Zone, Pudong New Area, Shanghai 200120, P.R. China
+
+Unified Social Credit Code/统一社会信用代码：91310115MA1HABL2XK
+
+Legal Representative/法定代表人：陈伟明（Chen Weiming）
+ID Number/身份证号：310115198203156718
+Passport No./护照号码：E12345678
+
+Authorized Representative/授权代表：林晓婷（Lin Xiaoting）
+Phone/手机号：13817654321
+Email/邮箱：weiming.chen@example.com
+Alternative Email/备用邮箱：xiaoting.lin@example.com
+
+Contact Person/联系人：张建国（Zhang Jianguo）
+Contact Phone/联系电话：021-58761234
+Contact Email/联系邮箱：jianguo.zhang@example.com
+
+Designated Bank/开户银行：中国银行上海浦东分行营业部（Bank of China, Shanghai Pudong Branch）
+Bank Account/银行账号：6228480001234567890
+SWIFT Code/SWIFT代码：BKCHCNBJ300
+
+Tax Registration No./纳税人识别号：91310115MA1HABL2XK
+
+====================================================================
+PARTY B / 乙方
+====================================================================
+
+Party Name (English): QuantumLeap Solutions Inc.
+乙方名称（英文）：QuantumLeap Solutions Inc.
+
+Party Name (Chinese): 北京量子跃迁数据科技有限公司
+乙方名称（中文）：北京量子跃迁数据科技有限公司
+
+Registered Address/注册地址：北京市海淀区中关村大街27号中关村国际创新大厦12层1201-1205室
+Registered Address (English): Floors 12 (Rooms 1201-1205), Zhongguancun International Innovation Tower, No. 27 Zhongguancun Street, Haidian District, Beijing 100080, P.R. China
+
+Unified Social Credit Code/统一社会信用代码：91110108MA01CD3EFX
+
+Legal Representative/法定代表人：Michael J. Thompson
+US SSN/美国社保号：123-45-6789
+Passport No./护照号码：H87654321
+
+Authorized Representative/授权代表：刘思远（Liu Siyuan）
+ID Number/身份证号：110108199507234521
+Phone/手机号：13912345678
+Email/邮箱：michael.thompson@example.com
+Alternative Email/备用邮箱：siyuan.liu@example.com
+
+Contact Person/联系人：王美玲（Wang Meiling）
+Contact Phone/联系电话：010-82654321
+Contact Email/联系邮箱：meiling.wang@example.com
+
+Designated Bank/开户银行：中国工商银行北京中关村支行（ICBC, Beijing Zhongguancun Sub-branch）
+Bank Account/银行账号：6222020200112345678
+SWIFT Code/SWIFT代码：ICBKCNBJ
+
+Tax Registration No./纳税人识别号：91110108MA01CD3EFX
+
+====================================================================
+PARTY C (Technology Provider) / 丙方（技术提供方）
+====================================================================
+
+Party Name (English): Tokyo Quantum Computing Research Institute Co., Ltd.
+丙方名称（英文）：Tokyo Quantum Computing Research Institute Co., Ltd.
+
+Party Name (Chinese): 东京量子计算研究院株式会社
+丙方名称（中文）：东京量子计算研究院株式会社
+
+Registered Address/注册地址：日本東京都千代田区丸の内1-6-1日本生命丸の内ビル15階
+Registered Address (English): 15th Floor, Nippon Life Marunouchi Building, 1-6-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005, Japan
+
+Legal Representative/法定代表人：田中太郎（Tanaka Taro）
+Phone/手机号：090-1234-5678
+Email/邮箱：tanaka@example.com
+Alternative Email/备用邮箱：info@example.com
+
+Contact Person/联系人：佐藤花子（Sato Hanako）
+Contact Phone/联系电话：03-5220-1234
+Contact Email/联系邮箱：sato.hanako@example.com
+
+Designated Bank/开户银行：三菱UFJ銀行東京本店
+Bank Account/银行账号：0012-3456-7890-1234
+
+====================================================================
+PARTY D (Investment Advisor) / 丁方（投资顾问）
+====================================================================
+
+Party Name (English): Seoul Global Partners LLP
+丁方名称（英文）：Seoul Global Partners LLP
+
+Party Name (Chinese): 首尔全球合伙人有限合伙企业
+丁方名称（中文）：首尔全球合伙人有限合伙企业
+
+Registered Address/注册地址：서울특별시 강남구 삼성로 100, 서울 06084 대한민국
+Registered Address (English): 100 Samsung-ro, Gangnam-gu, Seoul 06084, Republic of Korea
+
+Representative/代表人：김민수（Kim Minsu）
+Phone/手机号：010-9876-5432
+Email/邮箱：kim.minsu@example.com
+Alternative Email/备用邮箱：global@example.com
+
+Contact Person/联系人：이지영（Lee Jiyoung）
+Contact Phone/联系电话：02-2055-1234
+Contact Email/联系邮箱：jiyoung.lee@example.com
+
+====================================================================
+REPRESENTATIONS AND WARRANTIES / 声明与保证
+====================================================================
+
+ARTICLE 1 / 第一条 SCOPE AND PURPOSE / 合同目的与范围
+
+1.1 甲方、乙方、丙方及丁方（以下合称"各方"， individually referred to as a "Party" and collectively as the "Parties"）根据中华人民共和国法律及适用之国际商事惯例，就联合开发量子计算云平台项目（the "Quantum Cloud Platform Project" or "本项目"），经友好协商，达成如下协议。
+
+1.2 本合同之目的为：各方共同出资、共同研发、共享知识产权、共同运营量子计算云平台，并将其商业化推广至全球市场。项目总预算/Total Budget：人民币壹亿贰仟万元整（RMB 120,000,000），约合美金壹仟陆佰伍拾万元（approx. USD 16,500,000），其中甲方出资人民币伍仟万元（RMB 50,000,000），占总投资的41.67%；乙方出资人民币叁仟万元（RMB 30,000,000），占25%；丙方以技术入股，经评估价值人民币贰仟伍佰万元（RMB 25,000,000），占20.83%；丁方出资人民币壹仟伍佰万元（RMB 15,000,000），占12.5%。
+
+1.3 The Joint Venture Company (合资公司) shall be registered in Shanghai Pudong New Area with registered capital of 人民币壹亿元整（RMB 100,000,000）. The legal representative of the Joint Venture Company shall be appointed by Party A (甲方), specifically 陈伟明（Chen Weiming）or his designated successor. 乙方 shall appoint 刘思远（Liu Siyuan）as the Deputy General Manager (副总经理).
+
+1.4 PROJECT MILESTONES / 项目里程碑
+
+Phase 1 / 阶段一：Quantum Algorithm Research & Development (量子算法研发)
+- Duration/期间：12个月（2024年4月1日至2025年3月31日）
+- Budget/预算：人民币叁仟万元整（RMB 30,000,000）
+- Deliverables/交付物：核心量子算法模块、技术白皮书、专利申请文件
+- Payment/付款：甲方支付人民币壹仟伍佰万元（RMB 15,000,000）至乙方账户（6222020200112345678，中国工商银行北京中关村支行）
+- Responsible Person/负责人：丙方の代表取締役 田中太郎（Tanaka Taro）
+
+Phase 2 / 阶段二：Platform Architecture & Infrastructure (平台架构与基础设施)
+- Duration/期间：8个月（2025年4月1日至2025年11月30日）
+- Budget/预算：人民币肆仟万元整（RMB 40,000,000）
+- Deliverables/交付物：云平台架构设计、数据中心部署、安全审计报告
+- Payment/付款：甲方支付人民币贰仟万元（RMB 20,000,000），乙方支付人民币贰仟万元（RMB 20,000,000）
+- Responsible Person/负责人：乙方的首席技术官 Michael J. Thompson，联系人邮箱 michael.thompson@example.com
+
+Phase 3 / 阶段三：Commercial Launch & Operations (商业化运营)
+- Duration/期间：持续运营（2025年12月1日起）
+- Budget/预算：人民币伍仟万元整（RMB 50,000,000）
+- Deliverables/交付物：商业化平台上线、首批客户签约、运营报告
+- Payment/付款：丁方首期投入人民币壹仟万元（RMB 10,000,000），剩余伍佰万元（RMB 5,000,000）于平台上线后支付至账户 6228480001234567890（中国银行上海浦东分行营业部）
+
+1.5 Each Party represents and warrants that:
+各方向对方作出如下声明与保证：
+(a) It is duly organized and validly existing under the laws of its jurisdiction of incorporation/它是根据其注册地法律合法组织并有效存续的；
+(b) It has full power and authority to enter into this Agreement/它拥有签订本合同的完全权力和授权；
+(c) The execution of this Agreement does not violate any existing contractual obligation/签署本合同不违反任何现有合同义务。
+
+Party A's representative 陈伟明（Chen Weiming）, holding ID card number 310115198203156718, hereby confirms the above representations. Party B's authorized representative 刘思远（Liu Siyuan）, ID card 110108199507234521, and CEO Michael J. Thompson, SSN 123-45-6789, jointly confirm the same.
+
+====================================================================
+ARTICLE 2 / 第二条 TECHNOLOGY AND INTELLECTUAL PROPERTY / 技术与知识产权
+====================================================================
+
+2.1 丙方（Tokyo Quantum Computing Research Institute Co., Ltd.）shall provide the core quantum computing algorithms and related intellectual property, including but not limited to:
+丙方应提供核心量子计算算法及相关知识产权，包括但不限于：
+
+(i) Quantum Error Correction Algorithm (量子纠错算法) - Patent Application No. JP2024-001234
+(ii) Hybrid Quantum-Classical Computing Framework (量子-经典混合计算框架) - Patent No. JP7234567
+(iii) Quantum Machine Learning Module (量子机器学习模块) - Patent Application No. PCT/JP2024/000567
+
+丙方の代表取締役 田中太郎（Tanaka Taro）shall ensure that all patents are properly licensed to the Joint Venture Company. The licensing fee for Phase 1 shall be included in the technology equity contribution valued at RMB 25,000,000 (人民币贰仟伍佰万元整).
+
+2.2 乙方（QuantumLeap Solutions Inc. / 北京量子跃迁数据科技有限公司）shall be responsible for platform development, including:
+乙方负责平台开发，包括：
+
+(i) Cloud-native architecture design (云原生架构设计)
+(ii) API development and documentation (API开发与文档编写)
+(iii) Security protocols implementation (安全协议实现)
+
+乙方のCTO Michael J. Thompson (Email: michael.thompson@example.com) shall oversee all technical development. 乙方法定代表人 shall be 王美玲（Wang Meiling）, who can be reached at 010-82654321 or meiling.wang@example.com for day-to-day operational matters.
+
+2.3 Background IP / 背景知识产权
+- 甲方's existing patents and trade secrets related to financial quantum computing applications shall remain the property of Party A.
+- 乙方's existing software codebase and algorithms shall remain the property of Party B.
+- 丙方's quantum computing patents (listed in Exhibit A) shall remain the property of Party C but be exclusively licensed to the Joint Venture.
+- Any Foreground IP (前景知识产权) developed during the project shall be jointly owned by all Parties in proportion to their contribution percentages.
+
+====================================================================
+ARTICLE 3 / 第三条 FINANCIAL ARRANGEMENTS / 财务安排
+====================================================================
+
+3.1 总投资金额 / Total Investment Amount
+本项目的总投资金额为人民币壹亿贰仟万元整（RMB 120,000,000），各方出资如下：
+
+| Party / 方 | 出资形式 / Form of Contribution | 金额 / Amount (RMB) | 占比 / % | 银行账号 / Bank Account |
+|-----------|-------------------------------|---------------------|--------|---------------------|
+| 甲方 (Party A) | Cash / 现金 | 50,000,000 | 41.67% | 6228480001234567890 |
+| 乙方 (Party B) | Cash / 现金 | 30,000,000 | 25.00% | 6222020200112345678 |
+| 丙方 (Party C) | Technology / 技术 | 25,000,000 | 20.83% | 0012-3456-7890-1234 |
+| 丁方 (Party D) | Cash / 现金 | 15,000,000 | 12.50% | N/A |
+
+3.2 Payment Schedule / 付款进度
+(a) 甲方于合同签署后30日内支付首期款项人民币贰仟伍佰万元（RMB 25,000,000）至合资公司账户。
+(b) 甲方于Phase 1启动时支付人民币壹仟伍佰万元（RMB 15,000,000）至乙方指定账户 6222020200112345678（开户行：中国工商银行北京中关村支行）。
+(c) 甲方于Phase 2完成时支付剩余人民币壹仟万元（RMB 10,000,000）至同一账户。
+(d) 乙方于Phase 2启动时支付人民币贰仟万元（RMB 20,000,000）至合资公司账户。
+(e) 丁方于2025年1月15日前支付人民币壹仟万元（RMB 10,000,000），剩余人民币伍佰万元（RMB 5,000,000）于2025年12月31日前支付完毕。
+(f) 丁方の連絡担当者 이지영（Lee Jiyoung, Email: jiyoung.lee@example.com) 负责协调丁方的付款事宜。
+
+3.3 违约金 / Liquidated Damages
+Any Party that fails to make its capital contribution within the specified timeline shall be subject to a late payment penalty of 0.05% per day of the overdue amount. 任何未在规定期限内缴纳出资的一方，应按逾期金额每日0.05%的标准支付违约金。最大违约金/Maximum penalty：合同总额的15% / 15% of the Total Contract Amount (人民币壹仟捌佰万元整 / RMB 18,000,000).
+
+3.4 Revenue Sharing / 收益分配
+After the Joint Venture Company achieves profitability, net profits shall be distributed quarterly in proportion to each Party's equity interest. 乙方 shall be entitled to 25% of net profits. 丁方の代表人 김민수（Kim Minsu）shall receive quarterly financial reports at kim.minsu@example.com.
+
+====================================================================
+ARTICLE 4 / 第四条 CONFIDENTIALITY / 保密条款
+====================================================================
+
+4.1 各方确认，在本项目执行过程中，各方将接触到对方的商业秘密、技术秘密及其他保密信息。各方向对方承担以下保密义务：
+
+4.2 Confidential Information (保密信息) includes but is not limited to:
+(a) Technical specifications, algorithms, source code, and architecture documents
+(b) Financial data, investment terms, valuation methodologies
+(c) Customer lists, pricing strategies, marketing plans
+(d) Personal information of employees and representatives, including:
+   - 陈伟明（Chen Weiming）, ID: 310115198203156718, Phone: 13817654321
+   - 林晓婷（Lin Xiaoting）, Phone: 13817651234, Email: xiaoting.lin@example.com
+   - 刘思远（Liu Siyuan）, ID: 110108199507234521, Phone: 13912345678
+   - Michael J. Thompson, SSN: 123-45-6789, Email: michael.thompson@example.com
+   - 田中太郎（Tanaka Taro）, Phone: 090-1234-5678, Email: tanaka@example.com
+   - 佐藤花子（Sato Hanako）, Phone: 03-5220-1234
+   - 김민수（Kim Minsu）, Phone: 010-9876-5432, Email: kim.minsu@example.com
+   - 이지영（Lee Jiyoung）, Phone: 02-2055-1234
+(e) Bank account information and payment details
+
+4.3 The confidentiality obligation shall survive for a period of five (5) years after the termination or expiration of this Agreement. 保密义务在本合同终止或期满后五年内持续有效。
+
+====================================================================
+ARTICLE 5 / 第五条 DISPUTE RESOLUTION / 争议解决
+====================================================================
+
+5.1 Any dispute arising out of or in connection with this Agreement shall be resolved through friendly consultation. 因本合同引起的或与本合同有关的任何争议，应通过友好协商解决。
+
+5.2 If the dispute cannot be resolved through consultation within 60 days, either Party may submit the dispute to:
+(a) Shanghai International Arbitration Center (上海国际仲裁中心 / SHIAC), Shanghai, P.R. China; or
+(b) Singapore International Arbitration Centre (SIAC), Singapore; or
+(c) JAMS International, San Francisco, California, USA.
+
+5.3 The arbitration shall be conducted in English and Chinese (bilingual proceedings). 仲裁应以英文和中文双语进行。The language of the arbitral award shall be in both English and Chinese. 裁决书应以英文和中文作出。
+
+5.4 本合同的准据法为中华人民共和国法律。This Agreement shall be governed by and construed in accordance with the laws of the People's Republic of China, without regard to its conflict of law principles.
+
+====================================================================
+ARTICLE 6 / 第六条 ADDITIONAL PROVISIONS / 其他条款
+====================================================================
+
+6.1 Notices / 通知
+All notices under this Agreement shall be in writing and delivered to the following addresses:
+本合同项下的所有通知均应以书面形式并送达以下地址：
+
+To Party A / 致甲方：
+地址：上海市浦东新区陆家嘴金融贸易区世纪大道1088号汇丰大厦北座38楼3801室
+Attn: 陈伟明（Chen Weiming）
+Email: weiming.chen@example.com
+Phone: 13817654321
+
+To Party B / 致乙方：
+Address: Floors 12 (Rooms 1201-1205), Zhongguancun International Innovation Tower, No. 27 Zhongguancun Street, Haidian District, Beijing 100080, P.R. China
+地址：北京市海淀区中关村大街27号中关村国际创新大厦12层1201-1205室
+Attn: 刘思远（Liu Siyuan）& Michael J. Thompson
+Email: siyuan.liu@example.com; michael.thompson@example.com
+Phone: 13912345678
+
+To Party C / 致丙方：
+Address: 15th Floor, Nippon Life Marunouchi Building, 1-6-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005, Japan
+地址：日本東京都千代田区丸の内1-6-1日本生命丸の内ビル15階
+Attn: 田中太郎（Tanaka Taro）
+Email: tanaka@example.com
+Phone: 090-1234-5678
+
+To Party D / 致丁方：
+Address: 100 Samsung-ro, Gangnam-gu, Seoul 06084, Republic of Korea
+地址：서울특별시 강남구 삼성로 100, 서울 06084 대한민국
+Attn: 김민수（Kim Minsu）
+Email: kim.minsu@example.com
+Phone: 010-9876-5432
+
+6.2 Entire Agreement / 完整协议
+This Agreement constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior agreements, understandings, negotiations and discussions, whether oral or written. 本合同构成本协议各方之间关于本合同标的的完整协议，取代各方此前就本合同标的事项所达成的所有协议、谅解、谈判和讨论，无论口头或书面。
+
+6.3 Amendments / 修改
+No amendment to this Agreement shall be effective unless it is in writing and signed by the authorized representatives of all Parties. 对本合同的任何修改，除非以书面形式作出并经各方授权代表签字，否则不产生效力。
+
+6.4 Governing Language / 准据语言
+This Agreement is executed in both English and Chinese. In the event of any discrepancy between the two language versions, the Chinese version shall prevail. 本合同以中英文两种文字签署。如中英文版本存在任何不一致之处，以中文版本为准。
+
+====================================================================
+SIGNATURE PAGE / 签署页
+====================================================================
+
+IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.
+兹证明，各方已于文首所载日期签署本合同。
+
+FOR AND ON BEHALF OF PARTY A / 甲方：
+公司名称：上海浩远科技集团股份有限公司
+Company: Pacific Horizon Holdings Corporation
+法定代表人/Authorized Signatory：陈伟明（Chen Weiming）
+Date: March 15, 2024 / 2024年3月15日
+地址：上海市浦东新区陆家嘴金融贸易区世纪大道1088号汇丰大厦北座38楼3801室
+
+FOR AND ON BEHALF OF PARTY B / 乙方：
+公司名称：北京量子跃迁数据科技有限公司
+Company: QuantumLeap Solutions Inc.
+法定代表人/Authorized Signatory：刘思远（Liu Siyuan）
+CEO: Michael J. Thompson
+Date: March 15, 2024 / 2024年3月15日
+地址：北京市海淀区中关村大街27号中关村国际创新大厦12层1201-1205室
+
+FOR AND ON BEHALF OF PARTY C / 丙方：
+公司名称：东京量子计算研究院株式会社
+Company: Tokyo Quantum Computing Research Institute Co., Ltd.
+代表取締役/President：田中太郎（Tanaka Taro）
+Date: March 15, 2024 / 2024年3月15日
+地址：日本東京都千代田区丸の内1-6-1日本生命丸の内ビル15階
+
+FOR AND ON BEHALF OF PARTY D / 丁方：
+公司名称：首尔全球合伙人有限合伙企业
+Company: Seoul Global Partners LLP
+代表人/Managing Partner：김민수（Kim Minsu）
+Date: March 15, 2024 / 2024年3月15日
+地址：서울특별시 강남구 삼성로 100, 서울 06084 대한민국
+
+====================================================================
+EXHIBIT A / 附件A：丙方专利清单 / Patent List of Party C
+====================================================================
+
+1. JP2024-001234: Quantum Error Correction for Noisy Intermediate-Scale Quantum Processors
+   发明人/Inventor: 田中太郎（Tanaka Taro）, 鈴木一郎（Suzuki Ichiro）
+   登记日/Filing Date: 2024-01-15
+   联系人/Contact: 佐藤花子（Sato Hanako）, sato.hanako@example.com
+
+2. JP7234567: Hybrid Quantum-Classical Optimization Method
+   发明人/Inventor: 山田健太（Yamada Kenta）, 田中太郎（Tanaka Taro）
+   授权日/Grant Date: 2023-06-20
+   联系人/Contact: info@example.com, Phone: 03-5220-1234
+
+3. PCT/JP2024/000567: Scalable Quantum Machine Learning Architecture
+   发明人/Inventor: 田中太郎（Tanaka Taro）, 高橋美咲（Takahashi Misaki）
+   登记日/Filing Date: 2024-02-28
+   联系人/Contact: tanaka@example.com, Phone: 090-1234-5678
+
+4. US Patent Application 17/XXX,XXX: Variational Quantum Eigensolver with Error Mitigation
+   发明人/Inventor: Michael J. Thompson, 刘思远（Liu Siyuan）, 田中太郎（Tanaka Taro）
+   登记日/Filing Date: 2024-03-01
+   联系人/Contact: michael.thompson@example.com
+
+====================================================================
+EXHIBIT B / 附件B：付款计划表 / Payment Schedule
+====================================================================
+
+| Milestone / 里程碑 | Due Date / 到期日 | Payer / 付款方 | Amount (RMB) / 金额 | Payee Account / 收款账户 |
+|---|---|---|---|---|
+| 签署押金 / Signing Deposit | 2024-04-15 | 甲方 (Party A) | 25,000,000 | 6228480001234567890 |
+| Phase 1 启动 / Phase 1 Kickoff | 2024-05-01 | 甲方 (Party A) | 15,000,000 | 6222020200112345678 |
+| Phase 2 启动 / Phase 2 Kickoff | 2025-04-01 | 甲方 (Party A) | 10,000,000 | 6222020200112345678 |
+| Phase 2 开发 / Phase 2 Dev | 2025-05-01 | 乙方 (Party B) | 20,000,000 | 6228480001234567890 |
+| 丁方首期 / Party D Installment 1 | 2025-01-15 | 丁方 (Party D) | 10,000,000 | 6228480001234567890 |
+| 丁方尾款 / Party D Installment 2 | 2025-12-31 | 丁方 (Party D) | 5,000,000 | 6228480001234567890 |
+
+Bank Account Details / 账户详情：
+- 甲方账户: 中国银行上海浦东分行营业部, Account: 6228480001234567890, SWIFT: BKCHCNBJ300
+- 乙方账户: 中国工商银行北京中关村支行, Account: 6222020200112345678, SWIFT: ICBKCNBJ
+
+Contact for payment inquiries / 付款查询联系人:
+- 甲方: 张建国（Zhang Jianguo）, Phone: 021-58761234, Email: jianguo.zhang@example.com
+- 乙方: 王美玲（Wang Meiling）, Phone: 010-82654321, Email: meiling.wang@example.com
+- 丁方: 이지영（Lee Jiyoung）, Phone: 02-2055-1234, Email: jiyoung.lee@example.com
+
+====================================================================
+EXHIBIT C / 附件C：合规联系信息 / Compliance Contact Information
+====================================================================
+
+Data Protection Officer / 数据保护官：陈伟明（Chen Weiming）
+DPO Email: dpo@example.com
+DPO Phone: 13817654321
+
+Anti-Money Laundering Compliance Officer / 反洗钱合规官：林晓婷（Lin Xiaoting）
+AML Email: aml-compliance@example.com
+AML Phone: 13817651234
+
+Export Control Officer / 出口管制官：Michael J. Thompson
+EC Email: export.control@example.com
+EC Phone: +1-415-555-0199
+
+Japan Compliance / 日本合规负责人：佐藤花子（Sato Hanako）
+JP Email: compliance@example.com
+JP Phone: 03-5220-1234
+
+Korea Compliance / 韩国合规负责人：이지영（Lee Jiyoung）
+KR Email: compliance.kr@example.com
+KR Phone: 02-2055-1234
+
+====================================================================
+END OF CONTRACT / 合同正文结束
+====================================================================
