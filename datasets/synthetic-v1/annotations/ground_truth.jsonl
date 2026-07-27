@@ -1,0 +1,19 @@
+{"schema_version":"1.0","case_id":"edge-person-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"PERSON","text":"张三丰","start":577,"end":580,"note":"法定代表人"}
+{"schema_version":"1.0","case_id":"edge-person-002","document":"edge_cases_stress.txt","expectation":"sensitive","category":"PERSON","text":"李四光","start":624,"end":627,"note":"负责人"}
+{"schema_version":"1.0","case_id":"edge-person-003","document":"edge_cases_stress.txt","expectation":"sensitive","category":"PERSON","text":"王小明","start":672,"end":675,"note":"委托代理人"}
+{"schema_version":"1.0","case_id":"edge-id-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"ID_CARD","text":"320106198512234519","start":633,"end":651,"note":"合成身份证字段；脱敏策略保守识别"}
+{"schema_version":"1.0","case_id":"edge-phone-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"PHONE","text":"13912345678","start":707,"end":718,"note":"联系方式"}
+{"schema_version":"1.0","case_id":"edge-bank-name-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"BANK_NAME","text":"中国工商银行北京中关村支行","start":741,"end":754,"note":"开户行"}
+{"schema_version":"1.0","case_id":"edge-bank-card-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"BANK_CARD","text":"6222020200112345678","start":760,"end":779,"note":"银行账号"}
+{"schema_version":"1.0","case_id":"edge-email-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"EMAIL","text":"zhangsan+tag@example.com","start":2207,"end":2231,"note":"带子地址邮箱"}
+{"schema_version":"1.0","case_id":"edge-uscc-001","document":"edge_cases_stress.txt","expectation":"sensitive","category":"USCC","text":"91310115MA1HABL2XK","start":2067,"end":2085,"note":"统一社会信用代码"}
+{"schema_version":"1.0","case_id":"negative-placeholder-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"PERSON","text":"甲方","start":432,"end":434,"note":"合同角色占位词"}
+{"schema_version":"1.0","case_id":"negative-company-fragment-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"COMPANY","text":"支付全部","start":1989,"end":1993,"note":"普通合同动词短语"}
+{"schema_version":"1.0","case_id":"negative-address-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"ADDRESS","text":"根据工商登记信息","start":2485,"end":2493,"note":"地址占位说明"}
+{"schema_version":"1.0","case_id":"negative-address-002","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"ADDRESS","text":"以书面通知为准","start":2499,"end":2506,"note":"送达地址占位说明"}
+{"schema_version":"1.0","case_id":"negative-address-003","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"ADDRESS","text":"中国境内","start":2545,"end":2549,"note":"非具体地址"}
+{"schema_version":"1.0","case_id":"negative-company-heading-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"COMPANY","text":"Potentially Misidentified Company","start":1857,"end":1890,"note":"英文测试章节标题"}
+{"schema_version":"1.0","case_id":"negative-id-shape-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"ID_CARD","text":"210101202403156718","start":4342,"end":4360,"note":"合法外形但语义为普通数字；报告误报但暂不硬过滤"}
+{"schema_version":"1.0","case_id":"negative-contract-001","document":"negative_false_positive.txt","expectation":"sensitive","category":"CONTRACT_NO","text":"HT-2024-XXX-001","start":723,"end":738,"note":"合同编号属于当前脱敏范围"}
+{"schema_version":"1.0","case_id":"negative-bank-shape-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"BANK_CARD","text":"1234567890123456","start":4571,"end":4587,"note":"16位普通订单号"}
+{"schema_version":"1.0","case_id":"negative-history-person-001","document":"negative_false_positive.txt","expectation":"non_sensitive","category":"PERSON","text":"诸葛亮","start":2951,"end":2954,"note":"历史人物引用"}
