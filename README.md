@@ -99,4 +99,3 @@ Licensed under the [Apache License 2.0](LICENSE).
 Legal Document Redactor is an offline-first desktop tool for review-driven, reversible redaction of legal documents. It combines deterministic rules, Microsoft Presidio, and spaCy, and supports Chinese, English, Japanese, and Korean text.
 
 The project is an early release. Automated detection can produce false positives and false negatives. Human review is mandatory before relying on or sharing any output.
-

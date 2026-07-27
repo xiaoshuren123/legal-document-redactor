@@ -1,0 +1,42 @@
+# 脱敏工具依赖清单
+# 安装：pip install -r requirements.txt
+
+# GUI 框架
+PySide6>=6.5.0
+
+# 文件格式处理
+python-docx>=1.0.0      # Word (.docx)
+openpyxl>=3.1.0          # Excel (.xlsx)
+python-pptx>=0.6.21      # PowerPoint (.pptx)
+pdfplumber>=0.11.0       # PDF 读取
+fpdf2>=2.7.0             # PDF 生成（含中文字体支持）
+pywin32>=306; sys_platform == "win32"  # DOC本地Word COM转换
+psutil>=5.9.0            # DOC转换前后的Word进程安全门禁
+
+# 中文 NLP（地址识别辅助）
+jieba>=0.42            # 中文分词
+
+# NER 识别引擎（多语种实体识别，严格识别管线依赖）
+# 注意：presidio-analyzer 在某些 Python/平台组合下会拉起额外依赖
+#       (如 spacy、regex、phonenumbers)，这里显式声明 spacy 以锁定版本。
+spacy>=3.8.0              # 多语种 NLP 底座
+presidio-analyzer>=2.2.360   # 微软 Presidio 分析器（NER 调度）
+presidio-anonymizer>=2.2.360 # Presidio 匿名化器（严格还原链路使用）
+
+# 加密
+cryptography>=41.0.0     # AES 加密映射表
+
+# ============================================================
+# spaCy 语言模型（不能用 pip install，必须用 spacy download 安装）
+# ============================================================
+# 以下四个模型是严格识别管线（src/strict_recognition.py + src/presidio_engine.py）
+# 必需的，新机器部署后请逐一执行：
+#
+#   python -m spacy download en_core_web_sm
+#   python -m spacy download zh_core_web_sm
+#   python -m spacy download ja_core_news_sm
+#   python -m spacy download ko_core_news_sm
+#
+# 模型列表与 脱敏工具.spec (PyInstaller collect_data_files) 保持一致，
+# 修改其中一处时请同步另一处。
+

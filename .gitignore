@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build and packaging output
+build/
+dist/
+*.spec.bak
+*.manifest
+
+# IDE and operating system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+_pytest_tmp_*/
+
+# Sensitive mappings and user output
+*.enc
+*.mapping.enc
+*.映射表.enc
+/samples/
+/exports/
+/output/
+
+# User documents are excluded by default.
+*.doc
+*.docx
+*.xlsx
+*.pptx
+*.pdf
+
+# Generated test artifacts
+/test/_artifacts/
+/tests/samples_output/
