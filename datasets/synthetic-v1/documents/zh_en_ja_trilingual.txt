@@ -1,0 +1,215 @@
+TERTIARY LANGUAGE MIXED DOCUMENT
+三语混合法律文书
+
+本文件包含中英日三语混合的法律文书场景，用于测试脱敏工具在多语言交替文本中的识别能力。
+
+============================================================
+SCENARIO 1: 中日合资合同 / China-Japan Joint Venture Contract
+============================================================
+
+合资公司設立合意書 / 合资公司设立协议书
+
+本合意書は、以下の当事者間で締結される。
+本协议由以下各方签订。
+
+甲方（中国侧/China Party）:
+公司名：北京星河科技股份有限公司（Beijing Xinghe Technology Co., Ltd.）
+统一社会信用代码：91110108MA01AB9X0K
+法定代表人：张明远（Zhang Mingyuan）
+身份证号：110101199001011234
+联系地址：北京市海淀区中关村大街27号星河科技大厦
+联系电话：010-82654321
+手机号码：13812345678
+电子邮箱：zhang@example.com
+开户银行：中国工商银行北京中关村支行
+银行账号：6222020200112345678
+
+乙方（日本侧/Japan Party）:
+会社名：東京テクノロジー株式会社（Tokyo Technology Co., Ltd.）
+代表取締役：田中太郎（Tanaka Taro）
+連絡先メール：tanaka@example.com
+電話番号：03-1234-5678
+携帯電話：090-1234-5678
+住所：東京都千代田区丸の内1-6-1
+振込先口座：みずほ銀行東京支店、口座番号0012-3456-7890
+
+====================================================
+合弁会社の基本情報 / 合资公司基本信息
+====================================================
+
+1. 会社名 / 公司名称：北京東星科技開発有限公司（Beijing Dongxing Technology Development Co., Ltd.）
+2. 所在地 / 注册地址：北京市朝阳区建国路88号SOHO现代城A座2201室
+3. 登記資本金 / 注册资本：人民币壹仟万元整（RMB 10,000,000）
+4. 出資比率 / 出资比例：
+   - 甲方 60%（人民币陆佰万元整 / RMB 6,000,000）
+   - 乙方 40%（美金捌拾万元整，约合人民币肆佰万元 / approx. USD 800,000 ≈ RMB 4,000,000）
+5. 業務内容 / 经营范围：量子計算アルゴリズムの研究開発及び商用化（量子计算算法研发与商业化）
+
+====================================================
+資金計画 / 资金计划
+====================================================
+
+第1期（Phase 1）：基础研究
+- 期間：2024年4月1日～2025年3月31日
+- 予算/预算：人民币叁佰万元整（RMB 3,000,000）
+- 甲方負担/甲方承担：人民币壹佰捌拾万元整（RMB 1,800,000）
+- 乙方負担/乙方承担：美金壹拾贰万元（USD 120,000）
+- 支払先/Payee Account：中国建设银行北京朝阳支行，账号6227000012345678
+- 連絡担当/联系人：甲方经办人王建国（手机13900139000，邮箱jianguo.zhang@example.com）
+
+第2期（Phase 2）：開発・実装 / 开发与实施
+- 期間：2025年4月1日～2025年12月31日
+- 予算/预算：人民币肆佰万元整（RMB 4,000,000）
+- 甲方負担/甲方承担：人民币贰佰肆拾万元整（RMB 2,400,000）
+- 乙方負担/乙方承担：美金壹拾陆万元（USD 160,000）
+- 支払先/Payee Account：中国建设银行北京朝阳支行，账号6227000012345678
+
+第3期（Phase 3）：商用化・市場展開 / 商业化与市场推广
+- 期間：2026年1月1日～2026年12月31日
+- 予算/预算：人民币叁佰万元整（RMB 3,000,000）
+- 甲方負担/甲方承担：人民币壹佰捌拾万元整（RMB 1,800,000）
+- 乙方負担/乙方承担：美金壹拾贰万元（USD 120,000）
+- 支払先/Payee Account：中国建设银行北京朝阳支行，账号6227000012345678
+
+====================================================
+知的財産権 / 知识产权
+====================================================
+
+1. 乙方が提供する背景技術（Background IP）:
+   - 量子誤り訂正アルゴリズム（量子纠错算法）特許出願 JP2024-001234
+   - 発明者/Inventor: 田中太郎（Tanaka Taro）、鈴木一郎（Suzuki Ichiro）
+   - 連絡先/Contact: 佐藤花子（Sato Hanako）、sato.hanako@example.com、03-5220-1234
+
+   - ハイブリッド量子古典計算フレームワーク（量子-经典混合计算框架）特許 JP7234567
+   - 発明者/Inventor: 山田健太（Yamada Kenta）
+   - 連絡先/Contact: info@example.com
+
+2. 甲方が提供する背景技術:
+   - 金融量子コンピューティングアプリケーション（金融量子计算应用）特許 CN202410001234
+   - 发明人：张明远（Zhang Mingyuan）、陈建国（Chen Jianguo）
+   - 联系人：王建国（Wang Jianguo）、jianguo.zhang@example.com、13900139000
+   - 甲方統一社会信用代码：91110108MA01AB9X0K
+
+3. 本プロジェクトで生み出される前景知的財産権（Foreground IP）:
+   - 合弁会社に帰属する（归属合资公司）
+   - 出資比率に応じて各当事者が間接的に保有する（各出资方按比例间接持有）
+
+====================================================
+秘密保持 / 保密条款
+====================================================
+
+各当事者は、本合意書に基づき他方当事者の秘密情報（機密情報）を取り扱う場合、以下の義務を負う。
+各方基于本协议处理对方保密信息时，承担以下义务。
+
+秘密情報に含まれる個人情報（個人の特定に繋がる情報を含む）:
+(a) 張明遠（Zhang Mingyuan）, 身份证号 110101199001011234, 手机 13812345678, 邮箱 zhang@example.com
+(b) 田中太郎（Tanaka Taro）, 手机 090-1234-5678, 邮箱 tanaka@example.com
+(c) 王建国（Wang Jianguo）, 手机 13900139000, 邮箱 jianguo.zhang@-example.invalid
+(d) 佐藤花子（Sato Hanako）, 手机 03-5220-1234, 邮箱 sato.hanako@example.com
+(e) 陳建国（Chen Jianguo）, 身份证号 110108199507234521, 邮箱 chenjg@example.com
+
+銀行口座情報 / 银行账户信息:
+- 中国工商银行北京中关村支行, 账号 6222020200112345678
+- みずほ銀行東京支店, 口座番号 0012-3456-7890
+- 中国建设银行北京朝阳支行, 账号 6227000012345678
+
+====================================================
+紛争解決 / 争议解决
+====================================================
+
+1. 本合意書に関連する紛争は、まず当事者間の協議により解決するものとする。
+2. 協議により解決できない場合、以下のいずれかの仲裁機関に付託することができる：
+   (a) 上海国際仲裁中心（SHIAC）/ 上海国际仲裁中心
+   (b) 日本商事仲裁協会（JCAA）/ 日本商事仲裁协会
+3. 仲裁言語：中国語および日本語（ bilingual proceedings）/ 仲裁语言：中文与日语
+4. 準拠法 / 适用法律：中華人民共和国の法律
+
+====================================================
+署名欄 / 签署栏
+====================================================
+
+For and on behalf of 甲方/Party A:
+会社名/公司名：北京星河科技股份有限公司
+法定代表人：张明远（Zhang Mingyuan）
+日期：2024年3月15日
+地址：北京市海淀区中关村大街27号星河科技大厦
+電話/Phone: 010-82654321
+Email: zhang@example.com
+
+For and on behalf of 乙方/Party B:
+会社名/公司名：東京テクノロジー株式会社
+代表取締役：田中太郎（Tanaka Taro）
+日期：2024年3月15日
+住所/Address: 東京都千代田区丸の内1-6-1
+電話/Phone: 03-1234-5678
+Email: tanaka@example.com
+
+====================================================
+SCENARIO 2: 中英日三方技术开发协议
+====================================================
+
+THREE-PARTY TECHNOLOGY DEVELOPMENT AGREEMENT
+三方技术开发协议
+
+This Agreement is entered into as of March 15, 2024, by and among:
+本协议由以下各方于2024年3月15日签订：
+
+Party A: Beijing Xinghe Technology Co., Ltd. (北京星河科技股份有限公司)
+- USCC: 91110108MA01AB9X0K
+- Legal Representative: Zhang Mingyuan (张明远), ID: 110101199001011234
+- Address: 北京市海淀区中关村大街27号星河科技大厦
+- Phone: 010-82654321, Mobile: 13812345678
+- Email: zhang@example.com
+- Bank: ICBC Beijing Zhongguancun Sub-branch, Account: 6222020200112345678
+
+Party B: Pacific Holdings Corporation
+- CEO: John Smith, SSN: 456-78-9012
+- Address: 1234 Park Avenue, New York, NY 10001, United States
+- Phone: +1-212-555-0199, Mobile: +1-917-555-0234
+- Email: john.smith@example.com
+- Bank: JPMorgan Chase, Account: 1234567890123456
+
+Party C: 東京テクノロジー株式会社 (Tokyo Technology Co., Ltd.)
+- 代表取締役/President: 田中太郎 (Tanaka Taro)
+- 住所/Address: 東京都千代田区丸の内1-6-1
+- 電話/Phone: 03-1234-5678, 携帯: 090-1234-5678
+- メール/Email: tanaka@example.com
+- 銀行/Bank: みずほ銀行, 口座: 0012-3456-7890
+
+PROJECT OVERVIEW / 项目概要:
+- Project Name: Global AI-Quantum Computing Platform (グローバルAI量子コンピューティングプラットフォーム)
+- Total Budget: USD 5,000,000 (approx. 人民币叁仟伍佰万元 / 約5億5,000万円)
+  - Party A contributes: USD 2,000,000 (人民币壹仟肆佰万元整)
+  - Party B contributes: USD 2,000,000
+  - Party C contributes: USD 1,000,000 equivalent in technology licensing (約1億5,000万円の技術ライセンス)
+
+PAYMENT SCHEDULE / 支付计划:
+- Milestone 1 (April 2024): USD 1,500,000 from Party A to Account 6222020200112345678
+  甲方向账户6222020200112345678支付USD 1,500,000（约合人民币壹仟零伍拾万元）
+  連絡先/Contact: 王建国 (Wang Jianguo), jianguo@example.com, 13900139000
+
+- Milestone 2 (October 2024): USD 1,500,000 from Party A + USD 1,000,000 from Party B
+  甲方追加USD 1,500,000，乙方支付USD 1,000,000
+  Party B payment to Account: 1234567890123456 (JPMorgan Chase)
+  Contact: Sarah Johnson, sarah.johnson@example.com, +1-212-555-0345
+
+- Milestone 3 (April 2025): USD 500,000 from Party A + USD 1,000,000 from Party B + Technology delivery by Party C
+  甲方支付USD 500,000，乙方支付USD 1,000,000，丙方交付技术
+  Party C technology contact: 佐藤花子 (Sato Hanako), sato.hanako@example.com, 03-5220-1234
+
+LIQUIDATED DAMAGES / 違約金:
+- Late payment penalty: 0.05% per day of the overdue amount / 每日逾期金额的0.05%
+- Maximum penalty: 15% of the total contract value / 合同总额的15%
+  - Maximum penalty amount: USD 750,000 (人民币伍佰贰拾伍万元 / 約1億1,250万円)
+
+CONFIDENTIAL CONTACTS / 保密联系人:
+- 甲方法定代表人：张明远（Zhang Mingyuan）, 13812345678, zhang@example.com
+- 甲方经办人：王建国（Wang Jianguo）, 13900139000, jianguo@example.com
+- Party B CEO: John Smith, +1-212-555-0199, john.smith@example.com
+- Party B Contact: Sarah Johnson, +1-212-555-0345, sarah.johnson@example.com
+- 乙方代表取締役：田中太郎（Tanaka Taro）, 090-1234-5678, tanaka@example.com
+- 乙方連絡担当：佐藤花子（Sato Hanako）, 03-5220-1234, sato.hanako@example.com
+
+====================================================
+END OF FILE / 文件结束
+====================================================
