@@ -219,23 +219,38 @@ python run_gui.py
 - 自然假名模式只能尽力还原；严格恢复需求应使用标识假名模式。
 - 发现安全漏洞时不要创建公开 Issue，请按 [SECURITY.md](SECURITY.md) 报告。
 
-## 测试
+## 测试与验证
 
 ```powershell
 pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-当前公开测试集包含 471 项通过的源码级测试，覆盖：
+当前公开测试集包含 471 项通过的源码级测试。测试体系不只验证“能否识别”，还覆盖人工复核、文件结构、安全边界和失败阻断：
 
-- 中英日韩法律实体规则；
-- 人工复核、纠错和位置化替换；
-- TXT、DOCX、XLSX 严格工作流；
-- 加密映射表和错误密码处理；
-- 残留扫描、回读验证和还原诊断；
-- 已知阻断项与识别回归。
+| 测试层 | 主要位置 | 验证重点 |
+| --- | --- | --- |
+| 识别与法律规则 | [`tests/legal_rules/`](tests/legal_rules/)、[`tests/test_recognizers_ip.py`](tests/test_recognizers_ip.py) | 中英日韩实体规则、法律角色语境、边界截断和误报控制 |
+| 文件工作流 | [`tests/formats/`](tests/formats/) | TXT、DOCX、XLSX 的脱敏、还原、格式预检、回读和结构校验 |
+| 安全边界 | [`tests/security/`](tests/security/) | 映射表加密、错误密码、篡改检测和离线边界 |
+| 人工复核与界面 | [`tests/gui/`](tests/gui/)、[`tests/regression/test_review_location_slice.py`](tests/regression/test_review_location_slice.py) | 候选确认、补标、边界调整、位置化替换和 GUI 流程 |
+| 回归与泛化 | [`tests/regression/`](tests/regression/)、[`tests/holdout/`](tests/holdout/) | 已修复问题、相似表达、负样例和防止针对单一样例硬编码 |
 
-测试样例使用合成数据。内部 Office/PDF 样本和历史数据集未纳入公开仓库。
+这些测试既是回归保护，也是可执行的行为说明：贡献者修改识别规则或文件处理逻辑后，可以用同一套命令验证是否破坏已有能力。`471 passed` 表示当前代码通过了这些已声明场景，不等同于真实法律文书上的准确率、召回率或零漏报保证。
+
+### 合成数据与开放范围
+
+仓库中的公开测试不使用真实客户文档。目前开放范围如下：
+
+| 内容 | 开放状态 |
+| --- | --- |
+| 参数化识别样例和负样例 | 已随测试代码开源 |
+| 中英日韩合成样例库 [`tests/samples_multilang.py`](tests/samples_multilang.py) | 已开源 |
+| DOCX、XLSX、PPTX、PDF 等合成样例生成脚本 [`tests/make_all_samples.py`](tests/make_all_samples.py) | 已开源 |
+| 生成后的 Office/PDF 测试文件 | 不纳入 Git；可在本地运行脚本生成 |
+| 内部 Office/PDF 样本和历史数据集 | 未公开 |
+
+因此，当前开源的是**合成测试用例与生成方法**，尚不是一个可独立下载、具有统一 schema、版本和 data card 的正式数据集。由于公开用例对所有贡献者可见，仓库中的 `tests/holdout/` 只能作为公开的泛化与回归检查，不能替代未参与开发的保密盲测集。未来如发布 precision、recall 等效果指标，应使用独立、未参与规则调试的评测集，并披露评测方法和适用边界。
 
 ## Roadmap
 
@@ -243,6 +258,7 @@ python -m pytest
 - [ ] 增加 GitHub Actions 持续集成和动态测试徽章；
 - [ ] 改进英文、日文和韩文界面体验；
 - [ ] 扩展更多法律辖区的字段规则与评测集；
+- [ ] 将公开合成样例整理为带 schema、版本和 data card 的独立基准集，并建立未参与开发的独立评测集；
 - [ ] 增强批量处理和审计记录能力；
 - [ ] 在安全边界明确的前提下评估 OCR 支持。
 
