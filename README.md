@@ -61,9 +61,9 @@ flowchart LR
 - 密码不落盘，映射表使用每文件随机盐和 PBKDF2-HMAC-SHA256 派生密钥。
 - 安装依赖和语言模型需要联网；处理实际文档时不依赖在线 API。
 
-### 2. 不是“一键涂黑”，而是人在回路
+### 2. Human-in-the-loop（HITL）人工复核机制
 
-自动识别结果会以彩色标记呈现在原文上下文中。使用者可以：
+自动识别仅生成候选结果，不替代使用者的专业判断。所有候选会以彩色标记呈现在原文上下文中，由使用者完成确认、修正或补充：
 
 - 确认或取消单个候选；
 - 框选漏识别内容并新增标记；
@@ -268,3 +268,4 @@ python -m pytest
 Copyright 2026 xiaoshuren123
 
 Licensed under the [Apache License 2.0](LICENSE).
+
