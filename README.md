@@ -13,7 +13,7 @@
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
 ![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
 
-[English](README.en.md) · [项目亮点](#为什么值得关注) · [快速开始](#快速开始) · [反馈问题](https://github.com/xiaoshuren123/legal-document-redactor/issues)
+[English](README.en.md) · [项目亮点](#为什么值得关注) · [快速开始](#快速开始) · [合成数据集](#合成数据集) · [反馈问题](https://github.com/xiaoshuren123/legal-document-redactor/issues)
 
 </div>
 
@@ -208,6 +208,20 @@ python run_gui.py
 
 第一次识别会加载语言模型，耗时通常高于后续操作。
 
+## 合成数据集
+
+完成安装后，可以先使用 [`datasets/synthetic-v1/`](datasets/synthetic-v1/) 中的公开合成文档体验完整流程，无需准备真实合同或案件材料。
+
+- `documents/` 提供 8 份 UTF-8 TXT 文档，覆盖中文合同、诉讼文书、中英日多语言文本、韩文文本、边界压力样例和负样例；
+- `annotations/ground_truth.jsonl` 提供 19 条部分字符级标注，用于验证典型实体和误报边界；
+- `annotation.schema.json` 定义单条标注的字段结构；
+- `manifest.json` 记录每份文件的大小、行数和 SHA-256；
+- [`DATA_CARD.md`](datasets/synthetic-v1/DATA_CARD.md) 说明来源、公开前处理、适用范围和限制。
+
+首次体验时，从 [`documents/`](datasets/synthetic-v1/documents/) 任选一份 TXT 导入即可。所有外部邮箱域名均已替换为保留域，数据集中没有有意收集的真实客户文档或真实案件材料。
+
+当前 v1 是**可下载的 TXT 合成文档集**，不是完整准确率基准：标注只覆盖部分典型片段，且公开样例可能被开发者用于调试。未来发布真实效果指标时，仍需使用未参与开发、未公开的独立评测集。
+
 ## 安全模型与边界
 
 > [!IMPORTANT]
@@ -238,19 +252,15 @@ python -m pytest
 
 这些测试既是回归保护，也是可执行的行为说明：贡献者修改识别规则或文件处理逻辑后，可以用同一套命令验证是否破坏已有能力。`471 passed` 表示当前代码通过了这些已声明场景，不等同于真实法律文书上的准确率、召回率或零漏报保证。
 
-### 合成数据与开放范围
+### 测试代码与合成数据集的关系
 
-仓库中的公开测试不使用真实客户文档。目前开放范围如下：
+| 目录 | 主要面向 | 内容形式 | 作用 |
+| --- | --- | --- | --- |
+| [`tests/`](tests/) | 开发者和贡献者 | pytest 测试代码、嵌入式合成用例和运行时生成的临时文档 | 自动判断代码修改是否破坏既有行为 |
+| [`datasets/synthetic-v1/`](datasets/synthetic-v1/) | 使用者、研究者和贡献者 | 可直接下载的 TXT 文档、部分 JSONL 标注、schema 和 data card | 手工体验、错误复现和公开协作 |
+| 独立评测集 | 项目维护者 | 不参与开发、未公开的安全评测样例 | 防止对公开用例过拟合，并支持未来效果指标 |
 
-| 内容 | 开放状态 |
-| --- | --- |
-| 参数化识别样例和负样例 | 已随测试代码开源 |
-| 中英日韩合成样例库 [`tests/samples_multilang.py`](tests/samples_multilang.py) | 已开源 |
-| DOCX、XLSX、PPTX、PDF 等合成样例生成脚本 [`tests/make_all_samples.py`](tests/make_all_samples.py) | 已开源 |
-| 生成后的 Office/PDF 测试文件 | 不纳入 Git；可在本地运行脚本生成 |
-| 内部 Office/PDF 样本和历史数据集 | 未公开 |
-
-因此，当前开源的是**合成测试用例与生成方法**，尚不是一个可独立下载、具有统一 schema、版本和 data card 的正式数据集。由于公开用例对所有贡献者可见，仓库中的 `tests/holdout/` 只能作为公开的泛化与回归检查，不能替代未参与开发的保密盲测集。未来如发布 precision、recall 等效果指标，应使用独立、未参与规则调试的评测集，并披露评测方法和适用边界。
+公开数据集不包含 pytest 运行产物、映射表、内部 Office/PDF 样本或历史业务数据。仓库中的 `tests/holdout/` 对所有人可见，因此只能作为公开泛化与回归检查，不能替代真正的保密盲测。
 
 ## Roadmap
 
@@ -258,7 +268,8 @@ python -m pytest
 - [ ] 增加 GitHub Actions 持续集成和动态测试徽章；
 - [ ] 改进英文、日文和韩文界面体验；
 - [ ] 扩展更多法律辖区的字段规则与评测集；
-- [ ] 将公开合成样例整理为带 schema、版本和 data card 的独立基准集，并建立未参与开发的独立评测集；
+- [x] 发布带 schema、manifest 和 data card 的 v1 TXT 合成文档集；
+- [ ] 增加 DOCX、XLSX、PDF 合成样本，并建立未参与开发的独立评测集；
 - [ ] 增强批量处理和审计记录能力；
 - [ ] 在安全边界明确的前提下评估 OCR 支持。
 
@@ -284,4 +295,3 @@ python -m pytest
 Copyright 2026 xiaoshuren123
 
 Licensed under the [Apache License 2.0](LICENSE).
-
