@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaoshuren123/legal-document-redactor/blob/main/datasets/synthetic-v1/annotation.schema.json",
+  "title": "Legal Document Redactor synthetic annotation",
+  "description": "Schema for one line in annotations/ground_truth.jsonl.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "document",
+    "expectation",
+    "category",
+    "text",
+    "start",
+    "end"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document": {
+      "type": "string",
+      "pattern": "^[^/\\\\]+\\.txt$"
+    },
+    "expectation": {
+      "enum": [
+        "sensitive",
+        "non_sensitive"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
