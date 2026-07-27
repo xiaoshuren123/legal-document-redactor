@@ -162,9 +162,20 @@ flowchart LR
 
 ### Windows 预览包
 
-Windows 10/11 64 位用户可在 [Releases](https://github.com/xiaoshuren123/legal-document-redactor/releases) 获取公开预发行版。当前构建尚未进行代码签名，运行前请核对 Release 页面公布的 SHA-256。
+Windows 10/11 64 位用户可在 [Releases](https://github.com/xiaoshuren123/legal-document-redactor/releases) 下载 `v0.1.0-preview.1`。
 
-> `v0.1.0-preview.1` 是首个公开预发行版，ZIP 与完成私有审查的构建字节一致。正式稳定版将从确定的 Git tag 重新构建。
+> [!IMPORTANT]
+> 当前 Windows 可执行文件未使用公共信任代码签名证书签名，因此 Windows 可能显示“未知发布者”或 Microsoft Defender SmartScreen 提示。这表示系统无法通过数字证书确认发布者身份，并不等同于已经检测到恶意软件；同样，没有出现提示也不构成安全保证。请仅从本仓库 Releases 下载，并核对 Release 页面公布的 SHA-256。
+
+在 PowerShell 中核验下载文件：
+
+```powershell
+Get-FileHash `
+  .\legal-document-redactor-v0.1.0-preview.1-windows-x64.zip `
+  -Algorithm SHA256
+```
+
+> `v0.1.0-preview.1` 是未签名预发行版，ZIP 与完成私有审查的构建字节一致，没有为了发布或补签名而重新打包。该二进制不是从当前 tag 执行的可复现构建；正式稳定版计划从确定的 Git tag 重新构建并生成新的哈希。
 
 ### 从源码运行
 

@@ -145,9 +145,20 @@ The current release processes one file at a time. Automated recognition does not
 
 ### Windows preview
 
-Windows 10/11 users can obtain the public preview from [Releases](https://github.com/xiaoshuren123/legal-document-redactor/releases). The current binary is unsigned; verify the published SHA-256 before running it.
+Windows 10/11 x64 users can download `v0.1.0-preview.1` from [Releases](https://github.com/xiaoshuren123/legal-document-redactor/releases).
 
-> `v0.1.0-preview.1` is the first public pre-release. Its ZIP is byte-for-byte identical to the privately reviewed build. A stable release will be rebuilt from a fixed Git tag.
+> [!IMPORTANT]
+> The Windows executable is not signed with a publicly trusted code-signing certificate, so Windows may display an “Unknown publisher” or Microsoft Defender SmartScreen warning. This means Windows cannot establish the publisher identity through a digital certificate; it does not by itself mean that malware was detected. Conversely, the absence of a warning is not a security guarantee. Download only from this repository's Releases page and compare the SHA-256 with the value published there.
+
+Verify the download in PowerShell:
+
+```powershell
+Get-FileHash `
+  .\legal-document-redactor-v0.1.0-preview.1-windows-x64.zip `
+  -Algorithm SHA256
+```
+
+> `v0.1.0-preview.1` is an unsigned pre-release. Its ZIP is byte-for-byte identical to the privately reviewed build and was not repackaged for publication or signing. The binary is not a reproducible build from the current tag; a stable release is planned to be rebuilt from a fixed Git tag with a new hash.
 
 ### Run from source
 
