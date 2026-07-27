@@ -1,0 +1,60 @@
+{
+  "dataset": "legal-document-redactor-synthetic-v1",
+  "version": "1.0.0",
+  "documents": [
+    {
+      "path": "documents/edge_cases_stress.txt",
+      "bytes": 20351,
+      "lines": 388,
+      "sha256": "01e5cd0cc0981d702c0a4e1c135bee6c32e2dc2da31a46bffe0ec248e734de03"
+    },
+    {
+      "path": "documents/ja_comprehensive_contract.txt",
+      "bytes": 107563,
+      "lines": 1754,
+      "sha256": "861358fcd706f35eea2aa56ccae3164c5544305b424537bbb69e9c6620a41e0d"
+    },
+    {
+      "path": "documents/ko_comprehensive_contract.txt",
+      "bytes": 17486,
+      "lines": 247,
+      "sha256": "41b61df492f69e3d6f0dd1888064b3e5fec55534aadfc8208977fcf0f1dbdc0f"
+    },
+    {
+      "path": "documents/negative_false_positive.txt",
+      "bytes": 8864,
+      "lines": 225,
+      "sha256": "4f452d779952e6547afc0e067e0f8301fa315cba532f0381171f9a5a55d2aec0"
+    },
+    {
+      "path": "documents/zh_comprehensive_contract.txt",
+      "bytes": 21021,
+      "lines": 270,
+      "sha256": "781e881efa9a2ee8acd0ea046d7614bf7f1103468ca1514f984480525714c509"
+    },
+    {
+      "path": "documents/zh_en_bilingual_contract.txt",
+      "bytes": 25377,
+      "lines": 412,
+      "sha256": "64677f79f3d6a2f0cd1e0b0491a58b091a3c11c7244d4d22b6a37cbaac414248"
+    },
+    {
+      "path": "documents/zh_en_ja_trilingual.txt",
+      "bytes": 11149,
+      "lines": 215,
+      "sha256": "680573687bcd6eec44b075242305250e2fae4238ca9afd727f103e1b16aaebdb"
+    },
+    {
+      "path": "documents/zh_litigation_documents.txt",
+      "bytes": 17703,
+      "lines": 278,
+      "sha256": "deed1749c36cb3b7ac57257e366be83c2acf4af7d7d68c30dd363027873bd68f"
+    }
+  ],
+  "annotations": {
+    "path": "annotations/ground_truth.jsonl",
+    "records": 19,
+    "coverage": "partial",
+    "sha256": "8b78ff24b760004049d62425e5333109387d4a546c572d7bd23cfff96aa046f4"
+  }
+}
