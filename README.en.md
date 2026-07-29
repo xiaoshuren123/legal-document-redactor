@@ -2,7 +2,7 @@
 
 # Legal Document Redactor
 
-**Local-first, review-driven, reversible redaction for legal documents**
+**Local-first, review-driven, reversible redaction tool for legal documents**
 
 Detect sensitive information on your own machine, review every decision in context,<br>
 and export a controlled redacted copy before sharing documents with an LLM or an external party.
