@@ -2,15 +2,16 @@
 
 # Legal Document Redactor
 
-**Local-first, review-driven, reversible redaction tool for legal documents**
+**Lightweight, local legal-document redaction without a local LLM**
 
-Detect sensitive information on your own machine, review every decision in context,<br>
-and export a controlled redacted copy before sharing documents with an LLM or an external party.
+Rules and NER find candidates; legal professionals make the final decisions.<br>
+The tool automates consistent replacement, encrypted mappings, and controlled restoration instead of repeated marking, lookup tables, and Find and Replace.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?logo=windows)
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
+![Local LLM](https://img.shields.io/badge/Local%20LLM-Not%20Required-6f42c1)
 ![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
 
 [简体中文](README.md) · [Why this project](#why-this-project) · [Quick start](#quick-start) · [Synthetic dataset](#synthetic-dataset) · [Report an issue](https://github.com/xiaoshuren123/legal-document-redactor/issues)
@@ -23,9 +24,17 @@ and export a controlled redacted copy before sharing documents with an LLM or an
 
 ## Why this project
 
-Redacting a legal document is not just a matter of replacing names and phone numbers. Contracts contain party identifiers, bank details, addresses, transaction values, intellectual-property references, and repeated mentions whose consistency matters.
+Without a purpose-built tool, a lawyer typically reads the document, marks sensitive values, builds a separate source-to-alias lookup table, and runs repeated Find and Replace operations. After an LLM or an external collaborator processes the redacted text, the lawyer must consult the table again, restore each alias, and review the result. Much of the time is spent on mechanical replacement, consistency, and avoiding omissions rather than legal judgment.
 
-Legal Document Redactor treats redaction as a **reviewable, fail-closed, reversible workflow**, not as a one-click black box:
+Legal Document Redactor does not try to replace that judgment with a larger model. It turns the manual process into a **lightweight, reviewable, fail-closed, reversible local workflow**:
+
+| Manual workflow | With this project |
+| --- | --- |
+| Read the entire document and mark every name, account, and identifier | Rules and NER generate candidates in bulk |
+| Maintain a spreadsheet or paper lookup table | Repeated entities are grouped and stored in a versioned encrypted mapping |
+| Run Find and Replace for every value | Confirmed locations are replaced in bulk without changing unrelated identical text |
+| Restore values manually after downstream LLM processing | Strict or best-effort restoration uses the mapping and produces diagnostics |
+| Re-read the result for missed or incorrect replacements | Explicit review decisions, a residual scan, read-back checks, and restoration simulation are required |
 
 ```mermaid
 flowchart LR
@@ -44,8 +53,10 @@ flowchart LR
 
 | Real-world risk | Project response |
 | --- | --- |
+| Local LLMs add large downloads and high resource requirements | No local LLM, model server, or GPU inference environment; candidates come from rules, Presidio, and small spaCy models |
+| Lawyers spend time marking text, maintaining tables, replacing values, and restoring them later | Candidate detection, consistent aliases, encrypted mappings, and controlled restoration automate the mechanical work |
 | The original document should not leave the device | Detection, review, encryption, redaction, and restoration run locally |
-| Automated detection has false positives and false negatives | Every candidate requires a human decision; users can add, reject, reclassify, or resize a span |
+| NER cannot reliably understand every legal document | NER only proposes candidates; export requires explicit human decisions, with tools to add, reject, reclassify, resize, and search |
 | The same party appears many times | Occurrences are grouped and receive one consistent, editable alias |
 | Naive replacement can damage document structure | Location-based edits plus DOCX/XLSX read-back and structural checks |
 | Sensitive data can remain after the first pass | A residual scan runs before export and sends new findings back to review |
@@ -55,16 +66,20 @@ flowchart LR
 
 ## Highlights
 
-### Local-first processing
+### Deliberately lightweight: no local LLM
 
-- No online document-processing API is used at runtime.
+- No local LLM, model server, quantized model, or GPU inference environment is required.
+- Rules, Microsoft Presidio, and small spaCy language models generate candidates, making the application more practical on ordinary office hardware than a local-LLM stack.
+- Once dependencies and language models are installed, detection, review, encryption, redaction, and restoration are designed to run offline.
 - Passwords are not stored.
 - Mapping keys are derived with PBKDF2-HMAC-SHA256 and a per-file random salt.
-- The application and language models require an online installation; document processing itself is designed to work offline.
+- Runtime document processing does not depend on an online API or send the source document to an external recognition service.
 
-### Human-in-the-loop review
+This trade-off is explicit: the project does not present NER output as a high-accuracy answer. NER reduces the search workload; a legal professional decides what must be redacted, how it should be classified, and which replacement strategy is appropriate.
 
-The color-coded review interface lets a user:
+### Human-in-the-loop redaction strategy workbench
+
+Automated detection only proposes candidates. The color-coded interface requires an explicit decision for each candidate before formal export and lets a user:
 
 - confirm or reject individual findings;
 - select missed text and add a new mark;
@@ -73,6 +88,18 @@ The color-coded review interface lets a user:
 - search every occurrence of a name, number, or project code;
 - undo and redo review actions;
 - create a session-specific custom category.
+
+This is more than a correction screen for NER. It is a flexible redaction strategy workbench where a reviewer can determine scope, category, span boundaries, and alias style while retaining the surrounding legal context.
+
+### Automating replacement, lookup tables, and restoration
+
+- Confirmed locations are replaced in bulk instead of running Find and Replace for every value.
+- Every occurrence of the same entity receives one alias, while different entities cannot accidentally share an alias.
+- A password-protected mapping is generated automatically instead of being maintained in a separate spreadsheet.
+- After an LLM processes the redacted text, the mapping supports strict or best-effort restoration.
+- Missing, duplicated, moved, or unresolvable markers produce diagnostics instead of a silently plausible output.
+
+The project automates repetitive work and error-prone state management. It does not replace the lawyer's responsibility to decide what must be redacted, how much should be removed, or whether the result is safe to share.
 
 ### 21 legal-document entity categories
 
