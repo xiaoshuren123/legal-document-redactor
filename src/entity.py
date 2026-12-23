@@ -51,6 +51,8 @@ CATEGORY_META = {
     "TRADEMARK_NAME":           {"label": "商标名称",       "color": "#FF7043"},  # 浅橙红
     "SOFTWARE_COPYRIGHT_NAME":  {"label": "软件著作权名称", "color": "#AB47BC"},  # 浅深紫
     "WORK_COPYRIGHT_NAME":      {"label": "作品著作权名称", "color": "#EC407A"},  # 玫红（区别于其他三类）
+    "DATE":       {"label": "日期",   "color": "#546E7A"},
+    "CUSTOM":     {"label": "自定义", "color": "#6D4C41"},
 }
 
 

@@ -51,3 +51,8 @@ _pytest_tmp_*/
 # Generated test artifacts
 /test/_artifacts/
 /tests/samples_output/
+
+# Local model caches and benchmark artifacts
+/models/
+/benchmarks/non_llm/output/
+.cache/

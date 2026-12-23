@@ -128,7 +128,59 @@ def load_docx_blocks(path: str) -> tuple[DocumentBlock, ...]:
             text=text,
         ))
 
+    for block_id, text in _comment_paragraphs(path):
+        blocks.append(DocumentBlock(
+            id=block_id,
+            format="docx",
+            path="docx/comments",
+            text=text,
+        ))
+
+    for block_id, text in _hyperlink_targets(path):
+        blocks.append(DocumentBlock(
+            id=block_id,
+            format="docx",
+            path="docx/hyperlinks",
+            text=text,
+        ))
+
     return tuple(blocks)
+
+
+def _comment_paragraphs(path: str):
+    """读取批注正文；损坏或空批注部件直接跳过，避免阻断整份文档。"""
+    try:
+        with ZipFile(path) as package:
+            if "word/comments.xml" not in package.namelist():
+                return
+            root = ET.fromstring(package.read("word/comments.xml"))
+    except Exception:
+        return
+    for index, paragraph in enumerate(root.iter(f"{{{_W_NS}}}p")):
+        text = "".join(node.text or "" for node in paragraph.iter(f"{{{_W_NS}}}t"))
+        if text.strip():
+            yield f"docx-comments-p{index}", text
+
+
+def _hyperlink_targets(path: str):
+    """把外部超链接 Target 暴露为可复核文本，避免 URL 漏脱敏。"""
+    rel_ns = "http://schemas.openxmlformats.org/package/2006/relationships"
+    try:
+        with ZipFile(path) as package:
+            rels_name = "word/_rels/document.xml.rels"
+            if rels_name not in package.namelist():
+                return
+            root = ET.fromstring(package.read(rels_name))
+    except Exception:
+        return
+    index = 0
+    for rel in root:
+        target = rel.attrib.get("Target", "")
+        mode = rel.attrib.get("TargetMode", "")
+        rel_type = rel.attrib.get("Type", "")
+        if mode == "External" and target and "hyperlink" in rel_type:
+            yield f"docx-hyperlink-{index}", target
+            index += 1
 
 
 def _build_paragraph_index(doc: DocxDocumentType) -> dict[str, _ParagraphRef]:
@@ -282,6 +334,9 @@ def write_docx_with_replacements(
 
     doc.save(output_path)
     _write_note_replacements(output_path, replacements)
+    _write_comment_replacements(output_path, replacements)
+    _write_hyperlink_replacements(output_path, replacements)
+    scrub_docx_metadata(output_path)
 
 
 def _apply_xml_text_replacements(paragraph, edits):
@@ -338,6 +393,102 @@ def _write_note_replacements(output_path: str, replacements):
                     edits = note_edits.get(f"docx-{matching_kind}-p{index}", ())
                     if edits:
                         _apply_xml_text_replacements(paragraph, edits)
+                data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            target.writestr(info, data)
+    os.replace(temp, output)
+
+
+def _write_comment_replacements(output_path: str, replacements):
+    comment_edits = {
+        block_id: edits
+        for block_id, edits in replacements.items()
+        if block_id.startswith("docx-comments-")
+    }
+    if not comment_edits:
+        return
+    output = Path(output_path)
+    temp = output.with_name(output.name + ".comments.tmp")
+    with ZipFile(output, "r") as source, ZipFile(temp, "w", ZIP_DEFLATED) as target:
+        for info in source.infolist():
+            data = source.read(info.filename)
+            if info.filename == "word/comments.xml":
+                root = ET.fromstring(data)
+                paragraphs = list(root.iter(f"{{{_W_NS}}}p"))
+                for index, paragraph in enumerate(paragraphs):
+                    edits = comment_edits.get(f"docx-comments-p{index}", ())
+                    if edits:
+                        _apply_xml_text_replacements(paragraph, edits)
+                data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            target.writestr(info, data)
+    os.replace(temp, output)
+
+
+def _write_hyperlink_replacements(output_path: str, replacements):
+    link_edits = {
+        block_id: edits
+        for block_id, edits in replacements.items()
+        if block_id.startswith("docx-hyperlink-")
+    }
+    if not link_edits:
+        return
+    rel_ns = "http://schemas.openxmlformats.org/package/2006/relationships"
+    output = Path(output_path)
+    temp = output.with_name(output.name + ".links.tmp")
+    with ZipFile(output, "r") as source, ZipFile(temp, "w", ZIP_DEFLATED) as target:
+        for info in source.infolist():
+            data = source.read(info.filename)
+            if info.filename == "word/_rels/document.xml.rels":
+                root = ET.fromstring(data)
+                index = 0
+                for rel in root:
+                    rel_type = rel.attrib.get("Type", "")
+                    mode = rel.attrib.get("TargetMode", "")
+                    if mode == "External" and "hyperlink" in rel_type:
+                        edits = link_edits.get(f"docx-hyperlink-{index}", ())
+                        target_value = rel.attrib.get("Target", "")
+                        for start, end, replacement in sorted(edits, key=lambda item: item[0], reverse=True):
+                            target_value = target_value[:start] + replacement + target_value[end:]
+                        rel.set("Target", target_value)
+                        index += 1
+                data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            target.writestr(info, data)
+    os.replace(temp, output)
+
+
+def scrub_docx_metadata(path: str) -> None:
+    """清除作者、公司、最后修改者等文档属性，避免元数据泄漏。"""
+    core_name = "docProps/core.xml"
+    app_name = "docProps/app.xml"
+    output = Path(path)
+    if not output.is_file():
+        return
+    temp = output.with_name(output.name + ".meta.tmp")
+    ns_core = {
+        "cp": "http://schemas.openxmlformats.org/package/2006/metadata/core-properties",
+        "dc": "http://purl.org/dc/elements/1.1/",
+        "dcterms": "http://purl.org/dc/terms/",
+    }
+    with ZipFile(output, "r") as source, ZipFile(temp, "w", ZIP_DEFLATED) as target:
+        for info in source.infolist():
+            data = source.read(info.filename)
+            if info.filename == core_name:
+                root = ET.fromstring(data)
+                for tag in (
+                    f"{{{ns_core['dc']}}}creator",
+                    f"{{{ns_core['cp']}}}lastModifiedBy",
+                    f"{{{ns_core['dc']}}}title",
+                    f"{{{ns_core['dc']}}}subject",
+                    f"{{{ns_core['cp']}}}keywords",
+                ):
+                    node = root.find(tag)
+                    if node is not None:
+                        node.text = ""
+                data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            elif info.filename == app_name:
+                root = ET.fromstring(data)
+                for child in list(root):
+                    if child.tag.endswith("Company") or child.tag.endswith("Manager"):
+                        child.text = ""
                 data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
             target.writestr(info, data)
     os.replace(temp, output)
