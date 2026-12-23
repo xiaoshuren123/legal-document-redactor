@@ -30,7 +30,7 @@ from .txt_workflow import _validate_review_complete, _validate_residual_scan
 def is_strict_format(path: str) -> bool:
     """是否支持严格工作流（保留排版的位置化读写）。"""
     ext = os.path.splitext(path)[1].lower()
-    return ext in (".txt", ".docx", ".xlsx")
+    return ext in (".txt", ".docx", ".xlsx", ".pdf")
 
 
 def load_document(path: str):
@@ -39,6 +39,7 @@ def load_document(path: str):
     返回的对象有 .blocks 属性（tuple[DocumentBlock, ...]）。
     .txt -> TxtDocument（单 block）
     .docx -> DocxDocument（多 block）
+    .pdf -> PdfDocument（按页 / OCR block）
     其他 -> GenericDocument（单 block 平文本）
     """
     ext = os.path.splitext(path)[1].lower()
@@ -52,6 +53,9 @@ def load_document(path: str):
     elif ext == ".xlsx":
         from .xlsx_workflow import load_xlsx_document
         return load_xlsx_document(path)
+    elif ext == ".pdf":
+        from .pdf_workflow import load_pdf_document
+        return load_pdf_document(path)
     else:
         # 降级：单 block 平文本
         text = read_any(path)
@@ -101,6 +105,17 @@ def export_reviewed(
     if ext == ".xlsx":
         from .xlsx_workflow import export_reviewed_xlsx
         return export_reviewed_xlsx(
+            source_path=source_path,
+            output_path=output_path,
+            mapping_path=mapping_path,
+            session=session,
+            groups=groups,
+            password=password,
+            residual_scanner=residual_scanner,
+        )
+    if ext == ".pdf":
+        from .pdf_workflow import export_reviewed_pdf
+        return export_reviewed_pdf(
             source_path=source_path,
             output_path=output_path,
             mapping_path=mapping_path,
@@ -160,8 +175,16 @@ def restore_reviewed(
             output_path=output_path,
             password=password,
         )
+    elif ext == ".pdf":
+        from .pdf_workflow import restore_reviewed_pdf
+        return restore_reviewed_pdf(
+            masked_path=masked_path,
+            mapping_path=mapping_path,
+            output_path=output_path,
+            password=password,
+        )
     raise ValueError(
-        f"{ext or '无扩展名'} 尚未通过严格还原验收；本期仅支持 TXT、DOCX、XLSX。"
+        f"{ext or '无扩展名'} 尚未通过严格还原验收；本期仅支持 TXT、DOCX、XLSX、PDF。"
     )
 
 

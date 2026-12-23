@@ -160,6 +160,41 @@ finally:
         raise ValueError(f"Word转换DOC失败：{last_detail}")
 
 
+class LibreOfficeDocxConverter:
+    """Linux/macOS 上用本机 LibreOffice 把 DOC 转为 DOCX。"""
+
+    def convert_to_docx(self, source: Path, destination: Path) -> None:
+        import shutil
+        import subprocess
+        import tempfile
+
+        binary = shutil.which("soffice") or shutil.which("libreoffice")
+        if not binary:
+            raise DocumentPreparationBlockedError("本机未检测到 LibreOffice，无法转换 DOC。")
+        with tempfile.TemporaryDirectory(prefix="ldmp-lo-") as tmp:
+            completed = subprocess.run(
+                [
+                    binary,
+                    "--headless",
+                    "--norestore",
+                    "--convert-to",
+                    "docx",
+                    "--outdir",
+                    tmp,
+                    str(source),
+                ],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            produced = Path(tmp) / f"{source.stem}.docx"
+            if completed.returncode != 0 or not produced.is_file():
+                detail = (completed.stderr or completed.stdout or "未知错误").strip()
+                raise ValueError(f"LibreOffice转换DOC失败：{detail}")
+            destination.write_bytes(produced.read_bytes())
+
+
 class PdfTextDocxConverter:
     """把数字PDF的可提取文本按页生成DOCX；不执行OCR。"""
 
@@ -180,7 +215,7 @@ class PdfTextDocxConverter:
                     document.add_page_break()
         if not extracted_any:
             raise DocumentPreparationBlockedError(
-                "检测到扫描PDF或无可用文本层；当前不提供OCR，已阻断处理。"
+                "检测到扫描PDF或无可用文本层；请改用原生PDF/OCR工作流，不要转换为DOCX。"
             )
         document.save(destination)
 
@@ -211,6 +246,12 @@ def prepare_document(
         preflight = preflight_document(source)
         if not preflight.can_continue:
             raise DocumentPreparationBlockedError("；".join(preflight.blocked_items))
+        from .handlers.pdf_handler import is_scanned
+
+        if is_scanned(str(source)):
+            raise DocumentPreparationBlockedError(
+                "检测到扫描PDF或无可用文本层；请改用原生PDF/OCR工作流，不要转换为DOCX。"
+            )
 
     target_dir = Path(output_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -220,9 +261,14 @@ def prepare_document(
 
     selected_converter = converter
     if selected_converter is None:
-        selected_converter = (
-            WordComDocxConverter() if suffix == ".doc" else PdfTextDocxConverter()
-        )
+        if suffix == ".doc":
+            selected_converter = (
+                WordComDocxConverter()
+                if sys.platform == "win32"
+                else LibreOfficeDocxConverter()
+            )
+        else:
+            selected_converter = PdfTextDocxConverter()
     selected_converter.convert_to_docx(source, destination)
     if not destination.is_file() or destination.suffix.lower() != ".docx":
         raise ValueError("DOC转换失败，未生成有效DOCX输出。")
@@ -244,6 +290,7 @@ def prepare_document(
 __all__ = [
     "DocxConverter",
     "DocumentPreparationBlockedError",
+    "LibreOfficeDocxConverter",
     "PdfTextDocxConverter",
     "PreparedDocument",
     "WordComDocxConverter",

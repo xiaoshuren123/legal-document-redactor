@@ -40,6 +40,8 @@ _pytest_tmp_*/
 /samples/
 /exports/
 /output/
+/data/
+/var/
 
 # User documents are excluded by default.
 *.doc
@@ -51,3 +53,14 @@ _pytest_tmp_*/
 # Generated test artifacts
 /test/_artifacts/
 /tests/samples_output/
+
+# Local model caches and benchmark artifacts
+/models/
+/benchmarks/non_llm/output/
+/eval_suite/output/
+/eval_suite/corpus/generated/
+.cache/
+
+# Keep public evaluation fixtures even though Office/PDF files are ignored elsewhere.
+!/eval_suite/corpus/fixtures/
+!/eval_suite/corpus/fixtures/**

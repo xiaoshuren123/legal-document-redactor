@@ -2,7 +2,7 @@
 
 # Legal Document Redactor
 
-**轻量、本地、无需本地 LLM（大语言模型）的法律文书脱敏工作台**
+**法律文书脱敏工作台，以及 Mac Studio 内网 AI 能力平台的参考能力 #1**
 
 规则与 NER（命名实体识别）负责批量发现候选，法律专业人员负责最终判断；<br>
 工具自动完成一致替换、加密映射和受控还原，替代反复标记、维护词表与 `Ctrl+H`。
@@ -12,7 +12,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?logo=windows)
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
 ![Local LLM](https://img.shields.io/badge/Local%20LLM-Not%20Required-6f42c1)
-![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-510%20passed-brightgreen)
 
 [English](README.en.md) · [项目亮点](#为什么值得关注) · [快速开始](#快速开始) · [合成数据集](#合成数据集) · [反馈问题](https://github.com/xiaoshuren123/legal-document-redactor/issues)
 
@@ -184,6 +184,26 @@ flowchart LR
 | PPTX | 暂不支持严格工作流 | 不应绕过格式预检强行处理 |
 
 当前版本一次处理一个文件。自动识别不能替代人工审查，也不构成法律、合规或数据保护意见。
+
+## 统一引擎、内网平台与上线评估
+
+本分支把 Non-LLM 与 Local-LLM 收成可插拔引擎，并把脱敏做成 Mac Studio 内网 AI 平台的参考能力 #1。平台标准见 [`docs/MAC_STUDIO_PLATFORM_STANDARD.md`](docs/MAC_STUDIO_PLATFORM_STANDARD.md)，上线评估见 [`docs/EVALUATION_AND_DEPLOYMENT_REPORT.md`](docs/EVALUATION_AND_DEPLOYMENT_REPORT.md)。
+
+```bash
+python -m src.cli serve --host 0.0.0.0 --port 8765
+python -m src.cli detect contract.txt --engine hybrid
+PYTHONPATH=. python eval_suite/run_eval.py
+```
+
+## Track A：非 LLM 生产引擎
+
+本分支增加本地 CPU 神经网络 NER（GLiNER + 中文 CLUENER）、规则融合、别名共指、原生 PDF 物理脱敏、扫描件 OCR、批量工作区、白名单/黑名单/预设，以及仅绑定 `127.0.0.1` 的 Web 复核台。详见 [`docs/ACCEPTANCE_REPORT_NON_LLM.md`](docs/ACCEPTANCE_REPORT_NON_LLM.md)。
+
+```bash
+python -m src.cli download-model
+python run_cli.py recognize datasets/synthetic-v1/documents/zh_comprehensive_contract.txt
+python run_web.py
+```
 
 ## 快速开始
 

@@ -1,0 +1,171 @@
+# -*- coding: utf-8 -*-
+"""Apply H1–H5 guardrails to candidate spans from any engine."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from .coreference import verify_alias_link
+from .grounding import expand_verbatim_occurrences, ground_quote
+from .negative import is_protected_span, normalize_span_boundaries
+from .validators import FORMAT_CATEGORIES, category_consistent, infer_format_category, validate_format_identifier
+
+
+@dataclass
+class GuardrailReport:
+    accepted: tuple
+    rejected: tuple[dict, ...] = field(default_factory=tuple)
+    h1_raw_rejects: int = 0
+    h1_post_rejects: int = 0
+    h3_drops: int = 0
+    h4_drops: int = 0
+    h5_drops: int = 0
+
+
+def apply_guardrails(
+    source: str,
+    spans: list | tuple,
+    *,
+    alias_proposals: list[tuple[str, str, str]] | None = None,
+    allow_public_override: bool = False,
+    require_verbatim: bool = True,
+) -> GuardrailReport:
+    from ..engines.types import DetectedSpan
+
+    accepted: list[DetectedSpan] = []
+    rejected: list[dict] = []
+    h1 = h3 = h4 = h5 = 0
+    occupied: list[tuple[int, int]] = []
+
+    for span in spans:
+        grounded = ground_quote(source, span.text, chunk_start=0, chunk_end=len(source))
+        start, end, text = span.start, span.end, span.text
+        if require_verbatim:
+            if source[span.start:span.end] != span.text:
+                if not grounded.accepted or grounded.start is None or grounded.end is None:
+                    rejected.append({"text": span.text, "reason": "H1_not_verbatim", "gate": "H1"})
+                    h1 += 1
+                    continue
+                start, end, text = grounded.start, grounded.end, grounded.quote
+            elif span.text not in source:
+                rejected.append({"text": span.text, "reason": "H1_not_verbatim", "gate": "H1"})
+                h1 += 1
+                continue
+
+        normalized = normalize_span_boundaries(source, start, end)
+        if normalized is None:
+            rejected.append({"text": span.text, "reason": "empty_after_normalize", "gate": "H3"})
+            h3 += 1
+            continue
+        start, end, text = normalized
+        category = span.category
+
+        if is_protected_span(text, allow_public_override=allow_public_override):
+            rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
+            h3 += 1
+            continue
+        if len(text) < 2:
+            rejected.append({"text": text, "reason": "too_short", "gate": "H3"})
+            h3 += 1
+            continue
+        if category != "ADDRESS" and (
+            len(text) > 40
+            or any(mark in text for mark in "。；;\n《》")
+            or ("，" in text and len(text) > 12)
+            or text.startswith(("本院", "审判员", "根据"))
+        ):
+            rejected.append({"text": text, "reason": "H3_sentence_span", "gate": "H3"})
+            h3 += 1
+            continue
+        if category == "ADDRESS" and not any(ch.isdigit() for ch in text) and len(text) <= 16:
+            rejected.append({"text": text, "reason": "H3_incomplete_address", "gate": "H3"})
+            h3 += 1
+            continue
+        if text in {"有限合伙", "有限公司", "机关", "ng"} or text.startswith("State of "):
+            rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
+            h3 += 1
+            continue
+
+        inferred = infer_format_category(text)
+        if inferred:
+            category = inferred
+        rule_owned = "rule" in span.provenance
+        if category in FORMAT_CATEGORIES and not validate_format_identifier(category, text):
+            # LLM/NER may not invent or keep invalid checksum IDs. Rule hits stay,
+            # because a mistyped national ID is still sensitive source text.
+            if inferred is None and not rule_owned:
+                rejected.append({"text": text, "reason": "H3_invalid_format", "gate": "H3"})
+                h3 += 1
+                continue
+        if not rule_owned and not category_consistent(category, text):
+            rejected.append({"text": text, "reason": "H4_category_mismatch", "gate": "H4"})
+            h4 += 1
+            continue
+
+        alias_group = span.alias_group
+        canonical = span.canonical
+        if alias_group and alias_group != text:
+            decision = verify_alias_link(source, alias_group, text, category=category)
+            if not decision.accepted:
+                rejected.append({"text": text, "reason": "H5_false_coreference", "gate": "H5"})
+                h5 += 1
+                alias_group = text
+                canonical = text
+            else:
+                canonical = decision.canonical
+                alias_group = decision.canonical
+
+        if any(start < other_end and end > other_start for other_start, other_end in occupied):
+            continue
+
+        accepted.append(
+            DetectedSpan(
+                text=text,
+                start=start,
+                end=end,
+                category=category,
+                provenance=span.provenance,
+                confidence=span.confidence,
+                alias_group=alias_group,
+                canonical=canonical or text,
+            )
+        )
+        occupied.append((start, end))
+
+        # Expand remaining exact occurrences of the same grounded value.
+        if grounded.reason == "multi_verbatim" or len(expand_verbatim_occurrences(source, text)) > 1:
+            for extra_start, extra_end in expand_verbatim_occurrences(source, text):
+                if any(extra_start < other_end and extra_end > other_start for other_start, other_end in occupied):
+                    continue
+                if is_protected_span(text, allow_public_override=allow_public_override):
+                    continue
+                accepted.append(
+                    DetectedSpan(
+                        text=text,
+                        start=extra_start,
+                        end=extra_end,
+                        category=category,
+                        provenance=span.provenance,
+                        confidence=span.confidence,
+                        alias_group=alias_group,
+                        canonical=canonical or text,
+                    )
+                )
+                occupied.append((extra_start, extra_end))
+
+    if alias_proposals:
+        for left, right, category in alias_proposals:
+            decision = verify_alias_link(source, left, right, category=category)
+            if not decision.accepted:
+                rejected.append({"text": f"{left}|{right}", "reason": "H5_false_coreference", "gate": "H5"})
+                h5 += 1
+
+    accepted.sort(key=lambda item: (item.start, item.end, item.category))
+    return GuardrailReport(
+        accepted=tuple(accepted),
+        rejected=tuple(rejected),
+        h1_post_rejects=h1,
+        h3_drops=h3,
+        h4_drops=h4,
+        h5_drops=h5,
+    )

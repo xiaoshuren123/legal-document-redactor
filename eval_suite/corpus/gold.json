@@ -1,0 +1,719 @@
+{
+  "documents": [
+    {
+      "id": "zh_ma_contract",
+      "language": "zh",
+      "path": "corpus/documents/zh_ma_contract.txt",
+      "entities": [
+        {
+          "text": "北京星河科技有限公司",
+          "category": "COMPANY",
+          "start": 10,
+          "end": 20
+        },
+        {
+          "text": "星河科技",
+          "category": "COMPANY",
+          "start": 26,
+          "end": 30
+        },
+        {
+          "text": "张明",
+          "category": "PERSON",
+          "start": 39,
+          "end": 41
+        },
+        {
+          "text": "北京市海淀区中关村南大街27号院8号楼15层1502室",
+          "category": "ADDRESS",
+          "start": 45,
+          "end": 72
+        },
+        {
+          "text": "91110108MA01ABCD2H",
+          "category": "USCC",
+          "start": 82,
+          "end": 100
+        },
+        {
+          "text": "张伟",
+          "category": "PERSON",
+          "start": 105,
+          "end": 107
+        },
+        {
+          "text": "13800138000",
+          "category": "PHONE",
+          "start": 112,
+          "end": 123
+        },
+        {
+          "text": "zhangwei@xinghe.example",
+          "category": "EMAIL",
+          "start": 128,
+          "end": 151
+        },
+        {
+          "text": "上海澄湾数据服务有限公司",
+          "category": "COMPANY",
+          "start": 155,
+          "end": 167
+        },
+        {
+          "text": "澄湾数据",
+          "category": "COMPANY",
+          "start": 173,
+          "end": 177
+        },
+        {
+          "text": "张明远",
+          "category": "PERSON",
+          "start": 186,
+          "end": 189
+        },
+        {
+          "text": "上海市浦东新区世纪大道100号环球金融中心38层",
+          "category": "ADDRESS",
+          "start": 193,
+          "end": 217
+        },
+        {
+          "text": "李秋白",
+          "category": "PERSON",
+          "start": 224,
+          "end": 227
+        },
+        {
+          "text": "XH-CW-2026-0318",
+          "category": "CONTRACT_NO",
+          "start": 270,
+          "end": 285
+        },
+        {
+          "text": "6225880212345678",
+          "category": "BANK_CARD",
+          "start": 334,
+          "end": 350
+        },
+        {
+          "text": "128,000,000.00 元",
+          "category": "MONEY",
+          "start": 295,
+          "end": 311
+        },
+        {
+          "text": "招商银行北京分行营业部",
+          "category": "BANK_NAME",
+          "start": 318,
+          "end": 329
+        }
+      ],
+      "negative_control": false,
+      "char_count": 371
+    },
+    {
+      "id": "zh_pleading",
+      "language": "zh",
+      "path": "corpus/documents/zh_pleading.txt",
+      "entities": [
+        {
+          "text": "陈嘉树",
+          "category": "PERSON",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "text": "广东省深圳市南山区科技园南区高新南一道飞亚达大厦16层",
+          "category": "ADDRESS",
+          "start": 16,
+          "end": 43
+        },
+        {
+          "text": "杭州北辰生物医药有限公司",
+          "category": "COMPANY",
+          "start": 47,
+          "end": 59
+        },
+        {
+          "text": "赵宁",
+          "category": "PERSON",
+          "start": 66,
+          "end": 68
+        },
+        {
+          "text": "GY-2025-771",
+          "category": "CONTRACT_NO",
+          "start": 130,
+          "end": 141
+        },
+        {
+          "text": "3,560,000",
+          "category": "MONEY",
+          "start": 86,
+          "end": 95
+        },
+        {
+          "text": "0755-26668899",
+          "category": "TEL",
+          "start": 173,
+          "end": 186
+        },
+        {
+          "text": "（2026）粤0305民初1842号",
+          "category": "CASE_NO",
+          "start": 146,
+          "end": 164
+        }
+      ],
+      "negative_control": false,
+      "char_count": 187
+    },
+    {
+      "id": "zh_judgment",
+      "language": "zh",
+      "path": "corpus/documents/zh_judgment.txt",
+      "entities": [
+        {
+          "text": "天津海河装备制造有限公司",
+          "category": "COMPANY",
+          "start": 45,
+          "end": 57
+        },
+        {
+          "text": "刘洋",
+          "category": "PERSON",
+          "start": 64,
+          "end": 66
+        },
+        {
+          "text": "周敏",
+          "category": "PERSON",
+          "start": 78,
+          "end": 80
+        },
+        {
+          "text": "（2025）京01民终9921号",
+          "category": "CASE_NO",
+          "start": 18,
+          "end": 34
+        }
+      ],
+      "negative_control": false,
+      "char_count": 133
+    },
+    {
+      "id": "zh_arbitration",
+      "language": "zh",
+      "path": "corpus/documents/zh_arbitration.txt",
+      "entities": [
+        {
+          "text": "南京云启创业投资合伙企业（有限合伙）",
+          "category": "COMPANY",
+          "start": 10,
+          "end": 28
+        },
+        {
+          "text": "吴岚",
+          "category": "PERSON",
+          "start": 37,
+          "end": 39
+        },
+        {
+          "text": "苏州澜舟智能科技有限公司",
+          "category": "COMPANY",
+          "start": 45,
+          "end": 57
+        },
+        {
+          "text": "澜舟智能",
+          "category": "COMPANY",
+          "start": 63,
+          "end": 67
+        },
+        {
+          "text": "郑浩",
+          "category": "PERSON",
+          "start": 76,
+          "end": 78
+        },
+        {
+          "text": "江苏省南京市建邺区江东中路289号联强国际大厦A座21层",
+          "category": "ADDRESS",
+          "start": 101,
+          "end": 129
+        }
+      ],
+      "negative_control": false,
+      "char_count": 130
+    },
+    {
+      "id": "zh_ip_assignment",
+      "language": "zh",
+      "path": "corpus/documents/zh_ip_assignment.txt",
+      "entities": [
+        {
+          "text": "北京星河科技有限公司",
+          "category": "COMPANY",
+          "start": 12,
+          "end": 22
+        },
+        {
+          "text": "张伟",
+          "category": "PERSON",
+          "start": 50,
+          "end": 52
+        },
+        {
+          "text": "张明",
+          "category": "PERSON",
+          "start": 53,
+          "end": 55
+        },
+        {
+          "text": "ZL202310888888.8",
+          "category": "PATENT",
+          "start": 60,
+          "end": 76
+        },
+        {
+          "text": "Acme Licensing LLC",
+          "category": "COMPANY",
+          "start": 27,
+          "end": 45
+        }
+      ],
+      "negative_control": false,
+      "char_count": 106
+    },
+    {
+      "id": "zh_long_recital",
+      "language": "zh",
+      "path": "corpus/documents/zh_long_recital.txt",
+      "entities": [
+        {
+          "text": "北京星河科技有限公司",
+          "category": "COMPANY",
+          "start": 6,
+          "end": 16
+        },
+        {
+          "text": "上海澄湾数据服务有限公司",
+          "category": "COMPANY",
+          "start": 19,
+          "end": 31
+        },
+        {
+          "text": "张明远",
+          "category": "PERSON",
+          "start": 51,
+          "end": 54
+        },
+        {
+          "text": "李秋白",
+          "category": "PERSON",
+          "start": 60,
+          "end": 63
+        },
+        {
+          "text": "王启年",
+          "category": "PERSON",
+          "start": 3208,
+          "end": 3211
+        },
+        {
+          "text": "11010119850615321X",
+          "category": "ID_CARD",
+          "start": 3215,
+          "end": 3233
+        }
+      ],
+      "negative_control": false,
+      "char_count": 3234
+    },
+    {
+      "id": "en_nda",
+      "language": "en",
+      "path": "corpus/documents/en_nda.txt",
+      "entities": [
+        {
+          "text": "Apex Global Holdings, LLC",
+          "category": "COMPANY",
+          "start": 66,
+          "end": 91
+        },
+        {
+          "text": "Apex",
+          "category": "COMPANY",
+          "start": 94,
+          "end": 98
+        },
+        {
+          "text": "Northwind Traders Ltd.",
+          "category": "COMPANY",
+          "start": 105,
+          "end": 127
+        },
+        {
+          "text": "Northwind",
+          "category": "COMPANY",
+          "start": 130,
+          "end": 139
+        },
+        {
+          "text": "Jane Doe",
+          "category": "PERSON",
+          "start": 169,
+          "end": 177
+        },
+        {
+          "text": "Priya Shah",
+          "category": "PERSON",
+          "start": 252,
+          "end": 262
+        },
+        {
+          "text": "Skadden Arps",
+          "category": "ORG",
+          "start": 185,
+          "end": 197
+        },
+        {
+          "text": "4 Times Square, New York, NY 10036",
+          "category": "ADDRESS",
+          "start": 199,
+          "end": 233
+        },
+        {
+          "text": "221B Baker Street, London NW1 6XE",
+          "category": "ADDRESS",
+          "start": 264,
+          "end": 297
+        },
+        {
+          "text": "123-45-6789",
+          "category": "ID_CARD",
+          "start": 503,
+          "end": 514
+        },
+        {
+          "text": "12-3456789",
+          "category": "USCC",
+          "start": 521,
+          "end": 531
+        },
+        {
+          "text": "E12345678",
+          "category": "PASSPORT",
+          "start": 546,
+          "end": 555
+        }
+      ],
+      "negative_control": false,
+      "char_count": 557
+    },
+    {
+      "id": "en_spa",
+      "language": "en",
+      "path": "corpus/documents/en_spa.txt",
+      "entities": [
+        {
+          "text": "Helios Robotics Inc.",
+          "category": "COMPANY",
+          "start": 33,
+          "end": 53
+        },
+        {
+          "text": "Helios",
+          "category": "COMPANY",
+          "start": 56,
+          "end": 62
+        },
+        {
+          "text": "Meridian Capital Partners LLP",
+          "category": "COMPANY",
+          "start": 72,
+          "end": 101
+        },
+        {
+          "text": "Meridian",
+          "category": "COMPANY",
+          "start": 104,
+          "end": 112
+        },
+        {
+          "text": "Jane Doe",
+          "category": "PERSON",
+          "start": 124,
+          "end": 132
+        },
+        {
+          "text": "Skadden",
+          "category": "ORG",
+          "start": 142,
+          "end": 149
+        },
+        {
+          "text": "350 Fifth Avenue, Suite 4100, New York, NY 10118",
+          "category": "ADDRESS",
+          "start": 201,
+          "end": 249
+        },
+        {
+          "text": "GB82WEST12345698765432",
+          "category": "BANK_CARD",
+          "start": 256,
+          "end": 278
+        },
+        {
+          "text": "USD 42,500,000.00",
+          "category": "MONEY",
+          "start": 167,
+          "end": 184
+        },
+        {
+          "text": "DEUTDEFF",
+          "category": "BANK_NAME",
+          "start": 287,
+          "end": 295
+        },
+        {
+          "text": "1:26-cv-00123",
+          "category": "CASE_NO",
+          "start": 307,
+          "end": 320
+        }
+      ],
+      "negative_control": false,
+      "char_count": 382
+    },
+    {
+      "id": "en_saas",
+      "language": "en",
+      "path": "corpus/documents/en_saas.txt",
+      "entities": [
+        {
+          "text": "Contoso Limited",
+          "category": "COMPANY",
+          "start": 40,
+          "end": 55
+        },
+        {
+          "text": "Contoso",
+          "category": "COMPANY",
+          "start": 58,
+          "end": 65
+        },
+        {
+          "text": "Fabrikam LLC",
+          "category": "COMPANY",
+          "start": 78,
+          "end": 90
+        },
+        {
+          "text": "Fabrikam",
+          "category": "COMPANY",
+          "start": 93,
+          "end": 101
+        },
+        {
+          "text": "Alice Chen",
+          "category": "PERSON",
+          "start": 203,
+          "end": 213
+        },
+        {
+          "text": "alice.chen@contoso.example",
+          "category": "EMAIL",
+          "start": 221,
+          "end": 247
+        },
+        {
+          "text": "+1 (415) 555-0199",
+          "category": "PHONE",
+          "start": 256,
+          "end": 273
+        }
+      ],
+      "negative_control": false,
+      "char_count": 274
+    },
+    {
+      "id": "en_pleading",
+      "language": "en",
+      "path": "corpus/documents/en_pleading.txt",
+      "entities": [
+        {
+          "text": "Maria Gonzalez",
+          "category": "PERSON",
+          "start": 70,
+          "end": 84
+        },
+        {
+          "text": "Orion Payments Inc.",
+          "category": "COMPANY",
+          "start": 96,
+          "end": 115
+        },
+        {
+          "text": "88 Greenwich Street, Apt 12B, New York, NY 10006",
+          "category": "ADDRESS",
+          "start": 161,
+          "end": 209
+        },
+        {
+          "text": "Jane Doe",
+          "category": "PERSON",
+          "start": 234,
+          "end": 242
+        },
+        {
+          "text": "1:26-cv-01488",
+          "category": "CASE_NO",
+          "start": 126,
+          "end": 139
+        }
+      ],
+      "negative_control": false,
+      "char_count": 249
+    },
+    {
+      "id": "bilingual_jv",
+      "language": "bilingual",
+      "path": "corpus/documents/bilingual_jv.txt",
+      "entities": [
+        {
+          "text": "北京星河科技有限公司",
+          "category": "COMPANY",
+          "start": 70,
+          "end": 80
+        },
+        {
+          "text": "星河科技",
+          "category": "COMPANY",
+          "start": 86,
+          "end": 90
+        },
+        {
+          "text": "张明远",
+          "category": "PERSON",
+          "start": 173,
+          "end": 176
+        },
+        {
+          "text": "Zhang Mingyuan",
+          "category": "PERSON",
+          "start": 177,
+          "end": 191
+        },
+        {
+          "text": "Helios Robotics Inc.",
+          "category": "COMPANY",
+          "start": 196,
+          "end": 216
+        },
+        {
+          "text": "Helios",
+          "category": "COMPANY",
+          "start": 219,
+          "end": 225
+        },
+        {
+          "text": "Xinghe Technology Co., Ltd.",
+          "category": "COMPANY",
+          "start": 104,
+          "end": 131
+        },
+        {
+          "text": "Xinghe",
+          "category": "COMPANY",
+          "start": 134,
+          "end": 140
+        },
+        {
+          "text": "北京市海淀区中关村南大街27号",
+          "category": "ADDRESS",
+          "start": 231,
+          "end": 246
+        },
+        {
+          "text": "200 Clarendon Street, Boston, MA 02116",
+          "category": "ADDRESS",
+          "start": 256,
+          "end": 294
+        },
+        {
+          "text": "jv.office@xinghe.example",
+          "category": "EMAIL",
+          "start": 300,
+          "end": 324
+        }
+      ],
+      "negative_control": false,
+      "char_count": 325
+    },
+    {
+      "id": "negative_boilerplate",
+      "language": "negative",
+      "path": "corpus/documents/negative_boilerplate.txt",
+      "entities": [],
+      "negative_control": true,
+      "char_count": 353
+    },
+    {
+      "id": "same_surname_people",
+      "language": "zh",
+      "path": "corpus/documents/same_surname_people.txt",
+      "entities": [
+        {
+          "text": "张伟",
+          "category": "PERSON",
+          "start": 8,
+          "end": 10
+        },
+        {
+          "text": "张明",
+          "category": "PERSON",
+          "start": 30,
+          "end": 32
+        },
+        {
+          "text": "北京市朝阳区建国路88号",
+          "category": "ADDRESS",
+          "start": 13,
+          "end": 25
+        },
+        {
+          "text": "北京市海淀区知春路甲48号",
+          "category": "ADDRESS",
+          "start": 35,
+          "end": 48
+        }
+      ],
+      "negative_control": false,
+      "char_count": 70
+    }
+  ],
+  "protected_spans": [
+    "《中华人民共和国民法典》",
+    "《中华人民共和国公司法》",
+    "《原料供应合同》",
+    "Section 10(b)",
+    "GDPR",
+    "原告",
+    "被告",
+    "法定代表人",
+    "甲方",
+    "乙方",
+    "Plaintiff",
+    "Defendant",
+    "Licensor",
+    "Guarantor",
+    "违约金",
+    "Force Majeure",
+    "Confidential Information",
+    "Effective Date",
+    "Governing Law",
+    "北京市第一中级人民法院",
+    "United States District Court"
+  ]
+}
