@@ -139,6 +139,7 @@ def test_doc_input_is_prepared_as_docx_with_an_explicit_format_notice(tmp_path):
 def test_doc_preflight_announces_local_word_conversion_and_docx_output(tmp_path, monkeypatch):
     source = tmp_path / "legacy-input.doc"
     source.write_bytes(b"synthetic legacy doc")
+    monkeypatch.setattr(format_preflight, "_word_com_available", lambda: True)
     monkeypatch.setattr(format_preflight, "_running_word_processes", lambda: ())
 
     report = preflight_document(source)

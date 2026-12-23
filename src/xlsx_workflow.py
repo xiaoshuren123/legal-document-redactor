@@ -150,6 +150,7 @@ def export_reviewed_xlsx(
     groups: Iterable[EntityGroup],
     password: str,
     residual_scanner: Callable[[str], Iterable[object]] | None = None,
+    allow_alias_originals: bool = False,
 ) -> XlsxExportResult:
     source = Path(source_path)
     output = Path(output_path)
@@ -164,7 +165,7 @@ def export_reviewed_xlsx(
         raise ValueError("源文件已变化，或ReviewSession不属于该XLSX。")
 
     group_tuple = tuple(groups)
-    _validate_review_complete(session, group_tuple)
+    _validate_review_complete(session, group_tuple, allow_alias_originals=allow_alias_originals)
     source_provenance_verified = _verify_natural_alias_source_scan(
         session, group_tuple, residual_scanner
     )

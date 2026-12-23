@@ -51,3 +51,13 @@ _pytest_tmp_*/
 # Generated test artifacts
 /test/_artifacts/
 /tests/samples_output/
+
+# Local GGUF weights are downloaded at runtime, never committed.
+/models/*.gguf
+/models/*.bin
+
+# Keep the public acceptance fixtures even though Office/PDF files are ignored elsewhere.
+!/benchmarks/acceptance/documents/
+!/benchmarks/acceptance/documents/**
+
+/benchmarks/acceptance/results/

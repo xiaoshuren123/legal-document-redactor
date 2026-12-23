@@ -94,6 +94,7 @@ def export_reviewed_txt(
     groups: Iterable[EntityGroup],
     password: str,
     residual_scanner: Callable[[str], Iterable[object]] | None = None,
+    allow_alias_originals: bool = False,
 ) -> TxtExportResult:
     """将已完成复核的 TXT 导出为脱敏文本和版本化加密映射。"""
     source = Path(source_path)
@@ -108,7 +109,7 @@ def export_reviewed_txt(
         raise ValueError("源文件已变化，或 ReviewSession 不属于该 TXT。")
 
     group_tuple = tuple(groups)
-    _validate_review_complete(session, group_tuple)
+    _validate_review_complete(session, group_tuple, allow_alias_originals=allow_alias_originals)
     source_provenance_verified = _verify_natural_alias_source_scan(
         session, group_tuple, residual_scanner
     )
@@ -246,6 +247,8 @@ def restore_reviewed_txt(
 def _validate_review_complete(
     session: ReviewSession,
     groups: tuple[EntityGroup, ...],
+    *,
+    allow_alias_originals: bool = False,
 ) -> None:
     unresolved = [
         item.id
@@ -270,7 +273,7 @@ def _validate_review_complete(
             occurrence_by_id[occurrence_id].text
             for occurrence_id in group.occurrence_ids
         }
-        if len(originals) > 1:
+        if len(originals) > 1 and not allow_alias_originals:
             raise ValueError("TXT 严格还原暂不允许同一 Token 绑定不同原文。")
 
 
