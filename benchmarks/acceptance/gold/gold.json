@@ -1,0 +1,681 @@
+[
+  {
+    "file": "zh_contract.txt",
+    "language": "zh",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "HT-2024-BJ-0091"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ],
+      [
+        "COMPANY",
+        "星河科技"
+      ],
+      [
+        "PERSON",
+        "张明远"
+      ],
+      [
+        "ID_CARD",
+        "110101198506153214"
+      ],
+      [
+        "PHONE",
+        "13800138000"
+      ],
+      [
+        "EMAIL",
+        "mingyuan.zhang@example.com"
+      ],
+      [
+        "COMPANY",
+        "上海云栖数据科技有限公司"
+      ],
+      [
+        "PERSON",
+        "李慧敏"
+      ],
+      [
+        "BANK_CARD",
+        "6222020200112345678"
+      ],
+      [
+        "USCC",
+        "91310000MA1K3XQ12X"
+      ],
+      [
+        "ADDRESS",
+        "北京市海淀区中关村大街27号"
+      ],
+      [
+        "MONEY",
+        "人民币500万元"
+      ]
+    ]
+  },
+  {
+    "file": "zh_contract.docx",
+    "language": "zh",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "HT-2024-BJ-0091"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ],
+      [
+        "COMPANY",
+        "星河科技"
+      ],
+      [
+        "PERSON",
+        "张明远"
+      ],
+      [
+        "ID_CARD",
+        "110101198506153214"
+      ],
+      [
+        "PHONE",
+        "13800138000"
+      ],
+      [
+        "EMAIL",
+        "mingyuan.zhang@example.com"
+      ],
+      [
+        "COMPANY",
+        "上海云栖数据科技有限公司"
+      ],
+      [
+        "PERSON",
+        "李慧敏"
+      ],
+      [
+        "BANK_CARD",
+        "6222020200112345678"
+      ],
+      [
+        "USCC",
+        "91310000MA1K3XQ12X"
+      ],
+      [
+        "ADDRESS",
+        "北京市海淀区中关村大街27号"
+      ],
+      [
+        "MONEY",
+        "人民币500万元"
+      ]
+    ]
+  },
+  {
+    "file": "zh_contract.pdf",
+    "language": "zh",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "HT-2024-BJ-0091"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ],
+      [
+        "COMPANY",
+        "星河科技"
+      ],
+      [
+        "PERSON",
+        "张明远"
+      ],
+      [
+        "ID_CARD",
+        "110101198506153214"
+      ],
+      [
+        "PHONE",
+        "13800138000"
+      ],
+      [
+        "EMAIL",
+        "mingyuan.zhang@example.com"
+      ],
+      [
+        "COMPANY",
+        "上海云栖数据科技有限公司"
+      ],
+      [
+        "PERSON",
+        "李慧敏"
+      ],
+      [
+        "BANK_CARD",
+        "6222020200112345678"
+      ],
+      [
+        "USCC",
+        "91310000MA1K3XQ12X"
+      ],
+      [
+        "ADDRESS",
+        "北京市海淀区中关村大街27号"
+      ],
+      [
+        "MONEY",
+        "人民币500万元"
+      ]
+    ]
+  },
+  {
+    "file": "en_nda.txt",
+    "language": "en",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "NDA-2024-US-4418"
+      ],
+      [
+        "COMPANY",
+        "Acme Holdings Ltd."
+      ],
+      [
+        "COMPANY",
+        "Acme"
+      ],
+      [
+        "COMPANY",
+        "Northwind Traders LLC"
+      ],
+      [
+        "PERSON",
+        "Alice Chen"
+      ],
+      [
+        "EMAIL",
+        "alice.chen@example.com"
+      ],
+      [
+        "ID_CARD",
+        "123-45-6789"
+      ],
+      [
+        "PASSPORT",
+        "E12345678"
+      ],
+      [
+        "PHONE",
+        "+1 212 555 0199"
+      ],
+      [
+        "ADDRESS",
+        "350 Fifth Avenue, New York, NY 10118"
+      ]
+    ]
+  },
+  {
+    "file": "en_nda.docx",
+    "language": "en",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "NDA-2024-US-4418"
+      ],
+      [
+        "COMPANY",
+        "Acme Holdings Ltd."
+      ],
+      [
+        "COMPANY",
+        "Acme"
+      ],
+      [
+        "COMPANY",
+        "Northwind Traders LLC"
+      ],
+      [
+        "PERSON",
+        "Alice Chen"
+      ],
+      [
+        "EMAIL",
+        "alice.chen@example.com"
+      ],
+      [
+        "ID_CARD",
+        "123-45-6789"
+      ],
+      [
+        "PASSPORT",
+        "E12345678"
+      ],
+      [
+        "PHONE",
+        "+1 212 555 0199"
+      ],
+      [
+        "ADDRESS",
+        "350 Fifth Avenue, New York, NY 10118"
+      ]
+    ]
+  },
+  {
+    "file": "en_nda.pdf",
+    "language": "en",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "NDA-2024-US-4418"
+      ],
+      [
+        "COMPANY",
+        "Acme Holdings Ltd."
+      ],
+      [
+        "COMPANY",
+        "Acme"
+      ],
+      [
+        "COMPANY",
+        "Northwind Traders LLC"
+      ],
+      [
+        "PERSON",
+        "Alice Chen"
+      ],
+      [
+        "EMAIL",
+        "alice.chen@example.com"
+      ],
+      [
+        "ID_CARD",
+        "123-45-6789"
+      ],
+      [
+        "PASSPORT",
+        "E12345678"
+      ],
+      [
+        "PHONE",
+        "+1 212 555 0199"
+      ],
+      [
+        "ADDRESS",
+        "350 Fifth Avenue, New York, NY 10118"
+      ]
+    ]
+  },
+  {
+    "file": "zh_pleading.txt",
+    "language": "zh",
+    "entities": [
+      [
+        "CASE_NO",
+        "（2024）京01民终123号"
+      ],
+      [
+        "PERSON",
+        "王建国"
+      ],
+      [
+        "ID_CARD",
+        "110101198506153214"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ],
+      [
+        "PERSON",
+        "赵小芳"
+      ],
+      [
+        "PHONE",
+        "13900139000"
+      ],
+      [
+        "ADDRESS",
+        "北京市朝阳区建国路88号"
+      ]
+    ]
+  },
+  {
+    "file": "zh_pleading.docx",
+    "language": "zh",
+    "entities": [
+      [
+        "CASE_NO",
+        "（2024）京01民终123号"
+      ],
+      [
+        "PERSON",
+        "王建国"
+      ],
+      [
+        "ID_CARD",
+        "110101198506153214"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ],
+      [
+        "PERSON",
+        "赵小芳"
+      ],
+      [
+        "PHONE",
+        "13900139000"
+      ],
+      [
+        "ADDRESS",
+        "北京市朝阳区建国路88号"
+      ]
+    ]
+  },
+  {
+    "file": "zh_pleading.pdf",
+    "language": "zh",
+    "entities": [
+      [
+        "CASE_NO",
+        "（2024）京01民终123号"
+      ],
+      [
+        "PERSON",
+        "王建国"
+      ],
+      [
+        "ID_CARD",
+        "110101198506153214"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ],
+      [
+        "PERSON",
+        "赵小芳"
+      ],
+      [
+        "PHONE",
+        "13900139000"
+      ],
+      [
+        "ADDRESS",
+        "北京市朝阳区建国路88号"
+      ]
+    ]
+  },
+  {
+    "file": "en_judgment.txt",
+    "language": "en",
+    "entities": [
+      [
+        "CASE_NO",
+        "1:24-cv-01882"
+      ],
+      [
+        "PERSON",
+        "Alice Chen"
+      ],
+      [
+        "COMPANY",
+        "Acme Holdings Ltd."
+      ],
+      [
+        "PERSON",
+        "Jordan Hale"
+      ],
+      [
+        "EMAIL",
+        "jordan.hale@example.com"
+      ],
+      [
+        "MONEY",
+        "USD 250,000"
+      ]
+    ]
+  },
+  {
+    "file": "en_judgment.docx",
+    "language": "en",
+    "entities": [
+      [
+        "CASE_NO",
+        "1:24-cv-01882"
+      ],
+      [
+        "PERSON",
+        "Alice Chen"
+      ],
+      [
+        "COMPANY",
+        "Acme Holdings Ltd."
+      ],
+      [
+        "PERSON",
+        "Jordan Hale"
+      ],
+      [
+        "EMAIL",
+        "jordan.hale@example.com"
+      ],
+      [
+        "MONEY",
+        "USD 250,000"
+      ]
+    ]
+  },
+  {
+    "file": "en_judgment.pdf",
+    "language": "en",
+    "entities": [
+      [
+        "CASE_NO",
+        "1:24-cv-01882"
+      ],
+      [
+        "PERSON",
+        "Alice Chen"
+      ],
+      [
+        "COMPANY",
+        "Acme Holdings Ltd."
+      ],
+      [
+        "PERSON",
+        "Jordan Hale"
+      ],
+      [
+        "EMAIL",
+        "jordan.hale@example.com"
+      ],
+      [
+        "MONEY",
+        "USD 250,000"
+      ]
+    ]
+  },
+  {
+    "file": "bilingual.txt",
+    "language": "bilingual.txt",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "JV-2024-SH-INTL-0892"
+      ],
+      [
+        "COMPANY",
+        "上海浩远科技集团股份有限公司"
+      ],
+      [
+        "COMPANY",
+        "Pacific Horizon Holdings Corporation"
+      ],
+      [
+        "PERSON",
+        "陈伟明"
+      ],
+      [
+        "ID_CARD",
+        "310115198203156718"
+      ],
+      [
+        "PASSPORT",
+        "E12345678"
+      ],
+      [
+        "PHONE",
+        "13817654321"
+      ],
+      [
+        "EMAIL",
+        "weiming.chen@example.com"
+      ],
+      [
+        "PERSON",
+        "Chen Weiming"
+      ],
+      [
+        "ADDRESS",
+        "上海市浦东新区世纪大道1088号"
+      ]
+    ]
+  },
+  {
+    "file": "bilingual.docx",
+    "language": "bilingual.txt",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "JV-2024-SH-INTL-0892"
+      ],
+      [
+        "COMPANY",
+        "上海浩远科技集团股份有限公司"
+      ],
+      [
+        "COMPANY",
+        "Pacific Horizon Holdings Corporation"
+      ],
+      [
+        "PERSON",
+        "陈伟明"
+      ],
+      [
+        "ID_CARD",
+        "310115198203156718"
+      ],
+      [
+        "PASSPORT",
+        "E12345678"
+      ],
+      [
+        "PHONE",
+        "13817654321"
+      ],
+      [
+        "EMAIL",
+        "weiming.chen@example.com"
+      ],
+      [
+        "PERSON",
+        "Chen Weiming"
+      ],
+      [
+        "ADDRESS",
+        "上海市浦东新区世纪大道1088号"
+      ]
+    ]
+  },
+  {
+    "file": "bilingual.pdf",
+    "language": "bilingual.txt",
+    "entities": [
+      [
+        "CONTRACT_NO",
+        "JV-2024-SH-INTL-0892"
+      ],
+      [
+        "COMPANY",
+        "上海浩远科技集团股份有限公司"
+      ],
+      [
+        "COMPANY",
+        "Pacific Horizon Holdings Corporation"
+      ],
+      [
+        "PERSON",
+        "陈伟明"
+      ],
+      [
+        "ID_CARD",
+        "310115198203156718"
+      ],
+      [
+        "PASSPORT",
+        "E12345678"
+      ],
+      [
+        "PHONE",
+        "13817654321"
+      ],
+      [
+        "EMAIL",
+        "weiming.chen@example.com"
+      ],
+      [
+        "PERSON",
+        "Chen Weiming"
+      ],
+      [
+        "ADDRESS",
+        "上海市浦东新区世纪大道1088号"
+      ]
+    ]
+  },
+  {
+    "file": "zh_table.xlsx",
+    "language": "zh",
+    "entities": [
+      [
+        "PERSON",
+        "张明远"
+      ],
+      [
+        "PHONE",
+        "13800138000"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ]
+    ]
+  },
+  {
+    "file": "zh_scanned.pdf",
+    "language": "zh",
+    "entities": [
+      [
+        "PERSON",
+        "张明远"
+      ],
+      [
+        "PHONE",
+        "13800138000"
+      ],
+      [
+        "COMPANY",
+        "北京星河科技有限公司"
+      ]
+    ],
+    "scanned": true
+  }
+]

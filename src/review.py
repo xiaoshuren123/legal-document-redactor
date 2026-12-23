@@ -989,8 +989,8 @@ def _restore_marked_aliases(
     expected = Counter()
     originals: dict[str, deque[str]] = defaultdict(deque)
     for group in groups:
-        if len(group.original_values) != 1:
-            raise ValueError("标识假名的一个主体只能绑定一个原文值。")
+        if not group.original_values:
+            raise ValueError("标识假名的一个主体必须绑定原文值。")
         for item in group.occurrences:
             expected[group.emitted_text] += 1
             originals[group.emitted_text].append(item.original)

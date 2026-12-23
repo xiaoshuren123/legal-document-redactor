@@ -52,6 +52,7 @@ def test_gui_confirms_doc_conversion_before_recognizing_prepared_docx(tmp_path, 
     app = QApplication.instance() or QApplication([])
     source = tmp_path / "legacy.doc"
     source.write_bytes(b"synthetic legacy doc")
+    monkeypatch.setattr("src.format_preflight._word_com_available", lambda: True)
     monkeypatch.setattr("src.format_preflight._running_word_processes", lambda: ())
     prompts = []
     critical_messages = []

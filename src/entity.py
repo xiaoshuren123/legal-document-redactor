@@ -51,6 +51,11 @@ CATEGORY_META = {
     "TRADEMARK_NAME":           {"label": "商标名称",       "color": "#FF7043"},  # 浅橙红
     "SOFTWARE_COPYRIGHT_NAME":  {"label": "软件著作权名称", "color": "#AB47BC"},  # 浅深紫
     "WORK_COPYRIGHT_NAME":      {"label": "作品著作权名称", "color": "#EC407A"},  # 玫红（区别于其他三类）
+    # Track B 扩展类别：日期、案号、护照。颜色保持全局唯一。
+    "DATE":                     {"label": "日期",         "color": "#5D4037"},
+    "CASE_NO":                  {"label": "案号",         "color": "#283593"},
+    "PASSPORT":                 {"label": "护照号",       "color": "#AD1457"},
+    "CUSTOM":                   {"label": "自定义",       "color": "#6D4C41"},
 }
 
 

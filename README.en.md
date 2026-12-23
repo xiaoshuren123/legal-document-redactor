@@ -2,7 +2,7 @@
 
 # Legal Document Redactor
 
-**Lightweight, local legal-document redaction without a local LLM**
+**Lightweight local-LLM legal-document redaction for Chinese and English files**
 
 Rules and NER find candidates; legal professionals make the final decisions.<br>
 The tool automates consistent replacement, encrypted mappings, and controlled restoration instead of repeated marking, lookup tables, and Find and Replace.
@@ -11,8 +11,8 @@ The tool automates consistent replacement, encrypted mappings, and controlled re
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?logo=windows)
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
-![Local LLM](https://img.shields.io/badge/Local%20LLM-Not%20Required-6f42c1)
-![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
+![Local LLM](https://img.shields.io/badge/Local%20LLM-Qwen2.5--3B%20Q4-6f42c1)
+![Tests](https://img.shields.io/badge/Tests-487%20passed-brightgreen)
 
 [简体中文](README.md) · [Why this project](#why-this-project) · [Quick start](#quick-start) · [Synthetic dataset](#synthetic-dataset) · [Report an issue](https://github.com/xiaoshuren123/legal-document-redactor/issues)
 
@@ -167,6 +167,15 @@ Export is blocked unless the workflow can verify:
 | PPTX | No strict workflow yet | Do not bypass the format preflight |
 
 The current release processes one file at a time. Automated recognition does not replace legal, privacy, or compliance review.
+
+## Track B: local LLM workbench
+
+This branch adds a lightweight local-LLM extraction engine. The model returns structured spans only; every span is grounded back to the original offsets. Rules still own checksum-validated identifiers. See [`docs/ACCEPTANCE_REPORT_LOCAL_LLM.md`](docs/ACCEPTANCE_REPORT_LOCAL_LLM.md).
+
+```bash
+python run_cli.py detect contract.txt
+python run_cli.py serve --host 127.0.0.1 --port 8765
+```
 
 ## Quick start
 

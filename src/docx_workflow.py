@@ -124,6 +124,7 @@ def export_reviewed_docx(
     groups: Iterable[EntityGroup],
     password: str,
     residual_scanner: Callable[[str], Iterable[object]] | None = None,
+    allow_alias_originals: bool = False,
 ) -> DocxExportResult:
     """将已完成复核的 DOCX 导出为可读假名和版本化加密映射（保留排版）。"""
     source = Path(source_path)
@@ -143,7 +144,7 @@ def export_reviewed_docx(
 
     # 复核完整性
     group_tuple = tuple(groups)
-    _validate_review_complete(session, group_tuple)
+    _validate_review_complete(session, group_tuple, allow_alias_originals=allow_alias_originals)
     source_provenance_verified = _verify_natural_alias_source_scan(
         session, group_tuple, residual_scanner
     )
@@ -297,18 +298,20 @@ def restore_reviewed_docx(
 def _build_restore_edits(blocks, mapping):
     """每个实际替换串只扫描一次，避免同组多 occurrence 生成重叠 edit。"""
     mode = _mapping_mode(mapping)
-    original_by_text = {}
+    originals_by_block_text = {}
+    eligible_texts = set()
     for group in mapping.groups:
-        originals = group.original_values
-        if len(originals) != 1:
-            raise ValueError("一个替换主体只能绑定一个原文值。")
-        original_by_text[group.emitted_text] = originals[0]
+        if not group.original_values:
+            raise ValueError("一个替换主体必须绑定原文值。")
+        eligible_texts.add(group.emitted_text)
+        for item in group.occurrences:
+            originals_by_block_text.setdefault((item.block_id, group.emitted_text), []).append(item.original)
     edits = {}
     for block in blocks:
-        eligible = dict(original_by_text)
+        eligible = set(eligible_texts)
         if mode is ReplacementMode.LEGACY_TOKEN:
             eligible = {
-                group.emitted_text: original_by_text[group.emitted_text]
+                group.emitted_text
                 for group in mapping.groups
                 if any(item.block_id == block.id for item in group.occurrences)
             }
@@ -317,9 +320,16 @@ def _build_restore_edits(blocks, mapping):
         pattern = re.compile(
             "|".join(re.escape(text) for text in sorted(eligible, key=len, reverse=True))
         )
+        queues = {
+            text: list(originals_by_block_text.get((block.id, text), []))
+            for text in eligible
+        }
         for match in pattern.finditer(block.text):
             emitted_text = match.group(0)
+            queue = queues.get(emitted_text) or []
+            if not queue:
+                raise ValueError("一个替换主体缺少可还原原文。")
             edits.setdefault(block.id, []).append(
-                (match.start(), match.end(), eligible[emitted_text])
+                (match.start(), match.end(), queue.pop(0))
             )
     return edits

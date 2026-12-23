@@ -2,7 +2,7 @@
 
 # Legal Document Redactor
 
-**轻量、本地、无需本地 LLM（大语言模型）的法律文书脱敏工作台**
+**轻量本地 LLM 驱动的中英文法律文书脱敏工作台**
 
 规则与 NER（命名实体识别）负责批量发现候选，法律专业人员负责最终判断；<br>
 工具自动完成一致替换、加密映射和受控还原，替代反复标记、维护词表与 `Ctrl+H`。
@@ -11,8 +11,8 @@
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?logo=windows)
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
-![Local LLM](https://img.shields.io/badge/Local%20LLM-Not%20Required-6f42c1)
-![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
+![Local LLM](https://img.shields.io/badge/Local%20LLM-Qwen2.5--3B%20Q4-6f42c1)
+![Tests](https://img.shields.io/badge/Tests-487%20passed-brightgreen)
 
 [English](README.en.md) · [项目亮点](#为什么值得关注) · [快速开始](#快速开始) · [合成数据集](#合成数据集) · [反馈问题](https://github.com/xiaoshuren123/legal-document-redactor/issues)
 
@@ -184,6 +184,15 @@ flowchart LR
 | PPTX | 暂不支持严格工作流 | 不应绕过格式预检强行处理 |
 
 当前版本一次处理一个文件。自动识别不能替代人工审查，也不构成法律、合规或数据保护意见。
+
+## Track B：本地 LLM 工作台
+
+本分支增加轻量本地 LLM 结构化抽取。模型只返回实体片段，所有片段必须回标到原文偏移。证件号、信用代码、银行卡等仍由规则引擎负责。详见 [`docs/ACCEPTANCE_REPORT_LOCAL_LLM.md`](docs/ACCEPTANCE_REPORT_LOCAL_LLM.md)。
+
+```bash
+python run_cli.py detect contract.txt
+python run_cli.py serve --host 127.0.0.1 --port 8765
+```
 
 ## 快速开始
 

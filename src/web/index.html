@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>法律文书脱敏工作台 · 本地 LLM</title>
+  <style>
+    :root { --bg:#0f172a; --panel:#111827; --line:#1f2937; --text:#e5e7eb; --muted:#94a3b8; --rule:#38bdf8; --llm:#c084fc; --ok:#34d399; --bad:#fb7185; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Segoe UI", "WenQuanYi Micro Hei", sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+    h1 { font-size:18px; margin:0; }
+    .muted { color:var(--muted); font-size:13px; }
+    main { display:grid; grid-template-columns: 1.1fr 1.1fr 0.9fr; gap:12px; padding:12px; height: calc(100vh - 74px); }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:10px; display:flex; flex-direction:column; min-height:0; }
+    section h2 { margin:0; padding:10px 12px; font-size:14px; border-bottom:1px solid var(--line); }
+    pre { margin:0; padding:12px; overflow:auto; white-space:pre-wrap; flex:1; font-size:13px; line-height:1.5; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; padding:10px 12px; border-bottom:1px solid var(--line); }
+    input, select, button { background:#0b1220; color:var(--text); border:1px solid #334155; border-radius:6px; padding:6px 8px; }
+    button { cursor:pointer; }
+    button.primary { background:#1d4ed8; border-color:#1d4ed8; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { border-bottom:1px solid var(--line); padding:6px; text-align:left; vertical-align:top; }
+    .tag-rule { color:var(--rule); }
+    .tag-llm { color:var(--llm); }
+    .list { overflow:auto; flex:1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>法律文书脱敏工作台</h1>
+      <div class="muted">本地运行 · 127.0.0.1 · 规则与本地 LLM 候选分色 · 文档内容不出机</div>
+    </div>
+    <div class="muted" id="modelInfo">尚未加载模型</div>
+  </header>
+  <main>
+    <section>
+      <h2>原文</h2>
+      <div class="toolbar">
+        <input type="file" id="file" />
+        <select id="preset">
+          <option value="ai_review">AI 审阅（标识假名）</option>
+          <option value="court_share">对外/法庭分享</option>
+          <option value="irreversible">不可逆涂黑</option>
+        </select>
+        <label class="muted"><input type="checkbox" id="useLlm" checked /> 启用本地 LLM</label>
+        <button class="primary" id="detectBtn">识别</button>
+      </div>
+      <pre id="original">请选择 TXT / DOCX / XLSX / PDF 文件。</pre>
+    </section>
+    <section>
+      <h2>脱敏预览</h2>
+      <div class="toolbar">
+        <input type="password" id="password" placeholder="映射表密码" />
+        <button class="primary" id="exportBtn">确认并导出</button>
+      </div>
+      <pre id="preview">复核完成后导出，预览将显示在这里。</pre>
+    </section>
+    <section>
+      <h2>实体列表</h2>
+      <div class="toolbar">
+        <button id="confirmAll">全部确认</button>
+        <button id="rejectSel">驳回所选</button>
+      </div>
+      <div class="list">
+        <table>
+          <thead><tr><th></th><th>来源</th><th>类别</th><th>原文</th><th>状态</th></tr></thead>
+          <tbody id="entities"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    let sessionId = null;
+    const $ = (id) => document.getElementById(id);
+
+    function sourceClass(sources) {
+      return (sources || []).some(s => String(s).includes("local-llm")) ? "tag-llm" : "tag-rule";
+    }
+
+    function renderEntities(entities) {
+      $("entities").innerHTML = entities.map(item => `
+        <tr>
+          <td><input type="checkbox" data-id="${item.id}" /></td>
+          <td class="${sourceClass(item.sources)}">${item.origin}<br>${(item.sources||[]).join(", ")}</td>
+          <td>${item.category}</td>
+          <td>${item.text}</td>
+          <td>${item.status}</td>
+        </tr>`).join("");
+    }
+
+    $("detectBtn").onclick = async () => {
+      const file = $("file").files[0];
+      if (!file) return alert("请先选择文件");
+      const body = new FormData();
+      body.append("file", file);
+      body.append("preset", $("preset").value);
+      body.append("use_llm", $("useLlm").checked ? "true" : "false");
+      const res = await fetch("/api/detect", { method:"POST", body });
+      const data = await res.json();
+      sessionId = data.session_id;
+      $("original").textContent = data.original;
+      $("modelInfo").textContent = (data.model || "rules-only") + " · " + (data.languages || []).join("/");
+      renderEntities(data.entities || []);
+    };
+
+    $("confirmAll").onclick = async () => {
+      if (!sessionId) return;
+      const ids = [...document.querySelectorAll("#entities input[type=checkbox]")].map(el => el.dataset.id);
+      await fetch("/api/decide", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, action:"confirm", ids })});
+      [...document.querySelectorAll("#entities td:last-child")].forEach(td => td.textContent = "confirmed");
+    };
+
+    $("rejectSel").onclick = async () => {
+      if (!sessionId) return;
+      const ids = [...document.querySelectorAll("#entities input[type=checkbox]:checked")].map(el => el.dataset.id);
+      await fetch("/api/decide", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, action:"reject", ids })});
+    };
+
+    $("exportBtn").onclick = async () => {
+      if (!sessionId) return;
+      const password = $("password").value;
+      if (!password) return alert("请输入映射表密码");
+      const res = await fetch("/api/export", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, password, preset: $("preset").value })});
+      const data = await res.json();
+      if (!res.ok) return alert(data.detail || "导出失败");
+      $("preview").textContent = data.preview || "";
+    };
+  </script>
+</body>
+</html>

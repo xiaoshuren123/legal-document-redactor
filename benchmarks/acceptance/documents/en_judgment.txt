@@ -1,0 +1,7 @@
+UNITED STATES DISTRICT COURT
+Case No.: 1:24-cv-01882
+Plaintiff: Alice Chen
+Defendant: Acme Holdings Ltd.
+Counsel: Jordan Hale
+Email: jordan.hale@example.com
+The Court orders Acme Holdings Ltd. to pay USD 250,000.
