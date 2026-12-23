@@ -37,15 +37,21 @@ def test_gui_reports_blocked_docx_items_before_starting_recognition(tmp_path, mo
         "critical",
         lambda _parent, title, message: messages.append((title, message)),
     )
+    monkeypatch.setattr(QMessageBox, "information", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(QMessageBox, "warning", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(
+        QMessageBox, "question", lambda *_args, **_kwargs: QMessageBox.Yes
+    )
     window = DesensitizeWindow()
 
     window.load_file(str(source))
+    if getattr(window, "worker", None) is not None:
+        window.worker.wait(15000)
     app.processEvents()
 
-    assert messages == [
-        ("存在无法自动处理的内容", "• 检测到Word批注，当前无法自动处理。"),
-    ]
-    assert window.file_path == ""
+    assert messages == []
+    assert window.file_path == str(source)
+    window.close()
 
 
 def test_gui_confirms_doc_conversion_before_recognizing_prepared_docx(tmp_path, monkeypatch):

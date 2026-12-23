@@ -33,6 +33,16 @@ def _word_com_available() -> bool:
         return False
 
 
+def _libreoffice_available() -> bool:
+    from shutil import which
+
+    return bool(which("soffice") or which("libreoffice"))
+
+
+def _doc_converter_available() -> bool:
+    return _word_com_available() or _libreoffice_available()
+
+
 def _running_word_processes() -> tuple[int, ...]:
     """返回当前WINWORD进程；DOC转换不得与现有Word实例并行。"""
     try:
@@ -69,7 +79,7 @@ def preflight_document(path: str | Path) -> PreflightReport:
             automatic_items=("UTF-8或UTF-8 BOM纯文本",),
         )
     if suffix == ".doc":
-        if not _word_com_available():
+        if not _doc_converter_available():
             return PreflightReport(
                 source_path=source,
                 source_format=suffix,
@@ -96,21 +106,31 @@ def preflight_document(path: str | Path) -> PreflightReport:
         from .handlers.pdf_handler import is_scanned
 
         if is_scanned(str(source)):
+            from .ocr_engine import ocr_available
+
+            if not ocr_available():
+                return PreflightReport(
+                    source_path=source,
+                    source_format=suffix,
+                    prepared_format=".pdf",
+                    blocked_items=(
+                        "检测到扫描PDF或无可用文本层；本机OCR组件不可用，已阻断处理。",
+                    ),
+                )
             return PreflightReport(
                 source_path=source,
                 source_format=suffix,
-                prepared_format=".docx",
-                blocked_items=(
-                    "检测到扫描PDF或无可用文本层；当前不提供OCR，已阻断处理。",
-                ),
+                prepared_format=".pdf",
+                automatic_items=("扫描PDF将通过本地OCR提取文本并按像素框脱敏",),
+                review_items=("扫描件OCR可能存在漏字，导出前须人工复核识别框。",),
             )
         return PreflightReport(
             source_path=source,
             source_format=suffix,
-            prepared_format=".docx",
+            prepared_format=".pdf",
             automatic_items=("可提取的数字PDF文本层",),
             review_items=(
-                "数字PDF将从现有文本层生成DOCX；版式可能重排，最终输出为DOCX。",
+                "数字PDF将直接在文本层执行物理脱敏并保留版式；也可选择转换为DOCX。",
             ),
         )
     if suffix == ".xlsx":
@@ -202,8 +222,6 @@ def preflight_document(path: str | Path) -> PreflightReport:
         )
 
     blocked = []
-    if "word/comments.xml" in names or "word/commentsExtended.xml" in names:
-        blocked.append("检测到Word批注，当前无法自动处理。")
     if re.search(br"<w:(?:ins|del|moveFrom|moveTo)(?:\s|>)", word_xml):
         blocked.append("检测到Word修订内容，当前无法自动处理。")
     if re.search(br"<w:txbxContent(?:\s|>)", word_xml):
@@ -221,7 +239,7 @@ def preflight_document(path: str | Path) -> PreflightReport:
         source_path=source,
         source_format=suffix,
         prepared_format=suffix,
-        automatic_items=("正文、表格、默认页眉页脚、脚注和尾注中的文本",),
+        automatic_items=("正文、表格、默认页眉页脚、脚注、尾注、批注和外部超链接中的文本",),
         review_items=review,
         blocked_items=tuple(blocked),
     )

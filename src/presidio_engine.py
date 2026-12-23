@@ -20,7 +20,10 @@ import re
 import warnings
 warnings.filterwarnings("ignore")
 
+from .compat import apply_torch_jit_shim
 from .entity import RecognizedEntity
+
+apply_torch_jit_shim()
 
 # Presidio 实体类型 -> 本工具 category 的映射
 # 只保留与法律文书相关的实体类型

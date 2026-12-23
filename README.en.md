@@ -12,7 +12,7 @@ The tool automates consistent replacement, encrypted mappings, and controlled re
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?logo=windows)
 ![Privacy](https://img.shields.io/badge/Privacy-Local%20%26%20Offline-2ea44f)
 ![Local LLM](https://img.shields.io/badge/Local%20LLM-Not%20Required-6f42c1)
-![Tests](https://img.shields.io/badge/Tests-471%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-480%20passed-brightgreen)
 
 [简体中文](README.md) · [Why this project](#why-this-project) · [Quick start](#quick-start) · [Synthetic dataset](#synthetic-dataset) · [Report an issue](https://github.com/xiaoshuren123/legal-document-redactor/issues)
 

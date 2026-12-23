@@ -8,7 +8,7 @@ from src.review import DocumentBlock, ReviewSession
 from src.workflow_registry import export_reviewed, load_document, restore_reviewed
 
 
-@pytest.mark.parametrize("extension", [".doc", ".pptx", ".pdf"])
+@pytest.mark.parametrize("extension", [".doc", ".pptx"])
 def test_unapproved_format_is_blocked_before_any_output_is_created(tmp_path, extension):
     source = tmp_path / f"source{extension}"
     output = tmp_path / f"masked{extension}"
@@ -96,7 +96,7 @@ def test_registry_routes_preflight_clean_xlsx_to_strict_export(tmp_path):
     restored_book.close()
 
 
-@pytest.mark.parametrize("extension", [".doc", ".pdf", ".pptx"])
+@pytest.mark.parametrize("extension", [".doc", ".pptx"])
 def test_restore_registry_rejects_formats_without_strict_roundtrip(tmp_path, extension):
     masked = tmp_path / f"masked{extension}"
     mapping = tmp_path / "masked.mapping.enc"

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>法律文书脱敏工作台 · Non-LLM</title>
+  <style>
+    :root { --bg:#f4f1ea; --ink:#1f2933; --rule:#0f766e; --model:#9a3412; --card:#fff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Source Han Sans SC", "Noto Sans SC", sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:16px 24px; background:#1f2933; color:#fff; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { font-size:18px; margin:0; font-weight:600; }
+    main { display:grid; grid-template-columns: 1.1fr 1.1fr 0.9fr; gap:12px; padding:12px; min-height: calc(100vh - 64px); }
+    section { background:var(--card); border-radius:10px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); display:flex; flex-direction:column; min-height:0; }
+    h2 { margin:0 0 8px; font-size:14px; letter-spacing:.04em; text-transform:uppercase; color:#52606d; }
+    pre { white-space:pre-wrap; overflow:auto; flex:1; margin:0; font-size:13px; line-height:1.55; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { border-bottom:1px solid #e4e7eb; padding:6px 4px; text-align:left; vertical-align:top; }
+    .rule { color:var(--rule); font-weight:600; }
+    .model { color:var(--model); font-weight:600; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    button, select, input { font: inherit; }
+    button { background:#1f2933; color:#fff; border:0; border-radius:6px; padding:6px 10px; cursor:pointer; }
+    button.secondary { background:#52606d; }
+    .status { font-size:12px; color:#7b8794; }
+    @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>法律文书脱敏工作台 · 非 LLM 本地引擎</h1>
+    <div class="status" id="status">仅监听本机，文档内容不出域</div>
+  </header>
+  <main>
+    <section>
+      <h2>原文</h2>
+      <div class="toolbar">
+        <input type="file" id="file" />
+        <select id="preset"></select>
+        <button id="recognize">识别</button>
+      </div>
+      <pre id="original">上传 TXT / DOCX / XLSX / PDF 后开始识别。</pre>
+    </section>
+    <section>
+      <h2>脱敏预览</h2>
+      <div class="toolbar">
+        <input id="password" type="password" placeholder="映射表密码" />
+        <button id="export">确认并导出</button>
+        <button class="secondary" id="restore">还原</button>
+      </div>
+      <pre id="preview">完成复核后在此显示脱敏结果。</pre>
+    </section>
+    <section>
+      <h2>候选实体 · 规则 / 模型</h2>
+      <div class="toolbar">
+        <button id="confirmAll">全部确认</button>
+        <button class="secondary" id="rejectSelected">驳回所选</button>
+      </div>
+      <div style="overflow:auto; flex:1;">
+        <table>
+          <thead><tr><th></th><th>文本</th><th>类别</th><th>来源</th></tr></thead>
+          <tbody id="entities"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    let sessionId = null;
+    const $ = (id) => document.getElementById(id);
+    async function loadPresets() {
+      const items = await fetch("/api/presets").then(r => r.json());
+      $("preset").innerHTML = `<option value="">默认策略</option>` + items.map(p => `<option value="${p.id}">${p.label}</option>`).join("");
+    }
+    function renderEntities(entities) {
+      $("entities").innerHTML = entities.map(item => `
+        <tr>
+          <td><input type="checkbox" data-id="${item.id}" checked /></td>
+          <td>${item.text}</td>
+          <td>${item.category}</td>
+          <td class="${item.origin === "ner" || item.origin === "model" ? "model" : "rule"}">${item.origin}<br><small>${(item.sources||[]).join(", ")}</small></td>
+        </tr>`).join("");
+    }
+    $("recognize").onclick = async () => {
+      const file = $("file").files[0];
+      if (!file) return alert("请选择文件");
+      $("status").textContent = "正在本地识别…";
+      const body = new FormData();
+      body.append("file", file);
+      if ($("preset").value) body.append("preset", $("preset").value);
+      const data = await fetch("/api/recognize", { method:"POST", body }).then(r => r.json());
+      if (data.error) { alert(data.error); return; }
+      sessionId = data.session_id;
+      $("original").textContent = data.original;
+      renderEntities(data.entities);
+      $("status").textContent = `识别完成 · ${data.language} · ${data.entities.length} 个候选`;
+    };
+    $("confirmAll").onclick = async () => {
+      if (!sessionId) return;
+      const ids = [...document.querySelectorAll("#entities input:checked")].map(el => el.dataset.id);
+      if (!ids.length) return;
+      await fetch("/api/decide", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, action:"confirm", occurrence_ids: ids })});
+      $("status").textContent = "已确认所选候选";
+    };
+    $("rejectSelected").onclick = async () => {
+      if (!sessionId) return;
+      const ids = [...document.querySelectorAll("#entities input:checked")].map(el => el.dataset.id);
+      if (!ids.length) return;
+      await fetch("/api/decide", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, action:"reject", occurrence_ids: ids })});
+      $("status").textContent = "已驳回所选候选";
+    };
+    $("export").onclick = async () => {
+      if (!sessionId) return;
+      await $("confirmAll").onclick();
+      const response = await fetch("/api/export", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, password: $("password").value, mode:"marked_alias" })});
+      const data = await response.json().catch(() => ({ error: "导出失败" }));
+      if (!response.ok || data.error) { alert(data.error || "导出失败"); return; }
+      $("preview").textContent = data.preview;
+      $("status").textContent = "已导出脱敏件与加密映射表";
+    };
+    $("restore").onclick = async () => {
+      if (!sessionId) return;
+      const response = await fetch("/api/restore", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ session_id: sessionId, password: $("password").value })});
+      const data = await response.json().catch(() => ({ error: "还原失败" }));
+      if (!response.ok || data.error) { alert(data.error || "还原失败"); return; }
+      $("preview").textContent = data.preview;
+      $("status").textContent = "已还原";
+    };
+    loadPresets();
+  </script>
+</body>
+</html>
