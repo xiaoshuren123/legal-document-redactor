@@ -120,9 +120,14 @@ class NonLlmPipeline:
         for entity in recognize_english_triggers(text):
             tagged.append(_from_rule(entity, "rule:en-trigger", language))
         from ..local_llm.extra_rules import recognize_extra_identifiers
+        from .harden import expand_person_and_case_spans, recognize_hardened_fields
 
         for entity in recognize_extra_identifiers(text):
             tagged.append(_from_rule(entity, "rule:extra-id", language))
+        for entity in recognize_hardened_fields(
+            text, include_dates=bool(preset and preset.include_dates)
+        ):
+            tagged.append(_from_rule(entity, "rule:harden", language))
         for entity in self.dictionaries.recognize(text):
             tagged.append(_from_rule(entity, "dictionary", language))
 
@@ -136,6 +141,29 @@ class NonLlmPipeline:
 
         tagged = [_clean_candidate(text, item) for item in tagged]
         tagged = [item for item in tagged if item is not None]
+        expanded_rules = expand_person_and_case_spans(
+            text,
+            [RecognizedEntity(item.text, item.start, item.end, item.category) for item in tagged],
+        )
+        rebuilt: list[RecognitionCandidate] = []
+        for original, fixed in zip(tagged, expanded_rules):
+            if fixed.text != original.text or fixed.start != original.start or fixed.end != original.end or fixed.category != original.category:
+                rebuilt.append(
+                    RecognitionCandidate(
+                        text=fixed.text,
+                        start=fixed.start,
+                        end=fixed.end,
+                        category=fixed.category,
+                        origin=original.origin,
+                        sources=original.sources,
+                        confidence=original.confidence,
+                        alias_group=original.alias_group,
+                        language=original.language,
+                    )
+                )
+            else:
+                rebuilt.append(original)
+        tagged = rebuilt
 
         clusters = extract_alias_clusters(text)
         lookup = alias_lookup(clusters)

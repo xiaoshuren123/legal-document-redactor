@@ -19,6 +19,7 @@ class DetectedSpan:
     confidence: float = 1.0
     alias_group: str | None = None
     canonical: str | None = None
+    needs_review: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -30,6 +31,7 @@ class DetectedSpan:
             "confidence": self.confidence,
             "alias_group": self.alias_group,
             "canonical": self.canonical,
+            "needs_review": self.needs_review,
         }
 
 

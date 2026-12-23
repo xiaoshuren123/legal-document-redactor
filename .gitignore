@@ -59,6 +59,10 @@ _pytest_tmp_*/
 /benchmarks/non_llm/output/
 /eval_suite/output/
 /eval_suite/corpus/generated/
+/eval_suite/datasets/external/tab/*.json
+/eval_suite/datasets/external/cuad/*.json
+!/eval_suite/datasets/external/tab/manifest.json
+!/eval_suite/datasets/external/cuad/manifest.json
 .cache/
 
 # Keep public evaluation fixtures even though Office/PDF files are ignored elsewhere.

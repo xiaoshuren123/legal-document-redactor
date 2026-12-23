@@ -61,6 +61,10 @@ def is_protected_span(text: str, *, allow_public_override: bool = False) -> bool
         return True
     if not allow_public_override and COURT_OR_REGULATOR.fullmatch(value):
         return True
+    if value in {"人民法", "法院", "法庭"}:
+        return True
+    if "Section 10(b)" in value or value.startswith("New York"):
+        return True
     if value.lower() in {item.lower() for item in BOILERPLATE}:
         return True
     return False

@@ -13,6 +13,7 @@ from .isolation import WorkspaceIsolation
 from .models import ModelRuntimeRouter
 from .queue import JobQueue
 from .storage import EncryptedWorkspaceStorage
+from .workflow import WorkflowOrchestrator, register_builtin_workflows
 
 
 @dataclass
@@ -24,6 +25,7 @@ class PlatformRuntime:
     models: ModelRuntimeRouter
     queue: JobQueue
     audit: AuditLogger
+    workflows: WorkflowOrchestrator
     extras: dict = field(default_factory=dict)
 
     @classmethod
@@ -36,14 +38,18 @@ class PlatformRuntime:
         llm_slots = int(os.environ.get("LEGAL_PLATFORM_LLM_SLOTS", str(profile.llm_concurrency if profile.profile_id != "ci-3b" else 1)))
         ner_slots = int(os.environ.get("LEGAL_PLATFORM_NER_SLOTS", "2"))
         workers = int(os.environ.get("LEGAL_PLATFORM_WORKERS", "8"))
+        orchestrator = WorkflowOrchestrator()
+        register_builtin_workflows(orchestrator)
+        queue = JobQueue(root / "queue" / "jobs.sqlite", max_workers=workers, max_queue=96)
         return cls(
             data_root=root,
             auth=default_dev_store(),
             isolation=isolation,
             storage=EncryptedWorkspaceStorage(isolation),
             models=ModelRuntimeRouter(ner_slots=ner_slots, llm_slots=llm_slots),
-            queue=JobQueue(max_workers=workers, max_queue=96),
+            queue=queue,
             audit=AuditLogger(root / "audit" / "audit.jsonl"),
+            workflows=orchestrator,
             extras={"profile": profile.profile_id},
         )
 

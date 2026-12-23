@@ -254,7 +254,9 @@ class RedactionCapability(BaseCapability):
             description="Reference capability #1: ZH/EN legal redaction with zero-hallucination local LLM.",
             model_profiles=(
                 ModelProfile("ner:legal-zh-en", "onnx/pytorch", "Shared GLiNER + CLUENER slot", 4.0),
-                ModelProfile("llm:instruct-shared", "llama.cpp/ollama/mlx", "Shared 8B/14B instruct slot; 3B on CI", 14.5),
+                ModelProfile("llm:zh-core", "llama.cpp/ollama/mlx", "Chinese redaction slot: Qwen3.5-9B", 12.0),
+                ModelProfile("llm:en-translate", "llama.cpp/ollama/mlx", "English redaction/translation slot: Gemma 4 12B", 14.0),
+                ModelProfile("llm:instruct-shared", "llama.cpp/ollama/mlx", "Compatibility alias for llm:zh-core", 12.0),
                 ModelProfile("ocr:default", "rapidocr-onnx", "Shared OCR slot", 2.0),
             ),
             mcp_tools=(

@@ -70,15 +70,23 @@ class LlamaCppModel:
         return Path(self._path).name
 
     def complete(self, system: str, user: str, *, max_tokens: int = 512) -> str:
-        result = self._llm.create_chat_completion(
-            messages=[
+        kwargs = {
+            "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-            temperature=0.0,
-            max_tokens=min(max_tokens, 192),
-            stop=["\n\n", "SOURCE:"],
-        )
+            "temperature": 0.0,
+            "max_tokens": min(max_tokens, 192),
+            "stop": ["\n\n", "SOURCE:"],
+        }
+        # Prefer JSON-object constrained decoding when the backend supports it.
+        try:
+            result = self._llm.create_chat_completion(
+                **kwargs,
+                response_format={"type": "json_object"},
+            )
+        except TypeError:
+            result = self._llm.create_chat_completion(**kwargs)
         return result["choices"][0]["message"]["content"] or ""
 
 
@@ -191,6 +199,25 @@ def build_adapter() -> LocalLLMAdapter:
     raise RuntimeError(
         "未找到本地 GGUF 模型。请设置 LEGAL_REDACTOR_GGUF，或启动本机 Ollama / OpenAI 兼容服务。"
     )
+
+
+def build_adapter_for_slot(language: str) -> LocalLLMAdapter:
+    """Load the language slot. CI may point both slots at the same GGUF."""
+    env_key = "LEGAL_LLM_EN_GGUF" if language == "en" else "LEGAL_LLM_ZH_GGUF"
+    slot_path = os.environ.get(env_key)
+    if slot_path and Path(slot_path).is_file():
+        model = LlamaCppModel(slot_path)
+        return LocalLLMAdapter(model, AdapterInfo(backend="llama.cpp", model=Path(slot_path).name, detail=slot_path))
+    ollama_key = "LEGAL_LLM_EN_MODEL" if language == "en" else "LEGAL_LLM_ZH_MODEL"
+    if os.environ.get("LEGAL_REDACTOR_LLM_BACKEND", "").lower() in {"ollama", "openai", "http"}:
+        base = os.environ.get("LEGAL_REDACTOR_OPENAI_BASE", "http://127.0.0.1:11434")
+        default = "gemma4:12b" if language == "en" else "qwen3.5:9b"
+        if os.uname().sysname != "Darwin":
+            default = "qwen2.5:3b"
+        model = os.environ.get(ollama_key, default)
+        http = HttpChatModel(base, model)
+        return LocalLLMAdapter(http, AdapterInfo(backend="openai-compatible", model=model, detail=base))
+    return build_adapter()
 
 
 def get_default_adapter() -> LocalLLMAdapter:

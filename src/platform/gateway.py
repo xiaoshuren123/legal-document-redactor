@@ -74,6 +74,33 @@ def create_app() -> FastAPI:
 
         return StreamingResponse(events(), media_type="text/event-stream")
 
+    @app.post("/v1/jobs")
+    async def submit_job(request: Request, authorization: str | None = Header(default=None)):
+        principal = _principal_from_header(authorization)
+        body = await request.json()
+        capability_id = body.get("capability_id") or "redaction"
+        payload = body.get("payload") or {}
+
+        def _handler(job_payload: dict):
+            if capability_id.startswith("workflow."):
+                from .workflow.envelope import DocumentEnvelope
+
+                name = capability_id.split(".", 1)[1]
+                envelope = DocumentEnvelope.from_dict(job_payload.get("envelope") or job_payload)
+                return runtime.workflows.run(name, envelope, job_payload).to_dict()
+            raise RuntimeError(f"unsupported job capability: {capability_id}")
+
+        runtime.queue.register_handler(capability_id, _handler)
+        job = runtime.queue.submit(principal.user_id, capability_id, payload=payload)
+        runtime.audit.emit(
+            "job_submit",
+            user_id=principal.user_id,
+            job_id=job.job_id,
+            capability_or_workflow=capability_id,
+            status=job.status,
+        )
+        return {"job_id": job.job_id, "status": job.status}
+
     @app.get("/v1/jobs/{job_id}")
     def job_status(job_id: str, authorization: str | None = Header(default=None)):
         principal = _principal_from_header(authorization)
@@ -93,6 +120,28 @@ def create_app() -> FastAPI:
         if job.status == "error":
             payload["error"] = job.error
         return payload
+
+    @app.post("/v1/jobs/{job_id}/cancel")
+    def cancel_job(job_id: str, authorization: str | None = Header(default=None)):
+        principal = _principal_from_header(authorization)
+        try:
+            job = runtime.queue.cancel(job_id, principal.user_id)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="job not found") from exc
+        return {"job_id": job.job_id, "status": job.status}
+
+    @app.get("/v1/audit/logs")
+    def audit_logs(
+        authorization: str | None = Header(default=None),
+        user_id: str | None = None,
+        capability: str | None = None,
+        since: str | None = None,
+        limit: int = 100,
+    ):
+        _principal_from_header(authorization)
+        return runtime.audit.query(user_id=user_id, capability=capability, since=since, limit=limit)
 
     for route in registry.http_routes():
         def _make_endpoint(bound_route):

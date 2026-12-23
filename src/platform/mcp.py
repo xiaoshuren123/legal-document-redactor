@@ -27,6 +27,19 @@ def _tools_payload() -> list[dict]:
         "description": "Platform health: capabilities, loaded models, queue depth, concurrency.",
         "inputSchema": {"type": "object", "properties": {}},
     })
+    for name, description in (
+        ("jobs.submit", "Submit a durable background job."),
+        ("jobs.status", "Get durable job status."),
+        ("jobs.result", "Get durable job result."),
+        ("jobs.cancel", "Cancel a durable job."),
+    ):
+        tools.append({"name": name, "description": description, "inputSchema": {"type": "object"}})
+    for workflow in get_runtime().workflows.list_workflows():
+        tools.append({
+            "name": f"workflow.{workflow['name']}",
+            "description": workflow.get("description") or workflow["name"],
+            "inputSchema": {"type": "object"},
+        })
     return tools
 
 
@@ -38,6 +51,37 @@ def _call_tool(name: str, arguments: dict, principal=None) -> Any:
             "models": runtime.models.snapshot(),
             "queue": runtime.queue.stats(),
         }
+    if name == "jobs.submit":
+        user_id = getattr(principal, "user_id", None) or arguments.get("user_id") or "user01"
+        capability_id = arguments.get("capability_id") or "workflow.scanned_pdf_redact"
+        payload = arguments.get("payload") or arguments
+
+        def _handler(job_payload: dict):
+            if str(capability_id).startswith("workflow."):
+                from .workflow.envelope import DocumentEnvelope
+
+                workflow_name = str(capability_id).split(".", 1)[1]
+                envelope = DocumentEnvelope.from_dict(job_payload.get("envelope") or job_payload)
+                return runtime.workflows.run(workflow_name, envelope, job_payload).to_dict()
+            raise RuntimeError(f"unsupported job capability: {capability_id}")
+
+        runtime.queue.register_handler(capability_id, _handler)
+        job = runtime.queue.submit(user_id, capability_id, payload=payload)
+        return {"job_id": job.job_id, "status": job.status}
+    if name in {"jobs.status", "jobs.result"}:
+        user_id = getattr(principal, "user_id", None) or arguments.get("user_id") or "user01"
+        job = runtime.queue.get(arguments["job_id"], user_id)
+        return {"job_id": job.job_id, "status": job.status, "result": job.result, "error": job.error}
+    if name == "jobs.cancel":
+        user_id = getattr(principal, "user_id", None) or arguments.get("user_id") or "user01"
+        job = runtime.queue.cancel(arguments["job_id"], user_id)
+        return {"job_id": job.job_id, "status": job.status}
+    if name.startswith("workflow."):
+        from .workflow.envelope import DocumentEnvelope
+
+        workflow_name = name.split(".", 1)[1]
+        envelope = DocumentEnvelope.from_dict(arguments.get("envelope") or arguments)
+        return runtime.workflows.run(workflow_name, envelope, arguments).to_dict()
     for tool in get_registry().mcp_tools():
         if tool.name == name:
             payload = dict(arguments or {})

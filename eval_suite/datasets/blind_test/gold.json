@@ -1,0 +1,5782 @@
+[
+  {
+    "id": "zh_040",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n股权转让协议\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街50号院5号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1040号\n合同编号：HT-2026-0040\n联系电话：13800000040  邮箱：party40@examplecorp.test\n身份证号：110101198505140409\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: LZ Holdings Ltd. (\"LZ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街50号院5号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1040号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0040",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party40@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198505140409",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000040",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_041",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n民事判决书\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街51号院6号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1041号\n合同编号：HT-2026-0041\n联系电话：13800000041  邮箱：party41@examplecorp.test\n身份证号：110101198506150414\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 38
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 28,
+        "end": 32
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 108
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 65,
+        "end": 68
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 127,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街51号院6号楼",
+        "category": "ADDRESS",
+        "start": 72,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1041号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0041",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party41@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198506150414",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000041",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_042",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n买卖合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街52号院7号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1042号\n合 同 编 号：HT-2026-0042\n联系电话：1 3 8 0 0 0 0 0 0 4 2  邮箱：party42@examplecorp.test\n身份证号：11010119850716042X\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 93,
+        "end": 105
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 124,
+        "end": 126
+      },
+      {
+        "text": "北京市海淀区中关村南大街52号院7号楼",
+        "category": "ADDRESS",
+        "start": 67,
+        "end": 86
+      },
+      {
+        "text": "（2026）京01民终1042号",
+        "category": "CASE_NO",
+        "start": 137,
+        "end": 153
+      },
+      {
+        "text": "HT-2026-0042",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party42@examplecorp.test",
+        "category": "EMAIL",
+        "start": 206,
+        "end": 230
+      },
+      {
+        "text": "11010119850716042X",
+        "category": "ID_CARD",
+        "start": 236,
+        "end": 254
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 4 2",
+        "category": "PHONE",
+        "start": 180,
+        "end": 201
+      }
+    ]
+  },
+  {
+    "id": "zh_043",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n租赁合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街53号院8号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1043号\n合同编号：HT-2026-0043\n联系电话：13800000043  邮箱：party43@examplecorp.test\n身份证号：110101198508170435\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街53号院8号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1043号",
+        "category": "CASE_NO",
+        "start": 138,
+        "end": 154
+      },
+      {
+        "text": "HT-2026-0043",
+        "category": "CONTRACT_NO",
+        "start": 160,
+        "end": 172
+      },
+      {
+        "text": "party43@examplecorp.test",
+        "category": "EMAIL",
+        "start": 194,
+        "end": 218
+      },
+      {
+        "text": "110101198508170435",
+        "category": "ID_CARD",
+        "start": 224,
+        "end": 242
+      },
+      {
+        "text": "13800000043",
+        "category": "PHONE",
+        "start": 178,
+        "end": 189
+      }
+    ]
+  },
+  {
+    "id": "zh_044",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n借款合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街54号院9号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1044号\n合同编号：HT-2026-0044\n联系电话：13800000044  邮箱：party44@examplecorp.test\n身份证号：110101198509180440\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街54号院9号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1044号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0044",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party44@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198509180440",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000044",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_045",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n劳动合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街55号院1号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1045号\n合同编号：HT-2026-0045\n联系电话：13800000045  邮箱：party45@examplecorp.test\n身份证号：110101198510190451\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: YQ Holdings Ltd. (\"YQ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街55号院1号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1045号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0045",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party45@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198510190451",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000045",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_046",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n保密协议\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街56号院2号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1046号\n合同编号：HT-2026-0046\n联系电话：13800000046  邮箱：party46@examplecorp.test\n身份证号：110101198511200463\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街56号院2号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1046号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0046",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party46@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198511200463",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000046",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_047",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n股权转让协议\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街57号院3号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1047号\n合同编号：HT-2026-0047\n联系电话：13800000047  邮箱：party47@examplecorp.test\n身份证号：110101198512210479\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 39
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 29,
+        "end": 33
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 108
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 66,
+        "end": 68
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 127,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街57号院3号楼",
+        "category": "ADDRESS",
+        "start": 72,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1047号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0047",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party47@examplecorp.test",
+        "category": "EMAIL",
+        "start": 198,
+        "end": 222
+      },
+      {
+        "text": "110101198512210479",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000047",
+        "category": "PHONE",
+        "start": 182,
+        "end": 193
+      }
+    ]
+  },
+  {
+    "id": "zh_048",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n民事判决书\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街58号院4号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1048号\n合同编号：HT-2026-0048\n联系电话：13800000048  邮箱：party48@examplecorp.test\n身份证号：110101198501220487\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 24,
+        "end": 34
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 30
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 93,
+        "end": 105
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 61,
+        "end": 63
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 124,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街58号院4号楼",
+        "category": "ADDRESS",
+        "start": 67,
+        "end": 86
+      },
+      {
+        "text": "（2026）京01民终1048号",
+        "category": "CASE_NO",
+        "start": 138,
+        "end": 154
+      },
+      {
+        "text": "HT-2026-0048",
+        "category": "CONTRACT_NO",
+        "start": 160,
+        "end": 172
+      },
+      {
+        "text": "party48@examplecorp.test",
+        "category": "EMAIL",
+        "start": 194,
+        "end": 218
+      },
+      {
+        "text": "110101198501220487",
+        "category": "ID_CARD",
+        "start": 224,
+        "end": 242
+      },
+      {
+        "text": "13800000048",
+        "category": "PHONE",
+        "start": 178,
+        "end": 189
+      }
+    ]
+  },
+  {
+    "id": "zh_049",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n买卖合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街59号院5号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1049号\n合 同 编 号：HT-2026-0049\n联系电话：1 3 8 0 0 0 0 0 0 4 9  邮箱：party49@examplecorp.test\n身份证号：110101198502230492\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街59号院5号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1049号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0049",
+        "category": "CONTRACT_NO",
+        "start": 165,
+        "end": 177
+      },
+      {
+        "text": "party49@examplecorp.test",
+        "category": "EMAIL",
+        "start": 209,
+        "end": 233
+      },
+      {
+        "text": "110101198502230492",
+        "category": "ID_CARD",
+        "start": 239,
+        "end": 257
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 4 9",
+        "category": "PHONE",
+        "start": 183,
+        "end": 204
+      }
+    ]
+  },
+  {
+    "id": "zh_050",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n租赁合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街60号院6号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1050号\n合同编号：HT-2026-0050\n联系电话：13800000050  邮箱：party50@examplecorp.test\n身份证号：110101198503240502\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: BC Holdings Ltd. (\"BC\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街60号院6号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1050号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0050",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party50@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198503240502",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000050",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_051",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n借款合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街61号院7号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1051号\n合同编号：HT-2026-0051\n联系电话：13800000051  邮箱：party51@examplecorp.test\n身份证号：110101198504250518\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 126,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街61号院7号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1051号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0051",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party51@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198504250518",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000051",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_052",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n劳动合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街62号院8号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1052号\n合同编号：HT-2026-0052\n联系电话：13800000052  邮箱：party52@examplecorp.test\n身份证号：110101198505260523\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街62号院8号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1052号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0052",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party52@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198505260523",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000052",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_053",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n保密协议\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街63号院9号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1053号\n合同编号：HT-2026-0053\n联系电话：13800000053  邮箱：party53@examplecorp.test\n身份证号：110101198506270539\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 106
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街63号院9号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1053号",
+        "category": "CASE_NO",
+        "start": 138,
+        "end": 154
+      },
+      {
+        "text": "HT-2026-0053",
+        "category": "CONTRACT_NO",
+        "start": 160,
+        "end": 172
+      },
+      {
+        "text": "party53@examplecorp.test",
+        "category": "EMAIL",
+        "start": 194,
+        "end": 218
+      },
+      {
+        "text": "110101198506270539",
+        "category": "ID_CARD",
+        "start": 224,
+        "end": 242
+      },
+      {
+        "text": "13800000053",
+        "category": "PHONE",
+        "start": 178,
+        "end": 189
+      }
+    ]
+  },
+  {
+    "id": "zh_054",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n股权转让协议\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街64号院1号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1054号\n合同编号：HT-2026-0054\n联系电话：13800000054  邮箱：party54@examplecorp.test\n身份证号：110101198507010544\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 35
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街64号院1号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1054号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0054",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party54@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198507010544",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000054",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_055",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n民事判决书\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街65号院2号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1055号\n合同编号：HT-2026-0055\n联系电话：13800000055  邮箱：party55@examplecorp.test\n身份证号：11010119850802055X\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: CW Holdings Ltd. (\"CW\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 24,
+        "end": 36
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 30
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 63,
+        "end": 65
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街65号院2号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1055号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0055",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party55@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "11010119850802055X",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000055",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_056",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n买卖合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街66号院3号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1056号\n合 同 编 号：HT-2026-0056\n联系电话：1 3 8 0 0 0 0 0 0 5 6  邮箱：party56@examplecorp.test\n身份证号：110101198509030565\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 127,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街66号院3号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1056号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0056",
+        "category": "CONTRACT_NO",
+        "start": 166,
+        "end": 178
+      },
+      {
+        "text": "party56@examplecorp.test",
+        "category": "EMAIL",
+        "start": 210,
+        "end": 234
+      },
+      {
+        "text": "110101198509030565",
+        "category": "ID_CARD",
+        "start": 240,
+        "end": 258
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 5 6",
+        "category": "PHONE",
+        "start": 184,
+        "end": 205
+      }
+    ]
+  },
+  {
+    "id": "zh_057",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n租赁合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街67号院4号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1057号\n合同编号：HT-2026-0057\n联系电话：13800000057  邮箱：party57@examplecorp.test\n身份证号：110101198510040576\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街67号院4号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1057号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0057",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party57@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198510040576",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000057",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_058",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n借款合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街68号院5号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1058号\n合同编号：HT-2026-0058\n联系电话：13800000058  邮箱：party58@examplecorp.test\n身份证号：110101198511050581\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街68号院5号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1058号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0058",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party58@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198511050581",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000058",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_059",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n劳动合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街69号院6号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1059号\n合同编号：HT-2026-0059\n联系电话：13800000059  邮箱：party59@examplecorp.test\n身份证号：110101198512060597\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 106
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街69号院6号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1059号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0059",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party59@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198512060597",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000059",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_060",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n保密协议\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街70号院7号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1060号\n合同编号：HT-2026-0060\n联系电话：13800000060  邮箱：party60@examplecorp.test\n身份证号：11010119850107060X\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: XH Holdings Ltd. (\"XH\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 93,
+        "end": 105
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 124,
+        "end": 126
+      },
+      {
+        "text": "北京市海淀区中关村南大街70号院7号楼",
+        "category": "ADDRESS",
+        "start": 67,
+        "end": 86
+      },
+      {
+        "text": "（2026）京01民终1060号",
+        "category": "CASE_NO",
+        "start": 137,
+        "end": 153
+      },
+      {
+        "text": "HT-2026-0060",
+        "category": "CONTRACT_NO",
+        "start": 159,
+        "end": 171
+      },
+      {
+        "text": "party60@examplecorp.test",
+        "category": "EMAIL",
+        "start": 193,
+        "end": 217
+      },
+      {
+        "text": "11010119850107060X",
+        "category": "ID_CARD",
+        "start": 223,
+        "end": 241
+      },
+      {
+        "text": "13800000060",
+        "category": "PHONE",
+        "start": 177,
+        "end": 188
+      }
+    ]
+  },
+  {
+    "id": "zh_061",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n股权转让协议\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街71号院8号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1061号\n合同编号：HT-2026-0061\n联系电话：13800000061  邮箱：party61@examplecorp.test\n身份证号：110101198502080615\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 128,
+        "end": 131
+      },
+      {
+        "text": "北京市海淀区中关村南大街71号院8号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1061号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0061",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party61@examplecorp.test",
+        "category": "EMAIL",
+        "start": 198,
+        "end": 222
+      },
+      {
+        "text": "110101198502080615",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000061",
+        "category": "PHONE",
+        "start": 182,
+        "end": 193
+      }
+    ]
+  },
+  {
+    "id": "zh_062",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n民事判决书\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街72号院9号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1062号\n合同编号：HT-2026-0062\n联系电话：13800000062  邮箱：party62@examplecorp.test\n身份证号：110101198503090620\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 38
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 44,
+        "end": 48
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 110
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 65,
+        "end": 68
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 129,
+        "end": 131
+      },
+      {
+        "text": "北京市海淀区中关村南大街72号院9号楼",
+        "category": "ADDRESS",
+        "start": 72,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1062号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0062",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party62@examplecorp.test",
+        "category": "EMAIL",
+        "start": 198,
+        "end": 222
+      },
+      {
+        "text": "110101198503090620",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000062",
+        "category": "PHONE",
+        "start": 182,
+        "end": 193
+      }
+    ]
+  },
+  {
+    "id": "zh_063",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n买卖合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街73号院1号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1063号\n合 同 编 号：HT-2026-0063\n联系电话：1 3 8 0 0 0 0 0 0 6 3  邮箱：party63@examplecorp.test\n身份证号：110101198504100632\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街73号院1号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1063号",
+        "category": "CASE_NO",
+        "start": 138,
+        "end": 154
+      },
+      {
+        "text": "HT-2026-0063",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party63@examplecorp.test",
+        "category": "EMAIL",
+        "start": 207,
+        "end": 231
+      },
+      {
+        "text": "110101198504100632",
+        "category": "ID_CARD",
+        "start": 237,
+        "end": 255
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 6 3",
+        "category": "PHONE",
+        "start": 181,
+        "end": 202
+      }
+    ]
+  },
+  {
+    "id": "zh_064",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n租赁合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街74号院2号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1064号\n合同编号：HT-2026-0064\n联系电话：13800000064  邮箱：party64@examplecorp.test\n身份证号：110101198505110648\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街74号院2号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1064号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0064",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party64@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198505110648",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000064",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_065",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n借款合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街75号院3号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1065号\n合同编号：HT-2026-0065\n联系电话：13800000065  邮箱：party65@examplecorp.test\n身份证号：110101198506120653\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: JJ Holdings Ltd. (\"JJ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 106
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街75号院3号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1065号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0065",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party65@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198506120653",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000065",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_066",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n劳动合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街76号院4号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1066号\n合同编号：HT-2026-0066\n联系电话：13800000066  邮箱：party66@examplecorp.test\n身份证号：110101198507130669\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 92,
+        "end": 104
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 60,
+        "end": 62
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 123,
+        "end": 125
+      },
+      {
+        "text": "北京市海淀区中关村南大街76号院4号楼",
+        "category": "ADDRESS",
+        "start": 66,
+        "end": 85
+      },
+      {
+        "text": "（2026）京01民终1066号",
+        "category": "CASE_NO",
+        "start": 137,
+        "end": 153
+      },
+      {
+        "text": "HT-2026-0066",
+        "category": "CONTRACT_NO",
+        "start": 159,
+        "end": 171
+      },
+      {
+        "text": "party66@examplecorp.test",
+        "category": "EMAIL",
+        "start": 193,
+        "end": 217
+      },
+      {
+        "text": "110101198507130669",
+        "category": "ID_CARD",
+        "start": 223,
+        "end": 241
+      },
+      {
+        "text": "13800000066",
+        "category": "PHONE",
+        "start": 177,
+        "end": 188
+      }
+    ]
+  },
+  {
+    "id": "zh_067",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n保密协议\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街77号院5号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1067号\n合同编号：HT-2026-0067\n联系电话：13800000067  邮箱：party67@examplecorp.test\n身份证号：110101198508140674\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街77号院5号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1067号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0067",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party67@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198508140674",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000067",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_068",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n股权转让协议\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街78号院6号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1068号\n合同编号：HT-2026-0068\n联系电话：13800000068  邮箱：party68@examplecorp.test\n身份证号：11010119850915068X\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 39
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 45,
+        "end": 49
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 110
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 66,
+        "end": 68
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 129,
+        "end": 132
+      },
+      {
+        "text": "北京市海淀区中关村南大街78号院6号楼",
+        "category": "ADDRESS",
+        "start": 72,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1068号",
+        "category": "CASE_NO",
+        "start": 143,
+        "end": 159
+      },
+      {
+        "text": "HT-2026-0068",
+        "category": "CONTRACT_NO",
+        "start": 165,
+        "end": 177
+      },
+      {
+        "text": "party68@examplecorp.test",
+        "category": "EMAIL",
+        "start": 199,
+        "end": 223
+      },
+      {
+        "text": "11010119850915068X",
+        "category": "ID_CARD",
+        "start": 229,
+        "end": 247
+      },
+      {
+        "text": "13800000068",
+        "category": "PHONE",
+        "start": 183,
+        "end": 194
+      }
+    ]
+  },
+  {
+    "id": "zh_069",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n民事判决书\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街79号院7号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1069号\n合同编号：HT-2026-0069\n联系电话：13800000069  邮箱：party69@examplecorp.test\n身份证号：110101198510160690\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 24,
+        "end": 36
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 28,
+        "end": 32
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 63,
+        "end": 65
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 126,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街79号院7号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1069号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0069",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party69@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198510160690",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000069",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_070",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n买卖合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街80号院8号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1070号\n合 同 编 号：HT-2026-0070\n联系电话：1 3 8 0 0 0 0 0 0 7 0  邮箱：party70@examplecorp.test\n身份证号：110101198511170700\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: LZ Holdings Ltd. (\"LZ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街80号院8号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1070号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0070",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party70@examplecorp.test",
+        "category": "EMAIL",
+        "start": 208,
+        "end": 232
+      },
+      {
+        "text": "110101198511170700",
+        "category": "ID_CARD",
+        "start": 238,
+        "end": 256
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 7 0",
+        "category": "PHONE",
+        "start": 182,
+        "end": 203
+      }
+    ]
+  },
+  {
+    "id": "zh_071",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n租赁合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街81号院9号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1071号\n合同编号：HT-2026-0071\n联系电话：13800000071  邮箱：party71@examplecorp.test\n身份证号：110101198512180716\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 107
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 126,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街81号院9号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1071号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0071",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party71@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198512180716",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000071",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_072",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n借款合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街82号院1号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1072号\n合同编号：HT-2026-0072\n联系电话：13800000072  邮箱：party72@examplecorp.test\n身份证号：110101198501190724\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 93,
+        "end": 105
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 124,
+        "end": 126
+      },
+      {
+        "text": "北京市海淀区中关村南大街82号院1号楼",
+        "category": "ADDRESS",
+        "start": 67,
+        "end": 86
+      },
+      {
+        "text": "（2026）京01民终1072号",
+        "category": "CASE_NO",
+        "start": 137,
+        "end": 153
+      },
+      {
+        "text": "HT-2026-0072",
+        "category": "CONTRACT_NO",
+        "start": 159,
+        "end": 171
+      },
+      {
+        "text": "party72@examplecorp.test",
+        "category": "EMAIL",
+        "start": 193,
+        "end": 217
+      },
+      {
+        "text": "110101198501190724",
+        "category": "ID_CARD",
+        "start": 223,
+        "end": 241
+      },
+      {
+        "text": "13800000072",
+        "category": "PHONE",
+        "start": 177,
+        "end": 188
+      }
+    ]
+  },
+  {
+    "id": "zh_073",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n劳动合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街83号院2号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1073号\n合同编号：HT-2026-0073\n联系电话：13800000073  邮箱：party73@examplecorp.test\n身份证号：110101198502200736\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街83号院2号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1073号",
+        "category": "CASE_NO",
+        "start": 138,
+        "end": 154
+      },
+      {
+        "text": "HT-2026-0073",
+        "category": "CONTRACT_NO",
+        "start": 160,
+        "end": 172
+      },
+      {
+        "text": "party73@examplecorp.test",
+        "category": "EMAIL",
+        "start": 194,
+        "end": 218
+      },
+      {
+        "text": "110101198502200736",
+        "category": "ID_CARD",
+        "start": 224,
+        "end": 242
+      },
+      {
+        "text": "13800000073",
+        "category": "PHONE",
+        "start": 178,
+        "end": 189
+      }
+    ]
+  },
+  {
+    "id": "zh_074",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n保密协议\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街84号院3号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1074号\n合同编号：HT-2026-0074\n联系电话：13800000074  邮箱：party74@examplecorp.test\n身份证号：110101198503210741\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街84号院3号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1074号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0074",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party74@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198503210741",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000074",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_075",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n股权转让协议\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街85号院4号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1075号\n合同编号：HT-2026-0075\n联系电话：13800000075  邮箱：party75@examplecorp.test\n身份证号：110101198504220757\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: YQ Holdings Ltd. (\"YQ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 29,
+        "end": 33
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 127,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街85号院4号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1075号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0075",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party75@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198504220757",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000075",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_076",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n民事判决书\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街86号院5号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1076号\n合同编号：HT-2026-0076\n联系电话：13800000076  邮箱：party76@examplecorp.test\n身份证号：110101198505230762\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 24,
+        "end": 36
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 30
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 63,
+        "end": 65
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街86号院5号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1076号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0076",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party76@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198505230762",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000076",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_077",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n买卖合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街87号院6号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1077号\n合 同 编 号：HT-2026-0077\n联系电话：1 3 8 0 0 0 0 0 0 7 7  邮箱：party77@examplecorp.test\n身份证号：110101198506240778\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 106
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街87号院6号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1077号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0077",
+        "category": "CONTRACT_NO",
+        "start": 165,
+        "end": 177
+      },
+      {
+        "text": "party77@examplecorp.test",
+        "category": "EMAIL",
+        "start": 209,
+        "end": 233
+      },
+      {
+        "text": "110101198506240778",
+        "category": "ID_CARD",
+        "start": 239,
+        "end": 257
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 7 7",
+        "category": "PHONE",
+        "start": 183,
+        "end": 204
+      }
+    ]
+  },
+  {
+    "id": "zh_078",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n租赁合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街88号院7号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1078号\n合同编号：HT-2026-0078\n联系电话：13800000078  邮箱：party78@examplecorp.test\n身份证号：110101198507250783\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 92,
+        "end": 104
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 60,
+        "end": 62
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 123,
+        "end": 126
+      },
+      {
+        "text": "北京市海淀区中关村南大街88号院7号楼",
+        "category": "ADDRESS",
+        "start": 66,
+        "end": 85
+      },
+      {
+        "text": "（2026）京01民终1078号",
+        "category": "CASE_NO",
+        "start": 137,
+        "end": 153
+      },
+      {
+        "text": "HT-2026-0078",
+        "category": "CONTRACT_NO",
+        "start": 159,
+        "end": 171
+      },
+      {
+        "text": "party78@examplecorp.test",
+        "category": "EMAIL",
+        "start": 193,
+        "end": 217
+      },
+      {
+        "text": "110101198507250783",
+        "category": "ID_CARD",
+        "start": 223,
+        "end": 241
+      },
+      {
+        "text": "13800000078",
+        "category": "PHONE",
+        "start": 177,
+        "end": 188
+      }
+    ]
+  },
+  {
+    "id": "zh_079",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n借款合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街89号院8号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1079号\n合同编号：HT-2026-0079\n联系电话：13800000079  邮箱：party79@examplecorp.test\n身份证号：110101198508260799\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街89号院8号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1079号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0079",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party79@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198508260799",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000079",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_080",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n劳动合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街90号院9号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1080号\n合同编号：HT-2026-0080\n联系电话：13800000080  邮箱：party80@examplecorp.test\n身份证号：110101198509270809\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: BC Holdings Ltd. (\"BC\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街90号院9号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1080号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0080",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party80@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198509270809",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000080",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_081",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n保密协议\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街91号院1号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1081号\n合同编号：HT-2026-0081\n联系电话：13800000081  邮箱：party81@examplecorp.test\n身份证号：11010119851001081X\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 126,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街91号院1号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1081号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0081",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party81@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "11010119851001081X",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000081",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_082",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n股权转让协议\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街92号院2号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1082号\n合同编号：HT-2026-0082\n联系电话：13800000082  邮箱：party82@examplecorp.test\n身份证号：110101198511020825\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街92号院2号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1082号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0082",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party82@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "110101198511020825",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000082",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_083",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n民事判决书\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街93号院3号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1083号\n合同编号：HT-2026-0083\n联系电话：13800000083  邮箱：party83@examplecorp.test\n身份证号：110101198512030830\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 38
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 28,
+        "end": 32
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 107
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 65,
+        "end": 67
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街93号院3号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1083号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0083",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party83@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198512030830",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000083",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_084",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n买卖合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街94号院4号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1084号\n合 同 编 号：HT-2026-0084\n联系电话：1 3 8 0 0 0 0 0 0 8 4  邮箱：party84@examplecorp.test\n身份证号：110101198501040849\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 93,
+        "end": 105
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 124,
+        "end": 126
+      },
+      {
+        "text": "北京市海淀区中关村南大街94号院4号楼",
+        "category": "ADDRESS",
+        "start": 67,
+        "end": 86
+      },
+      {
+        "text": "（2026）京01民终1084号",
+        "category": "CASE_NO",
+        "start": 137,
+        "end": 153
+      },
+      {
+        "text": "HT-2026-0084",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party84@examplecorp.test",
+        "category": "EMAIL",
+        "start": 206,
+        "end": 230
+      },
+      {
+        "text": "110101198501040849",
+        "category": "ID_CARD",
+        "start": 236,
+        "end": 254
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 8 4",
+        "category": "PHONE",
+        "start": 180,
+        "end": 201
+      }
+    ]
+  },
+  {
+    "id": "zh_085",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n租赁合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街95号院5号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1085号\n合同编号：HT-2026-0085\n联系电话：13800000085  邮箱：party85@examplecorp.test\n身份证号：110101198502050854\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: CW Holdings Ltd. (\"CW\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街95号院5号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1085号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0085",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party85@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198502050854",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000085",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_086",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n借款合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街96号院6号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1086号\n合同编号：HT-2026-0086\n联系电话：13800000086  邮箱：party86@examplecorp.test\n身份证号：11010119850306086X\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 127,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街96号院6号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1086号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0086",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party86@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "11010119850306086X",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000086",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_087",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n劳动合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街97号院7号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1087号\n合同编号：HT-2026-0087\n联系电话：13800000087  邮箱：party87@examplecorp.test\n身份证号：110101198504070875\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街97号院7号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1087号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0087",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party87@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198504070875",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000087",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_088",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n保密协议\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街98号院8号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1088号\n合同编号：HT-2026-0088\n联系电话：13800000088  邮箱：party88@examplecorp.test\n身份证号：110101198505080880\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 125,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街98号院8号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1088号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0088",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party88@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198505080880",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000088",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_089",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n股权转让协议\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街99号院9号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1089号\n合同编号：HT-2026-0089\n联系电话：13800000089  邮箱：party89@examplecorp.test\n身份证号：110101198506090896\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 39
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 29,
+        "end": 33
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 108
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 66,
+        "end": 68
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 127,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街99号院9号楼",
+        "category": "ADDRESS",
+        "start": 72,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1089号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0089",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party89@examplecorp.test",
+        "category": "EMAIL",
+        "start": 198,
+        "end": 222
+      },
+      {
+        "text": "110101198506090896",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000089",
+        "category": "PHONE",
+        "start": 182,
+        "end": 193
+      }
+    ]
+  },
+  {
+    "id": "zh_090",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n民事判决书\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街100号院1号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1090号\n合同编号：HT-2026-0090\n联系电话：13800000090  邮箱：party90@examplecorp.test\n身份证号：110101198507100902\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: XH Holdings Ltd. (\"XH\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 24,
+        "end": 34
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 30
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 61,
+        "end": 64
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街100号院1号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1090号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0090",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party90@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198507100902",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000090",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_091",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n买卖合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街101号院2号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1091号\n合 同 编 号：HT-2026-0091\n联系电话：1 3 8 0 0 0 0 0 0 9 1  邮箱：party91@examplecorp.test\n身份证号：110101198508110918\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 127,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街101号院2号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1091号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0091",
+        "category": "CONTRACT_NO",
+        "start": 166,
+        "end": 178
+      },
+      {
+        "text": "party91@examplecorp.test",
+        "category": "EMAIL",
+        "start": 210,
+        "end": 234
+      },
+      {
+        "text": "110101198508110918",
+        "category": "ID_CARD",
+        "start": 240,
+        "end": 258
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 9 1",
+        "category": "PHONE",
+        "start": 184,
+        "end": 205
+      }
+    ]
+  },
+  {
+    "id": "zh_092",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n租赁合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街102号院3号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1092号\n合同编号：HT-2026-0092\n联系电话：13800000092  邮箱：party92@examplecorp.test\n身份证号：110101198509120923\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 110
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 129,
+        "end": 131
+      },
+      {
+        "text": "北京市海淀区中关村南大街102号院3号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1092号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0092",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party92@examplecorp.test",
+        "category": "EMAIL",
+        "start": 198,
+        "end": 222
+      },
+      {
+        "text": "110101198509120923",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000092",
+        "category": "PHONE",
+        "start": 182,
+        "end": 193
+      }
+    ]
+  },
+  {
+    "id": "zh_093",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n借款合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街103号院4号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1093号\n合同编号：HT-2026-0093\n联系电话：13800000093  邮箱：party93@examplecorp.test\n身份证号：110101198510130934\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街103号院4号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1093号",
+        "category": "CASE_NO",
+        "start": 139,
+        "end": 155
+      },
+      {
+        "text": "HT-2026-0093",
+        "category": "CONTRACT_NO",
+        "start": 161,
+        "end": 173
+      },
+      {
+        "text": "party93@examplecorp.test",
+        "category": "EMAIL",
+        "start": 195,
+        "end": 219
+      },
+      {
+        "text": "110101198510130934",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000093",
+        "category": "PHONE",
+        "start": 179,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "id": "zh_094",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n劳动合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街104号院5号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1094号\n合同编号：HT-2026-0094\n联系电话：13800000094  邮箱：party94@examplecorp.test\n身份证号：11010119851114094X\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 127,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街104号院5号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1094号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0094",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party94@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "11010119851114094X",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000094",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_095",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n保密协议\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街105号院6号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1095号\n合同编号：HT-2026-0095\n联系电话：13800000095  邮箱：party95@examplecorp.test\n身份证号：110101198512150955\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: JJ Holdings Ltd. (\"JJ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 107
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街105号院6号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1095号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0095",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party95@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198512150955",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000095",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_096",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n股权转让协议\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街106号院7号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1096号\n合同编号：HT-2026-0096\n联系电话：13800000096  邮箱：party96@examplecorp.test\n身份证号：110101198501160963\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 35
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街106号院7号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1096号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0096",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party96@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "text": "110101198501160963",
+        "category": "ID_CARD",
+        "start": 226,
+        "end": 244
+      },
+      {
+        "text": "13800000096",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_097",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n民事判决书\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街107号院8号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1097号\n合同编号：HT-2026-0097\n联系电话：13800000097  邮箱：party97@examplecorp.test\n身份证号：110101198502170979\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 24,
+        "end": 36
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 30
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 63,
+        "end": 65
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 127,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街107号院8号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1097号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0097",
+        "category": "CONTRACT_NO",
+        "start": 164,
+        "end": 176
+      },
+      {
+        "text": "party97@examplecorp.test",
+        "category": "EMAIL",
+        "start": 198,
+        "end": 222
+      },
+      {
+        "text": "110101198502170979",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000097",
+        "category": "PHONE",
+        "start": 182,
+        "end": 193
+      }
+    ]
+  },
+  {
+    "id": "zh_098",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n买卖合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街108号院9号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1098号\n合 同 编 号：HT-2026-0098\n联系电话：1 3 8 0 0 0 0 0 0 9 8  邮箱：party98@examplecorp.test\n身份证号：110101198503180984\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 43,
+        "end": 47
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 128,
+        "end": 131
+      },
+      {
+        "text": "北京市海淀区中关村南大街108号院9号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1098号",
+        "category": "CASE_NO",
+        "start": 142,
+        "end": 158
+      },
+      {
+        "text": "HT-2026-0098",
+        "category": "CONTRACT_NO",
+        "start": 167,
+        "end": 179
+      },
+      {
+        "text": "party98@examplecorp.test",
+        "category": "EMAIL",
+        "start": 211,
+        "end": 235
+      },
+      {
+        "text": "110101198503180984",
+        "category": "ID_CARD",
+        "start": 241,
+        "end": 259
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 9 8",
+        "category": "PHONE",
+        "start": 185,
+        "end": 206
+      }
+    ]
+  },
+  {
+    "id": "zh_099",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n租赁合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街109号院1号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1099号\n合同编号：HT-2026-0099\n联系电话：13800000099  邮箱：party99@examplecorp.test\n身份证号：11010119850419099X\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 126,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街109号院1号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1099号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0099",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party99@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 221
+      },
+      {
+        "text": "11010119850419099X",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000099",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_100",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n借款合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街110号院2号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1100号\n合同编号：HT-2026-0100\n联系电话：13800000100  邮箱：party100@examplecorp.test\n身份证号：110101198505201005\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: LZ Holdings Ltd. (\"LZ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 62,
+        "end": 65
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 127,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街110号院2号楼",
+        "category": "ADDRESS",
+        "start": 69,
+        "end": 89
+      },
+      {
+        "text": "（2026）京01民终1100号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0100",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party100@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 221
+      },
+      {
+        "text": "110101198505201005",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000100",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_101",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n劳动合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街111号院3号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1101号\n合同编号：HT-2026-0101\n联系电话：13800000101  邮箱：party101@examplecorp.test\n身份证号：110101198506211010\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 98,
+        "end": 108
+      },
+      {
+        "text": "李秋白",
+        "category": "PERSON",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 127,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街111号院3号楼",
+        "category": "ADDRESS",
+        "start": 71,
+        "end": 91
+      },
+      {
+        "text": "（2026）京01民终1101号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0101",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party101@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 222
+      },
+      {
+        "text": "110101198506211010",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000101",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_102",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n保密协议\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街112号院4号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1102号\n合同编号：HT-2026-0102\n联系电话：13800000102  邮箱：party102@examplecorp.test\n身份证号：110101198507221026\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "text": "星河科技",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 94,
+        "end": 106
+      },
+      {
+        "text": "王启年",
+        "category": "PERSON",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 125,
+        "end": 127
+      },
+      {
+        "text": "北京市海淀区中关村南大街112号院4号楼",
+        "category": "ADDRESS",
+        "start": 67,
+        "end": 87
+      },
+      {
+        "text": "（2026）京01民终1102号",
+        "category": "CASE_NO",
+        "start": 138,
+        "end": 154
+      },
+      {
+        "text": "HT-2026-0102",
+        "category": "CONTRACT_NO",
+        "start": 160,
+        "end": 172
+      },
+      {
+        "text": "party102@examplecorp.test",
+        "category": "EMAIL",
+        "start": 194,
+        "end": 219
+      },
+      {
+        "text": "110101198507221026",
+        "category": "ID_CARD",
+        "start": 225,
+        "end": 243
+      },
+      {
+        "text": "13800000102",
+        "category": "PHONE",
+        "start": 178,
+        "end": 189
+      }
+    ]
+  },
+  {
+    "id": "zh_103",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n股权转让协议\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街113号院5号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1103号\n合同编号：HT-2026-0103\n联系电话：13800000103  邮箱：party103@examplecorp.test\n身份证号：110101198508231031\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "澄湾数据",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 109
+      },
+      {
+        "text": "赵宁",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 128,
+        "end": 130
+      },
+      {
+        "text": "北京市海淀区中关村南大街113号院5号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1103号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0103",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party103@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 222
+      },
+      {
+        "text": "110101198508231031",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000103",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  },
+  {
+    "id": "zh_104",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n民事判决书\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街114号院6号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1104号\n合同编号：HT-2026-0104\n联系电话：13800000104  邮箱：party104@examplecorp.test\n身份证号：110101198509241047\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "category": "COMPANY",
+        "start": 26,
+        "end": 38
+      },
+      {
+        "text": "北辰医药",
+        "category": "COMPANY",
+        "start": 44,
+        "end": 48
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 99,
+        "end": 111
+      },
+      {
+        "text": "陈嘉树",
+        "category": "PERSON",
+        "start": 65,
+        "end": 68
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 130,
+        "end": 132
+      },
+      {
+        "text": "北京市海淀区中关村南大街114号院6号楼",
+        "category": "ADDRESS",
+        "start": 72,
+        "end": 92
+      },
+      {
+        "text": "（2026）京01民终1104号",
+        "category": "CASE_NO",
+        "start": 143,
+        "end": 159
+      },
+      {
+        "text": "HT-2026-0104",
+        "category": "CONTRACT_NO",
+        "start": 165,
+        "end": 177
+      },
+      {
+        "text": "party104@examplecorp.test",
+        "category": "EMAIL",
+        "start": 199,
+        "end": 224
+      },
+      {
+        "text": "110101198509241047",
+        "category": "ID_CARD",
+        "start": 230,
+        "end": 248
+      },
+      {
+        "text": "13800000104",
+        "category": "PHONE",
+        "start": 183,
+        "end": 194
+      }
+    ]
+  },
+  {
+    "id": "zh_105",
+    "split": "blind_test",
+    "language": "bilingual",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "北京市第一中级人民法院\n买卖合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街115号院7号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1105号\n合 同 编 号：HT-2026-0105\n联系电话：1 3 8 0 0 0 0 0 1 0 5  邮箱：party105@examplecorp.test\n身份证号：110101198510251058\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: YQ Holdings Ltd. (\"YQ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "云启投资",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "周敏",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "郑浩",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街115号院7号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1105号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0105",
+        "category": "CONTRACT_NO",
+        "start": 165,
+        "end": 177
+      },
+      {
+        "text": "party105@examplecorp.test",
+        "category": "EMAIL",
+        "start": 209,
+        "end": 234
+      },
+      {
+        "text": "110101198510251058",
+        "category": "ID_CARD",
+        "start": 240,
+        "end": 258
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 1 0 5",
+        "category": "PHONE",
+        "start": 183,
+        "end": 204
+      }
+    ]
+  },
+  {
+    "id": "zh_106",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "上海市浦东新区人民法院\n租赁合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街116号院8号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1106号\n合同编号：HT-2026-0106\n联系电话：13800000106  邮箱：party106@examplecorp.test\n身份证号：110101198511261063\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "category": "COMPANY",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "text": "澜舟智能",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 29
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 95,
+        "end": 107
+      },
+      {
+        "text": "刘洋",
+        "category": "PERSON",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "text": "孙倩",
+        "category": "PERSON",
+        "start": 126,
+        "end": 128
+      },
+      {
+        "text": "北京市海淀区中关村南大街116号院8号楼",
+        "category": "ADDRESS",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "text": "（2026）京01民终1106号",
+        "category": "CASE_NO",
+        "start": 140,
+        "end": 156
+      },
+      {
+        "text": "HT-2026-0106",
+        "category": "CONTRACT_NO",
+        "start": 162,
+        "end": 174
+      },
+      {
+        "text": "party106@examplecorp.test",
+        "category": "EMAIL",
+        "start": 196,
+        "end": 221
+      },
+      {
+        "text": "110101198511261063",
+        "category": "ID_CARD",
+        "start": 227,
+        "end": 245
+      },
+      {
+        "text": "13800000106",
+        "category": "PHONE",
+        "start": 180,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "id": "zh_107",
+    "split": "blind_test",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)"
+    ],
+    "text": "广东省深圳市南山区人民法院\n借款合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街117号院9号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1107号\n合同编号：HT-2026-0107\n联系电话：13800000107  邮箱：party107@examplecorp.test\n身份证号：110101198512271079\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "category": "COMPANY",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "text": "锦江建设",
+        "category": "COMPANY",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "category": "COMPANY",
+        "start": 97,
+        "end": 107
+      },
+      {
+        "text": "吴岚",
+        "category": "PERSON",
+        "start": 64,
+        "end": 66
+      },
+      {
+        "text": "张明远",
+        "category": "PERSON",
+        "start": 126,
+        "end": 129
+      },
+      {
+        "text": "北京市海淀区中关村南大街117号院9号楼",
+        "category": "ADDRESS",
+        "start": 70,
+        "end": 90
+      },
+      {
+        "text": "（2026）京01民终1107号",
+        "category": "CASE_NO",
+        "start": 141,
+        "end": 157
+      },
+      {
+        "text": "HT-2026-0107",
+        "category": "CONTRACT_NO",
+        "start": 163,
+        "end": 175
+      },
+      {
+        "text": "party107@examplecorp.test",
+        "category": "EMAIL",
+        "start": 197,
+        "end": 222
+      },
+      {
+        "text": "110101198512271079",
+        "category": "ID_CARD",
+        "start": 228,
+        "end": 246
+      },
+      {
+        "text": "13800000107",
+        "category": "PHONE",
+        "start": 181,
+        "end": 192
+      }
+    ]
+  }
+]

@@ -37,6 +37,16 @@ def apply_guardrails(
     h1 = h3 = h4 = h5 = 0
     occupied: list[tuple[int, int]] = []
 
+    # Prefer tighter rule/NER spans so a wider LLM quote cannot occupy the range first.
+    spans = sorted(
+        spans,
+        key=lambda item: (
+            0 if any(tag in getattr(item, "provenance", ()) for tag in ("rule", "ner")) else 1,
+            -(item.end - item.start),
+            item.start,
+        ),
+    )
+
     for span in spans:
         grounded = ground_quote(source, span.text, chunk_start=0, chunk_end=len(source))
         start, end, text = span.start, span.end, span.text
@@ -85,6 +95,10 @@ def apply_guardrails(
             rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
             h3 += 1
             continue
+        if "人民法院" in text or "《" in text or "认为原告" in text or "认为被告" in text:
+            rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
+            h3 += 1
+            continue
 
         inferred = infer_format_category(text)
         if inferred:
@@ -128,6 +142,7 @@ def apply_guardrails(
                 confidence=span.confidence,
                 alias_group=alias_group,
                 canonical=canonical or text,
+                needs_review=bool(getattr(span, "needs_review", False)),
             )
         )
         occupied.append((start, end))

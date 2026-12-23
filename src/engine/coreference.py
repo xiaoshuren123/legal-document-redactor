@@ -12,7 +12,9 @@ _ZH_ALIAS = re.compile(
     r"(?P<full>[\u4e00-\u9fffA-Za-z0-9（）()]{4,40})"
     r"[（(]\s*(?:以下简?称|下称|简称)\s*[‘'\"“]?"
     r"(?P<alias>[\u4e00-\u9fffA-Za-z0-9]{2,20})"
-    r"[’'\"”]?\s*[)）]"
+    r"[’'\"”]?"
+    r"(?:[，,]\s*(?:英文缩写|缩写)\s*(?P<acronym>[A-Z]{2,8}))?"
+    r"\s*[)）]"
 )
 _EN_ALIAS = re.compile(
     r"(?P<full>[A-Z][A-Za-z0-9&.,'’\- ]{2,60}?)"
@@ -60,6 +62,8 @@ def extract_alias_clusters(text: str) -> tuple[AliasCluster, ...]:
         if re.search(r"(公司|集团|银行|事务所)", full):
             category = "COMPANY"
         _add(full, match.group("alias"), category)
+        if match.groupdict().get("acronym"):
+            _add(full, match.group("acronym"), category)
 
     for pattern in (_EN_ALIAS, _EN_QUOTED):
         for match in pattern.finditer(text):

@@ -72,9 +72,10 @@ The box co-hosts redaction, OCR, translation, ASR, RAG, and skill invocation. Th
 
 | Profile | Models | Role |
 | --- | --- | --- |
-| `balanced-8b` | Qwen3-8B / Qwen2.5-7B-Instruct Q4_K_M or Q5_K_M | **Default production.** Fastest throughput for 20–30 users. ~6–8 GB weights plus KV cache. |
-| `high-accuracy-14b` | Qwen3-14B / Qwen2.5-14B-Instruct Q4_K_M | Higher bilingual legal precision. ~9–10 GB weights plus KV cache. Still leaves headroom. |
-| `ci-3b` | Qwen2.5-3B-Instruct Q4_K_M | Linux CPU verification VMs only. |
+| `dual-q8` | Qwen3.5-9B + Gemma 4 12B Q8_0 | **Default dual-slot production.** Chinese goes to `llm:zh-core`, English to `llm:en-translate`. ~24 GB weights, ~68 GB co-hosted. |
+| `dual-bf16` | Qwen3.5-9B + Gemma 4 12B BF16 | Unquantized accuracy profile. ~46 GB weights, ~86–91 GB co-hosted. Use only if the quantization harness says BF16 fits. |
+| `balanced-8b` / `high-accuracy-14b` | Legacy single-slot 8B/14B | Kept for compatibility. |
+| `ci-3b` | Qwen2.5-3B-Instruct Q4_K_M | Linux CPU verification VMs only. Both language slots may share this GGUF. |
 
 Launch files: `deploy/mac-studio-128g/`.
 
@@ -96,19 +97,30 @@ Launch files: `deploy/mac-studio-128g/`.
 | Future skills reserve | 10.0 |
 | **Total, balanced-8b** | **66.0** |
 | **Total, high-accuracy-14b** | **71.0** |
+| Dual-slot Q8_0 weights (`Qwen3.5-9B` + `Gemma 4 12B`) | 24.0 |
+| **Total, dual-q8 co-hosted** | **68.0** |
+| Dual-slot BF16 weights | 46.0 |
+| **Total, dual-bf16 co-hosted** | **86–91** |
 
-Both production totals sit inside the **65–75 GB** envelope and well below 128 GB. A 32B Q4 model (~20 GB weights plus a much larger KV cache under concurrency) would push the co-hosted peak through that envelope and is rejected as a default.
+Q8_0 dual-slot stays inside the **65–75 GB** envelope. BF16 dual-slot is feasible on 128 GB unified memory but leaves less co-hosting headroom, so the Mac eval harness must confirm peak memory, swap, and recall parity before choosing it. A 32B default remains rejected.
 
 ### Model-sharing rules
 
 1. Load each weight set once through `ModelRuntimeRouter.request_slot`.
-2. Translation, RAG generation, skill invocation, and redaction reuse `llm:instruct-shared`.
+2. Chinese redaction, Chinese RAG, and Chinese skills request `llm:zh-core`. English redaction and EN↔ZH translation request `llm:en-translate`. `llm:instruct-shared` remains a compatibility alias for `llm:zh-core`.
 3. Do not start a second Ollama/llama.cpp/MLX copy for a new capability.
 4. OCR and ASR have their own slots; they never load the instruct LLM.
 5. RAG embedding and reranker are separate slots from the generative LLM.
 6. Concurrency is governed by slot semaphores, not by unbounded threads.
 
-## 5. Security and zero-PII logging
+## 5. Durable queue, audit, and workflows
+
+- Jobs persist in SQLite (`queued`, `running`, `completed`, `failed`, `canceled`). On startup, interrupted `running` jobs are re-queued.
+- Admission control checks the memory ceiling and active workers before starting heavy work. Overflow stays queued.
+- Audit records go to SQLite + JSONL with `timestamp`, `request_id`, `job_id`, `user_id`, `capability_or_workflow`, `engine_mode`, `doc_type`, `doc_sha256`, `doc_size_bytes`, `entity_count_by_category`, `needs_review_count`, `latency_ms`, `status`, and `error_code`. Raw document text never enters the log.
+- Cross-capability pipelines use `DocumentEnvelope` (`blocks[]` with page/bbox/text/confidence, `annotations[]`, `artifacts[]`, `provenance[]`). Workflows are registered as `workflow.<name>` MCP tools. Built-ins: `scanned_pdf_redact` and `en_contract_safe_translate`.
+
+## 6. Security and zero-PII logging
 
 - Authenticate every HTTP and MCP call except `/health`.
 - Isolate files and mappings by user and workspace.
@@ -116,7 +128,7 @@ Both production totals sit inside the **65–75 GB** envelope and well below 128
 - Audit logs record counts and identifiers only. The logger scrubs emails, phones, national IDs, and long tokens, and refuses a record that still matches those patterns.
 - MCP and HTTP responses may return document text to the authenticated owner. Logs must not.
 
-## 6. Mandatory evaluation and zero-hallucination gates
+## 7. Mandatory evaluation and zero-hallucination gates
 
 Every capability must pass the shared harness before go-live. Redaction additionally requires:
 
@@ -138,7 +150,7 @@ Local-LLM architectural rules:
 4. Checksum/format validators own structured identifiers. Statutes, role labels, courts, and boilerplate stay protected (H3/H4).
 5. Alias merges need a definition pattern or strong lexical containment (H5).
 
-## 7. Anti-patterns / mistakes to avoid
+## 8. Anti-patterns / mistakes to avoid
 
 - Do not let a capability load its own copy of the 8B/14B LLM.
 - Do not default the co-hosted Mac Studio to a 32B model.
@@ -151,7 +163,7 @@ Local-LLM architectural rules:
 - Do not bind the model server to a public interface.
 - Do not put colleague laptops in the inference path.
 
-## 8. Colleague access
+## 9. Colleague access
 
 See `deploy/mac-studio-128g/mcp-clients.md`. Gateway: `http://<mac-studio-ip>:8765`. CLI:
 

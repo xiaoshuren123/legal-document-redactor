@@ -150,7 +150,53 @@ def build_parser() -> argparse.ArgumentParser:
 
     caps = sub.add_parser("capabilities")
     caps.set_defaults(func=cmd_capabilities)
+
+    jobs = sub.add_parser("jobs")
+    jobs.add_argument("action", choices=["status", "cancel"])
+    jobs.add_argument("job_id")
+    jobs.set_defaults(func=cmd_jobs)
+
+    audit = sub.add_parser("audit")
+    audit.add_argument("--user-id")
+    audit.add_argument("--capability")
+    audit.add_argument("--limit", type=int, default=50)
+    audit.set_defaults(func=cmd_audit)
+
+    workflow = sub.add_parser("workflow")
+    workflow.add_argument("name")
+    workflow.add_argument("--source", required=True)
+    workflow.add_argument("--engine", default="non_llm")
+    workflow.set_defaults(func=cmd_workflow)
     return parser
+
+
+def cmd_jobs(args: argparse.Namespace) -> int:
+    from .platform.runtime import get_runtime
+
+    runtime = get_runtime()
+    if args.action == "cancel":
+        job = runtime.queue.cancel(args.job_id, "user01")
+    else:
+        job = runtime.queue.get(args.job_id, "user01")
+    _print({"job_id": job.job_id, "status": job.status, "result": job.result, "error": job.error})
+    return 0
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    from .platform.runtime import get_runtime
+
+    _print(get_runtime().audit.query(user_id=args.user_id, capability=args.capability, limit=args.limit))
+    return 0
+
+
+def cmd_workflow(args: argparse.Namespace) -> int:
+    from .platform.runtime import get_runtime
+    from .platform.workflow.envelope import DocumentEnvelope
+
+    envelope = DocumentEnvelope(source_uri=args.source, metadata={"text": Path(args.source).read_text(encoding="utf-8") if Path(args.source).suffix == ".txt" else ""})
+    result = get_runtime().workflows.run(args.name, envelope, {"engine": args.engine, "require_models": True})
+    _print(result.to_dict())
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

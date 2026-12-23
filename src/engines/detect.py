@@ -213,8 +213,57 @@ def _merge_provenance(spans: list[DetectedSpan]) -> list[DetectedSpan]:
             confidence=max(current.confidence, span.confidence),
             alias_group=current.alias_group or span.alias_group,
             canonical=current.canonical or span.canonical,
+            needs_review=bool(current.needs_review or span.needs_review),
         )
     return list(merged.values())
+
+
+def _extract_language_routed(text: str, *, adapter, require_models: bool):
+    from ..local_llm.adapter import get_default_adapter
+    from ..local_llm.extractor import extract_entities
+    from .language_route import split_paragraphs
+
+    rejected = []
+    collected: list[DetectedSpan] = []
+    raw = 0
+    model_name = None
+    routes = split_paragraphs(text)
+    if not routes:
+        routes = ()
+    # Route each paragraph to the matching slot. On CI both slots may share one GGUF.
+    adapters = {}
+    for route in routes or ():
+        if not route.text.strip():
+            continue
+        slot_adapter = adapter
+        if slot_adapter is None and require_models:
+            if route.slot_id not in adapters:
+                try:
+                    from ..platform.runtime import get_runtime
+
+                    adapters[route.slot_id] = get_runtime().models.request_slot(route.slot_id, owner="redaction")
+                except Exception:
+                    adapters[route.slot_id] = get_default_adapter()
+            slot_adapter = adapters[route.slot_id]
+        if slot_adapter is None:
+            continue
+        result = extract_entities(route.text, adapter=slot_adapter)
+        raw += result.raw_mentions
+        model_name = result.model
+        rejected.extend(result.rejected_hallucinations)
+        for entity in result.entities:
+            collected.append(
+                DetectedSpan(
+                    text=entity.text,
+                    start=route.start + entity.start,
+                    end=route.start + entity.end,
+                    category=entity.category,
+                    provenance=("local_llm", route.slot_id),
+                    confidence=0.86,
+                    canonical=entity.text,
+                )
+            )
+    return collected, raw, model_name, rejected
 
 
 def detect_entities(
@@ -243,9 +292,9 @@ def detect_entities(
     raw_llm = 0
     model_name = None
 
-    # Local-LLM production path fuses rules + neural NER + grounded LLM so it
-    # keeps deterministic identifier precision and can beat the non-LLM track.
-    use_ner = engine in {"non_llm", "local_llm", "hybrid"}
+    # non_llm: rules + NER. local_llm: rules + language-routed LLM.
+    # hybrid: Pass 1 non_llm, Pass 2 language-routed LLM, then cross-validation.
+    use_ner = engine in {"non_llm", "hybrid"}
     use_llm = engine in {"local_llm", "hybrid"}
 
     pipeline = NonLlmPipeline(
@@ -253,43 +302,35 @@ def detect_entities(
         dictionaries=store,
         require_model=bool(use_ner and require_models),
     )
+    if engine == "local_llm":
+        pipeline = NonLlmPipeline(recognizer=None, dictionaries=store, require_model=False)
+    non_llm_spans: list[DetectedSpan] = []
     for candidate in pipeline.recognize(text, language=language, preset_id=preset_id):
-        spans.append(_from_candidate(candidate))
+        non_llm_spans.append(_from_candidate(candidate))
+    spans.extend(non_llm_spans)
 
-    if use_ner and engine == "hybrid" and recognizer is None and require_models:
-        # NonLlmPipeline already ran the default recognizer.
-        pass
-
+    llm_spans: list[DetectedSpan] = []
     llm_result = None
     if use_llm:
-        if adapter is None and require_models:
-            from ..local_llm.adapter import get_default_adapter
+        llm_spans, raw_llm, model_name, llm_rejects = _extract_language_routed(
+            text, adapter=adapter, require_models=require_models
+        )
+        rejected.extend(llm_rejects)
+        if engine == "local_llm":
+            spans.extend(llm_spans)
+        else:
+            from .hybrid import cross_validate, lock_format_categories
 
-            adapter = get_default_adapter()
-        if adapter is not None:
-            llm_result = extract_entities(text, adapter=adapter)
-            raw_llm = llm_result.raw_mentions
-            model_name = llm_result.model
-            rejected.extend(llm_result.rejected_hallucinations)
-            rule_keys = {(item.start, item.end) for item in spans}
-            for entity in llm_result.entities:
-                spans.append(
-                    DetectedSpan(
-                        text=entity.text,
-                        start=entity.start,
-                        end=entity.end,
-                        category=entity.category,
-                        provenance=("local_llm",),
-                        confidence=0.86,
-                        canonical=entity.text,
-                    )
-                )
-                rule_keys.add((entity.start, entity.end))
+            spans = cross_validate(lock_format_categories(non_llm_spans), lock_format_categories(llm_spans))
 
     spans = _apply_aliases(text, spans)
     if use_llm:
         spans = _expand_llm_context(text, spans)
     spans = _merge_provenance(spans)
+    if engine == "hybrid":
+        from .hybrid import lock_format_categories
+
+        spans = lock_format_categories(spans)
     guarded = apply_guardrails(text, spans)
     rejected.extend(guarded.rejected)
     report = DetectionReport(

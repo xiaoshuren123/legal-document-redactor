@@ -17,6 +17,8 @@ from .profiles import LOGICAL_SLOTS, active_profile, memory_budget
 
 
 SLOT_KIND = {
+    "llm:zh-core": "llm",
+    "llm:en-translate": "llm",
     "llm:instruct-shared": "llm",
     "ner:legal-zh-en": "ner",
     "ocr:default": "ocr",
@@ -90,7 +92,9 @@ class ModelRuntimeRouter:
         if slot_id not in SLOT_KIND:
             raise KeyError(f"unknown logical model slot: {slot_id}")
         loaders = {
-            "llm:instruct-shared": self._load_llm,
+            "llm:zh-core": lambda: self._load_llm_slot("zh"),
+            "llm:en-translate": lambda: self._load_llm_slot("en"),
+            "llm:instruct-shared": lambda: self._load_llm_slot("zh"),
             "ner:legal-zh-en": self._load_ner,
             "ocr:default": self._load_ocr,
             "asr:default": self._load_placeholder,
@@ -103,8 +107,15 @@ class ModelRuntimeRouter:
     def get_ner(self):
         return self.request_slot("ner:legal-zh-en", owner="redaction")
 
-    def get_llm(self):
-        return self.request_slot("llm:instruct-shared", owner="redaction")
+    def get_llm(self, language: str = "zh"):
+        slot = "llm:en-translate" if language == "en" else "llm:zh-core"
+        return self.request_slot(slot, owner="redaction")
+
+    def _load_llm_slot(self, language: str):
+        from ..local_llm.adapter import build_adapter_for_slot
+
+        handle = build_adapter_for_slot(language)
+        return handle, handle.info.backend
 
     def get_ocr(self):
         return self.request_slot("ocr:default", owner="redaction")
