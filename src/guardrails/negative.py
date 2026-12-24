@@ -5,6 +5,17 @@ from __future__ import annotations
 
 import re
 
+EN_PUBLIC_OR_ROLE = frozenset({
+    "the court", "court", "the government", "government", "the commission", "commission",
+    "the convention", "convention", "fundamental freedoms", "the applicant", "the applicants",
+    "applicant", "applicants", "first applicant", "second applicant", "the first applicant",
+    "the second applicant", "he", "she", "him", "her", "his", "hers", "they", "them",
+    "lawyer", "lawyers", "judge", "judges", "president", "chamber", "parties", "party",
+    "public prosecutor", "prosecutor", "the bank", "bank",
+    "court of cassation", "state security court", "european court of human rights",
+    "european commission of human rights",
+})
+
 ROLE_WORDS = frozenset({
     "原告", "被告", "上诉人", "被上诉人", "申请人", "被申请人", "第三人", "证人",
     "法定代表人", "委托代理人", "诉讼代理人", "联系人", "经办人", "负责人",
@@ -56,6 +67,14 @@ def is_protected_span(text: str, *, allow_public_override: bool = False) -> bool
     if not value:
         return True
     if value in ROLE_WORDS or value in BOILERPLATE:
+        return True
+    if value.casefold() in EN_PUBLIC_OR_ROLE:
+        return True
+    if re.fullmatch(r"(?:the\s+)?(?:republic|kingdom|state)\s+of\s+[A-Za-z .]+", value, re.IGNORECASE):
+        return True
+    if re.search(r"\b(?:Court|Commission|Government|Directorate|Ministry)\b", value) and not re.search(
+        r"\b(?:Prison|Bank Ltd|Ltd|Limited|Inc)\b", value
+    ):
         return True
     if any(pattern.fullmatch(value) for pattern in STATUTE_PATTERNS):
         return True

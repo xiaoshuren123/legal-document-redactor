@@ -38,6 +38,17 @@ def apply_guardrails(
     occupied: list[tuple[int, int]] = []
 
     # Prefer tighter rule/NER spans so a wider LLM quote cannot occupy the range first.
+    case_spans = [
+        item for item in spans
+        if getattr(item, "category", "") == "CASE_NO"
+    ]
+    spans = [
+        item for item in spans
+        if not (
+            getattr(item, "category", "") == "DATE"
+            and any(case.start <= item.start and item.end <= case.end for case in case_spans)
+        )
+    ]
     spans = sorted(
         spans,
         key=lambda item: (
@@ -87,7 +98,12 @@ def apply_guardrails(
             rejected.append({"text": text, "reason": "H3_sentence_span", "gate": "H3"})
             h3 += 1
             continue
-        if category == "ADDRESS" and not any(ch.isdigit() for ch in text) and len(text) <= 16:
+        if (
+            category == "ADDRESS"
+            and not any(ch.isdigit() for ch in text)
+            and len(text) <= 16
+            and any("\u4e00" <= ch <= "\u9fff" for ch in text)
+        ):
             rejected.append({"text": text, "reason": "H3_incomplete_address", "gate": "H3"})
             h3 += 1
             continue

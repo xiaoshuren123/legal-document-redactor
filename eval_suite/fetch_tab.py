@@ -14,7 +14,7 @@ TAB_TO_CATEGORY = {
     "PERSON": "PERSON",
     "ORG": "COMPANY",
     "LOC": "ADDRESS",
-    "CODE": "CONTRACT_NO",
+    "CODE": "CASE_NO",
     "DATETIME": "DATE",
     "QUANTITY": "MONEY",
     "DEM": "CUSTOM",
@@ -24,12 +24,13 @@ TAB_TO_CATEGORY = {
 
 def fetch(split: str = "test") -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
+    hf_split = "validation" if split == "dev" else split
     target = OUT / f"{split}.json"
     if target.is_file() and target.stat().st_size > 1000:
         return target
     from datasets import load_dataset
 
-    dataset = load_dataset("ildpil/text-anonymization-benchmark", split=split)
+    dataset = load_dataset("ildpil/text-anonymization-benchmark", split=hf_split)
     rows = [dict(item) for item in dataset]
     target.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     return target

@@ -17,6 +17,54 @@ def _canon(value: str) -> str:
     return text.strip(".,;:()（）")
 
 
+def _categories_compatible(left: str | None, right: str | None) -> bool:
+    if left == right:
+        return True
+    return {left, right} <= {"COMPANY", "ORG"}
+
+
+def match_overlap(predicted: list[dict], gold: list[dict], *, min_iou: float = 0.5) -> dict:
+    """A gold mention is hit when a prediction overlaps it or contains it."""
+    gold_hit = set()
+    pred_hit = set()
+    category_mismatch = 0
+    for gi, item in enumerate(gold):
+        best = None
+        best_iou = 0.0
+        for pi, pred in enumerate(predicted):
+            if "start" not in pred or "start" not in item:
+                continue
+            inter = max(0, min(pred["end"], item["end"]) - max(pred["start"], item["start"]))
+            union = max(pred["end"], item["end"]) - min(pred["start"], item["start"])
+            iou = inter / union if union else 0.0
+            contained = pred["start"] <= item["start"] and item["end"] <= pred["end"]
+            if (iou >= min_iou or contained) and iou >= best_iou:
+                best = pi
+                best_iou = max(iou, 0.5 if contained else iou)
+        if best is not None:
+            gold_hit.add(gi)
+            pred_hit.add(best)
+            if not _categories_compatible(predicted[best].get("category"), item.get("category")):
+                category_mismatch += 1
+    tp = len(gold_hit)
+    fp = len(predicted) - len(pred_hit)
+    fn = len(gold) - tp
+    precision = tp / (tp + fp) if tp + fp else 1.0
+    recall = tp / (tp + fn) if tp + fn else 1.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "category_mismatch": category_mismatch,
+        "unmatched_gold": [gold[i] for i in range(len(gold)) if i not in gold_hit],
+        "false_positives": [predicted[i] for i in range(len(predicted)) if i not in pred_hit],
+    }
+
+
 def match_spans(predicted: list[dict], gold: list[dict]) -> dict:
     gold_left = list(gold)
     tp = 0
@@ -28,7 +76,7 @@ def match_spans(predicted: list[dict], gold: list[dict]) -> dict:
             gold_text = _canon(item["text"])
             if pred_text == gold_text:
                 tp += 1
-                if pred.get("category") != item.get("category"):
+                if not _categories_compatible(pred.get("category"), item.get("category")):
                     category_mismatch += 1
                 matched_pred.add(index)
                 gold_left.pop(gold_index)

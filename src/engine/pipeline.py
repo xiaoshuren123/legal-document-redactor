@@ -111,10 +111,14 @@ class NonLlmPipeline:
                     language=language,
                 )
             )
-        for entity in recognize_english_fields(
-            text, include_dates=bool(preset and preset.include_dates)
-        ):
+        english_dates = bool(preset and preset.include_dates) or language == "en"
+        for entity in recognize_english_fields(text, include_dates=english_dates):
             tagged.append(_from_rule(entity, "rule:en-checksum", language))
+        if language == "en":
+            from .english_tab_rules import recognize_english_identifiers
+
+            for entity in recognize_english_identifiers(text, include_dates=True):
+                tagged.append(_from_rule(entity, "rule:en-legal-id", language))
         for entity in recognize_en_legal(text):
             tagged.append(_from_rule(entity, "rule:en-legal", language))
         for entity in recognize_english_triggers(text):
@@ -164,6 +168,17 @@ class NonLlmPipeline:
             else:
                 rebuilt.append(original)
         tagged = rebuilt
+        if language in {"en", "zh-en"}:
+            from .english_tab_rules import expand_english_person_mentions
+
+            expanded_people = expand_english_person_mentions(
+                text,
+                [RecognizedEntity(item.text, item.start, item.end, item.category) for item in tagged],
+            )
+            known = {(item.start, item.end, item.category) for item in tagged}
+            for item in expanded_people:
+                if (item.start, item.end, item.category) not in known:
+                    tagged.append(_from_rule(item, "rule:en-person-coref", language))
 
         clusters = extract_alias_clusters(text)
         lookup = alias_lookup(clusters)

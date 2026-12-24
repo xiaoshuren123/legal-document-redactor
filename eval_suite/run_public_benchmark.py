@@ -13,7 +13,7 @@ from src.guardrails.mutation import verify_no_unrelated_mutation
 from .build_zh_corpus import build as build_zh
 from .fetch_cuad import fetch as fetch_cuad
 from .fetch_tab import load_unique_docs
-from .metrics import hallucination_scorecard, match_spans
+from .metrics import hallucination_scorecard, match_overlap, match_spans
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
@@ -72,8 +72,15 @@ def _score_docs(docs: list[dict], engine: str, *, require_models: bool) -> dict:
     for index, doc in enumerate(docs, start=1):
         report = detect_entities(doc["text"], engine=engine, require_models=require_models)
         predicted = [span.to_dict() for span in report.spans]
-        gold = _expand_gold_occurrences(doc["text"], doc.get("entities") or [])
-        matched = match_spans(predicted, gold)
+        if doc.get("source") == "TAB":
+            # TAB gold already has annotator offsets. Do not re-find surfaces.
+            gold = list(doc.get("entities") or [])
+            matched = match_spans(predicted, gold)
+            corrected = match_overlap(predicted, gold)
+        else:
+            gold = _expand_gold_occurrences(doc["text"], doc.get("entities") or [])
+            matched = match_spans(predicted, gold)
+            corrected = matched
         ordered = sorted(report.spans, key=lambda item: item.start)
         replacements = ["█" * max(1, span.end - span.start) for span in ordered]
         redacted = _apply_spans(doc["text"], ordered)
@@ -107,6 +114,9 @@ def _score_docs(docs: list[dict], engine: str, *, require_models: bool) -> dict:
             "leakage_rate": 1.0 - matched["recall"],
             "over_redaction_rate": (len(over) / len(protected)) if protected else 0.0,
             "category_mismatch": matched["category_mismatch"],
+            "corrected_precision": corrected["precision"],
+            "corrected_recall": corrected["recall"],
+            "corrected_f1": corrected["f1"],
             "scorecard": card,
             "needs_review": sum(1 for span in report.spans if span.needs_review),
             "latency_s": report.latency_s,
@@ -123,6 +133,10 @@ def _score_docs(docs: list[dict], engine: str, *, require_models: bool) -> dict:
         "precision": avg("precision"),
         "recall": avg("recall"),
         "f1": avg("f1"),
+        "corrected_precision": avg("corrected_precision"),
+        "corrected_recall": avg("corrected_recall"),
+        "corrected_f1": avg("corrected_f1"),
+        "corrected_leakage_rate": 1.0 - avg("corrected_recall"),
         "leakage_rate": avg("leakage_rate"),
         "over_redaction_rate": avg("over_redaction_rate"),
         "category_mismatch": sum(row["category_mismatch"] for row in rows),

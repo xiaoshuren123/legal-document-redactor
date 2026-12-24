@@ -9,7 +9,7 @@ This report records the unified Non-LLM / Local-LLM evaluation on the verificati
 - The same hard ZH + EN + bilingual + negative-control corpus for both engines.
 - DOCX, XLSX, digital PDF, and scanned PDF format checks.
 - 24 concurrent intranet clients against HTTP + MCP, with per-user isolation.
-- Full pytest: **516 passed**.
+- Full pytest after the non-LLM tuning pass: **516 passed**.
 - Real TAB official `test` split: 127 unique ECHR documents, `non_llm` only. No tuning on TAB test.
 - Chinese/bilingual corpus: 108 documents, `dev/` 40 and locked `blind_test/` 68. Rules were tuned only on `dev`.
 - `local_llm` and `hybrid` smoke runs on a dev document, plus the `scanned_pdf_redact` workflow test.
@@ -18,19 +18,45 @@ The verification VM is Linux CPU, not a Mac Studio. Production slots are `llm:zh
 
 ## Public TAB and locked Chinese blind results
 
-These numbers are unvarnished. TAB is an anonymization corpus, not a legal-redaction gold set: many `DIRECT`/`QUASI` mentions are dates, codes, and quasi-identifiers that this engine does not treat as mandatory masks. Leakage is `1 - Recall`.
+Tuning used only TAB `validation` (called `dev` here) and ZH `dev`. TAB `test` and the ZH/bilingual `blind_test` splits were scored only after the rules were frozen. Leakage is `1 - Recall`.
 
-| Dataset | Engine | Docs | Precision | Recall | F1 | Leakage | Over-redaction |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TAB EN test | `non_llm` | 127 | 0.120 | 0.238 | 0.150 | **0.762** | **0.496** |
-| ZH dev | `non_llm` | 40 | 0.794 | 1.000 | 0.885 | 0.000 | 0.000 |
-| ZH blind_test | `non_llm` | 68 | 0.793 | 1.000 | 0.884 | 0.000 | 0.000 |
-| Bilingual blind | `non_llm` | 14 | 0.720 | 1.000 | 0.837 | 0.000 | 0.000 |
-| Negative control | `non_llm` | 1 | 1.000 | 1.000 | 1.000 | 0.000 | 0.000 |
-| ZH dev smoke | `local_llm` | 1 | 0.684 | 1.000 | 0.813 | 0.000 | 0.000 |
-| ZH dev smoke | `hybrid` | 1 | 0.684 | 1.000 | 0.813 | 0.000 | 0.000 |
+### Evaluator check
 
-TAB post-guardrail H1 = 0.00%, H2 = 0.00%, H3/over-redaction = 49.6%, H4 = 17.0%, H5 = 5.5%. The Chinese locked blind set kept H1/H2/H3/H4 at 0.00%; H5 was 16.2% because alias clustering sometimes joined a Chinese short name with an English acronym cluster. CUAD fetcher saved 30 commercial-contract samples for later adapter work.
+The previous TAB scorer had three problems, found on TAB validation before any test re-score:
+
+1. It matched canonicalized surface strings, so `Mr Cengiz Polat` did not credit a prediction of `Cengiz Polat`.
+2. It re-found gold surfaces in the document instead of using the annotator offsets. TAB offsets themselves were exact: 0 mismatches on validation.
+3. TAB `CODE` was mapped to `CONTRACT_NO`, and `ORG` predictions labeled `ORG` were counted as H4 mismatches against gold `COMPANY`.
+
+The corrected scorer uses annotator offsets, credits overlap or containment, and treats `COMPANY`/`ORG` as compatible. Both scorers are reported.
+
+On the frozen pre-tune engine, TAB test moved from P 0.120 / R 0.238 / F1 0.150 under the old scorer to P 0.146 / R 0.299 / F1 0.184 under the corrected scorer. The engine change below is larger than the scorer change.
+
+### TAB validation error taxonomy, before tuning
+
+Mask-mention misses on 127 validation documents, corrected scorer: dates 2474, application numbers 400, locations 218, demographic quasi-identifiers 195, quantities 163, misc 116, organizations 75, person names 32. False positives were dominated by GLiNER spans such as `he`, `the applicant`, `the Convention`, `the Court`, and `the Government`, plus `NO_MASK` public bodies.
+
+ZH `dev` precision loss was mostly gold incompleteness, not bad spans: counterparty short names, English acronyms, and guarantor names are detected but absent from the locked gold. Those gold files were not rewritten.
+
+### Before / after on the locked sets
+
+Old scorer, same locked sets:
+
+| Dataset | Before P/R/F1 | After P/R/F1 | Before leakage | After leakage | Before over-redaction | After over-redaction |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| TAB EN test | 0.120 / 0.238 / 0.150 | **0.488 / 0.705 / 0.565** | 0.762 | **0.295** | 0.496 | **0.377** |
+| ZH blind_test | 0.793 / 1.000 / 0.884 | 0.793 / 1.000 / 0.884 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Bilingual blind | 0.720 / 1.000 / 0.837 | 0.720 / 1.000 / 0.837 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+Corrected TAB test scorer: before P 0.146 / R 0.299 / F1 0.184; after **P 0.543 / R 0.788 / F1 0.630**, leakage **0.212**.
+
+TAB test hallucination scorecard after tuning: H1 0.00%, H2 0.00%, H3 37.7%, H4 3.2%, H5 5.5%. H5 did not improve. ZH blind H1/H2/H3/H4 stayed 0.00%; H5 stayed 16.2%. `local_llm` and `hybrid` smoke on the same dev document stayed at recall 1.000 with H1/H2 = 0.
+
+### Remaining TAB test misses and the non-LLM ceiling
+
+After freeze, corrected scoring left 1191 missed mask mentions out of 5161. Top remaining miss types: dates 438, organizations 224, demographic quasi-identifiers 148, quantities 132, person names 78, misc 58. Top remaining false positives: person spans that are not mask gold 1256, `NO_MASK` public bodies 686, other org spans 670, dates or amounts that TAB marked `NO_MASK` 358.
+
+Demographic, kinship, occupation, and miscellaneous quasi-identifiers are 209 of the 1191 misses, 17.5% of remaining misses and 4.0% of all mask mentions. That is the hard floor for rules. The practical ceiling is higher: many remaining organization and quantity decisions depend on whether the mention identifies the applicant, which a non-LLM engine cannot reliably decide. Pattern rules recovered most dates and application numbers; they do not close TAB.
 
 The earlier self-built hard suite remains in the sections below. It is useful for regression, but it is not a substitute for TAB or the locked Chinese blind split.
 
@@ -107,7 +133,7 @@ Audit log lines from the load test contained no raw emails, markers, or person n
 ## Remaining gaps
 
 - This VM verified the `ci-3b` profile. Mac Studio go-live should run `deploy/mac-studio-128g/run-mac-eval.sh` and choose BF16, Q8_0, or Q4_K_M only after hardware and recall-parity gates. The Linux dry-run left the quantization choice pending.
-- TAB leakage remains high. The Non-LLM engine is not yet a TAB-grade anonymizer.
+- TAB leakage fell from 76.2% to 29.5% on the old scorer, and to 21.2% on the corrected scorer. The Non-LLM engine is still not a TAB-grade anonymizer: quasi-identifiers and context-dependent organization mentions remain.
 - Local-LLM CPU latency on 3B is high for interactive use. The Mac Studio shared 8B/14B slot is the production path.
 - H4 category mismatch is not yet zero. Guardrails correct checksum-owned identifiers; some semantic categories still differ from gold labels.
 - Scanned PDF restore is irreversible pixel redaction, not a strict text-layer round trip.
