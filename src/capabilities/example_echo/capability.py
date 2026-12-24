@@ -32,4 +32,8 @@ class ExampleEchoCapability(BaseCapability):
             http_routes=(HttpRoute("POST", "/v1/example/echo", echo_http),),
             cli_commands=(CliCommand("echo", "Example capability ping", echo_ping),),
             tags=("example",),
+            memory_budget_gb=0.1,
+            concurrency=8,
+            priority="interactive",
+            audit_fields=("user_id", "capability_id", "status", "latency_ms"),
         )

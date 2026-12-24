@@ -11,9 +11,11 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 import os
 import threading
+import time
 from typing import Any, Iterator
 
 from .profiles import LOGICAL_SLOTS, active_profile, memory_budget
+from .queue.errors import SlotBusyError
 
 
 SLOT_KIND = {
@@ -47,10 +49,12 @@ class ModelRuntimeRouter:
     ocr_slots: int = 1
     asr_slots: int = 1
     rag_slots: int = 2
+    slot_wait_s: float | None = None
     _models: dict[str, LoadedModel] = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock)
     _load_locks: dict[str, threading.Lock] = field(default_factory=dict)
     _semaphores: dict[str, threading.Semaphore] = field(init=False)
+    _slot_cond: threading.Condition = field(default_factory=threading.Condition)
 
     def __post_init__(self) -> None:
         profile = active_profile()
@@ -163,14 +167,35 @@ class ModelRuntimeRouter:
                 self._models[slot_id] = LoadedModel(slot_id, backend, handle, refcount=1, owners={owner})
                 return handle
 
+    def try_acquire(self, slot_or_kind: str) -> bool:
+        kind = SLOT_KIND.get(slot_or_kind, slot_or_kind)
+        return self._semaphores[kind].acquire(blocking=False)
+
+    def release_slot(self, slot_or_kind: str) -> None:
+        kind = SLOT_KIND.get(slot_or_kind, slot_or_kind)
+        self._semaphores[kind].release()
+        with self._slot_cond:
+            self._slot_cond.notify_all()
+
     @contextmanager
-    def acquire(self, slot_or_kind: str) -> Iterator[None]:
+    def acquire(self, slot_or_kind: str, timeout: float | None = None) -> Iterator[None]:
+        """Wait for a slot. A finite timeout raises SlotBusyError so jobs can requeue."""
         kind = SLOT_KIND.get(slot_or_kind, slot_or_kind)
         semaphore = self._semaphores[kind]
-        acquired = semaphore.acquire(timeout=120)
-        if not acquired:
-            raise TimeoutError(f"{slot_or_kind} runtime slot timeout")
+        wait_s = self.slot_wait_s if timeout is None else timeout
+        deadline = None if wait_s is None or wait_s <= 0 else (time.time() + wait_s)
+        acquired = False
+        while not acquired:
+            remaining = None if deadline is None else max(0.0, deadline - time.time())
+            if remaining is not None and remaining <= 0:
+                raise SlotBusyError(f"{slot_or_kind} runtime slot busy")
+            acquired = semaphore.acquire(timeout=0.5 if remaining is None else min(0.5, remaining))
+            if not acquired:
+                with self._slot_cond:
+                    self._slot_cond.wait(timeout=0.5)
         try:
             yield
         finally:
             semaphore.release()
+            with self._slot_cond:
+                self._slot_cond.notify_all()

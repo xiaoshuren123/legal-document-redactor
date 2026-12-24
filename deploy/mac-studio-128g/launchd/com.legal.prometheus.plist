@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.legal.prometheus</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/prometheus</string>
+    <string>--config.file=/opt/legal-platform/deploy/mac-studio-128g/prometheus.yml</string>
+    <string>--storage.tsdb.path=/var/legal-platform/prometheus</string>
+    <string>--web.listen-address=127.0.0.1:9090</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/var/log/legal-platform/prometheus.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/legal-platform/prometheus.err.log</string>
+</dict>
+</plist>

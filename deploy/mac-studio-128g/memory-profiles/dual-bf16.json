@@ -1,0 +1,33 @@
+{
+  "profile_id": "dual-bf16",
+  "machine_gb": 128,
+  "gpu_wired_limit_gb": 96,
+  "safety_margin_gb": 8,
+  "platform_rss_budget_gb": 4.0,
+  "admit_ceiling_gb": 88.0,
+  "weights_gb": 43.2,
+  "all_capability_peak_gb": 92.5,
+  "notes": "Accuracy profile. BF16 dual-slot peak ~92.5 GB is above the 88 GB admit ceiling, so on-demand ASR/OCR-heavy/RAG must unload before those jobs start. Use only after Mac eval confirms wired-limit headroom.",
+  "models": {
+    "llm:zh-core": {"memory_gb": 22.0, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "llm:en-translate": {"memory_gb": 28.2, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "ner:legal-zh-en": {"memory_gb": 4.0, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "ocr:default": {"memory_gb": 2.0, "resident": false, "on_demand": true, "idle_ttl_s": 120},
+    "ocr:heavy": {"memory_gb": 6.0, "resident": false, "on_demand": true, "idle_ttl_s": 60},
+    "asr:default": {"memory_gb": 4.0, "resident": false, "on_demand": true, "idle_ttl_s": 90},
+    "rag:embedding": {"memory_gb": 2.5, "resident": false, "on_demand": true, "idle_ttl_s": 180},
+    "rag:reranker": {"memory_gb": 2.5, "resident": false, "on_demand": true, "idle_ttl_s": 90},
+    "rag:vectordb": {"memory_gb": 6.0, "resident": true, "on_demand": false, "idle_ttl_s": 0}
+  },
+  "capabilities": {
+    "redaction": {"memory_gb": 2.0, "models": ["llm:zh-core", "ner:legal-zh-en"], "concurrency": 2, "priority": "interactive"},
+    "translation": {"memory_gb": 2.0, "models": ["llm:en-translate"], "concurrency": 1, "priority": "interactive"},
+    "ocr": {"memory_gb": 1.0, "models": ["ocr:default"], "concurrency": 1, "priority": "interactive"},
+    "asr": {"memory_gb": 1.5, "models": ["asr:default"], "concurrency": 1, "priority": "batch"},
+    "rag": {"memory_gb": 1.0, "models": ["rag:embedding", "rag:reranker"], "concurrency": 1, "priority": "interactive"},
+    "skill": {"memory_gb": 1.5, "models": ["llm:zh-core"], "concurrency": 1, "priority": "interactive"},
+    "workflow": {"memory_gb": 2.5, "models": ["ocr:default", "ner:legal-zh-en"], "concurrency": 1, "priority": "batch"},
+    "example_echo": {"memory_gb": 0.1, "models": [], "concurrency": 8, "priority": "interactive"},
+    "default": {"memory_gb": 0.5, "models": [], "concurrency": 2, "priority": "interactive"}
+  }
+}

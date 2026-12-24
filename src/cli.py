@@ -152,8 +152,10 @@ def build_parser() -> argparse.ArgumentParser:
     caps.set_defaults(func=cmd_capabilities)
 
     jobs = sub.add_parser("jobs")
-    jobs.add_argument("action", choices=["status", "cancel"])
-    jobs.add_argument("job_id")
+    jobs.add_argument("action", choices=["status", "cancel", "submit"])
+    jobs.add_argument("job_id", nargs="?")
+    jobs.add_argument("--capability", default="workflow.scanned_pdf_redact")
+    jobs.add_argument("--priority", default="interactive", choices=["interactive", "batch"])
     jobs.set_defaults(func=cmd_jobs)
 
     audit = sub.add_parser("audit")
@@ -170,15 +172,49 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _job_view(job) -> dict:
+    return {
+        "job_id": job.job_id,
+        "status": job.status,
+        "position": job.position,
+        "eta_seconds": job.eta_seconds,
+        "message": job.message,
+        "priority": job.priority,
+        "result": job.result,
+        "error": job.error,
+    }
+
+
 def cmd_jobs(args: argparse.Namespace) -> int:
     from .platform.runtime import get_runtime
 
+    if args.server:
+        headers_path = {
+            "status": f"/v1/jobs/{args.job_id}",
+            "cancel": f"/v1/jobs/{args.job_id}/cancel",
+            "submit": "/v1/jobs",
+        }[args.action]
+        if args.action == "status":
+            response = httpx.get(
+                args.server.rstrip("/") + headers_path,
+                headers={"Authorization": f"Bearer {args.token}"} if args.token else {},
+                timeout=30.0,
+            )
+            response.raise_for_status()
+            _print(response.json())
+            return 0
+        payload = {"capability_id": args.capability, "priority": args.priority, "payload": {}}
+        _print(_remote(args, headers_path, payload if args.action == "submit" else {}))
+        return 0
+
     runtime = get_runtime()
-    if args.action == "cancel":
+    if args.action == "submit":
+        job = runtime.queue.submit("user01", args.capability, payload={}, priority=args.priority)
+    elif args.action == "cancel":
         job = runtime.queue.cancel(args.job_id, "user01")
     else:
         job = runtime.queue.get(args.job_id, "user01")
-    _print({"job_id": job.job_id, "status": job.status, "result": job.result, "error": job.error})
+    _print(_job_view(job))
     return 0
 
 

@@ -11,6 +11,28 @@ from typing import Protocol
 from urllib import error, request
 
 
+EXTRACTION_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "entities": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "quote": {"type": "string"},
+                    "category": {"type": "string"},
+                    "canonical_entity": {"type": "string"},
+                    "context_left": {"type": "string"},
+                    "context_right": {"type": "string"},
+                },
+                "required": ["quote", "category"],
+            },
+        }
+    },
+    "required": ["entities"],
+}
+
+
 DEFAULT_GGUF_CANDIDATES = (
     Path("models/qwen2.5-3b-instruct-q4_k_m.gguf"),
     Path("models/qwen2.5-1.5b-instruct-q4_k_m.gguf"),
@@ -107,7 +129,11 @@ class HttpChatModel:
         return self.model
 
     def complete(self, system: str, user: str, *, max_tokens: int = 512) -> str:
-        payload = json.dumps({
+        body = self._post_chat(system, user, max_tokens=max_tokens, constrained=True)
+        return body["choices"][0]["message"]["content"] or ""
+
+    def _post_chat(self, system: str, user: str, *, max_tokens: int, constrained: bool) -> dict:
+        payload_obj = {
             "model": self.model,
             "temperature": 0,
             "max_tokens": max_tokens,
@@ -115,7 +141,13 @@ class HttpChatModel:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-        }).encode("utf-8")
+        }
+        if constrained:
+            payload_obj["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "legal_entities", "schema": EXTRACTION_JSON_SCHEMA, "strict": True},
+            }
+        payload = json.dumps(payload_obj).encode("utf-8")
         req = request.Request(
             f"{self.base_url}/v1/chat/completions",
             data=payload,
@@ -127,10 +159,13 @@ class HttpChatModel:
         )
         try:
             with request.urlopen(req, timeout=self.timeout) as response:
-                body = json.loads(response.read().decode("utf-8"))
+                return json.loads(response.read().decode("utf-8"))
+        except error.HTTPError:
+            if constrained:
+                return self._post_chat(system, user, max_tokens=max_tokens, constrained=False)
+            raise
         except error.URLError as exc:
             raise RuntimeError(f"本地模型服务不可用：{exc}") from exc
-        return body["choices"][0]["message"]["content"] or ""
 
 
 class ScriptedModel:
@@ -209,9 +244,14 @@ def build_adapter_for_slot(language: str) -> LocalLLMAdapter:
         model = LlamaCppModel(slot_path)
         return LocalLLMAdapter(model, AdapterInfo(backend="llama.cpp", model=Path(slot_path).name, detail=slot_path))
     ollama_key = "LEGAL_LLM_EN_MODEL" if language == "en" else "LEGAL_LLM_ZH_MODEL"
-    if os.environ.get("LEGAL_REDACTOR_LLM_BACKEND", "").lower() in {"ollama", "openai", "http"}:
-        base = os.environ.get("LEGAL_REDACTOR_OPENAI_BASE", "http://127.0.0.1:11434")
-        default = "gemma4:12b" if language == "en" else "qwen3.5:9b"
+    slot_base_key = "LEGAL_LLM_EN_BASE" if language == "en" else "LEGAL_LLM_ZH_BASE"
+    backend = os.environ.get("LEGAL_REDACTOR_LLM_BACKEND", "").lower()
+    if backend in {"ollama", "openai", "http", "llama-server", "llamacpp"} or os.environ.get(slot_base_key):
+        default_base = "http://127.0.0.1:8082" if language == "en" else "http://127.0.0.1:8081"
+        if backend in {"ollama"}:
+            default_base = os.environ.get("LEGAL_REDACTOR_OPENAI_BASE", "http://127.0.0.1:11434")
+        base = os.environ.get(slot_base_key) or os.environ.get("LEGAL_REDACTOR_OPENAI_BASE", default_base)
+        default = "gemma-4-12b" if language == "en" else "qwen3.5-9b"
         if os.uname().sysname != "Darwin":
             default = "qwen2.5:3b"
         model = os.environ.get(ollama_key, default)

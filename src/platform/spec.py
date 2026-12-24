@@ -55,6 +55,11 @@ class CapabilitySpec:
     http_routes: tuple[HttpRoute, ...] = ()
     cli_commands: tuple[CliCommand, ...] = ()
     tags: tuple[str, ...] = ()
+    memory_budget_gb: float = 0.5
+    concurrency: int = 2
+    priority: str = "interactive"
+    audit_fields: tuple[str, ...] = ("user_id", "capability_id", "status", "latency_ms", "model")
+    model_slots: tuple[str, ...] = ()
 
 
 @dataclass

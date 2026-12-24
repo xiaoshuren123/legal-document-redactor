@@ -1,0 +1,67 @@
+{
+  "title": "Legal Mac Studio Platform",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Queue depth",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "platform_queue_depth", "legendFormat": "{{status}}", "refId": "A"}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Queue wait seconds",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "platform_queue_wait_seconds_last", "legendFormat": "last wait", "refId": "A"},
+        {"expr": "rate(platform_queue_wait_seconds_sum[5m]) / rate(platform_queue_wait_seconds_count[5m])", "legendFormat": "avg wait", "refId": "B"}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Admission rejections",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [
+        {"expr": "platform_admission_rejections_total", "legendFormat": "rejections", "refId": "A"}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Memory reserved vs available",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [
+        {"expr": "platform_memory_reserved_gb", "legendFormat": "reserved GB", "refId": "A"},
+        {"expr": "platform_memory_available_gb", "legendFormat": "available GB", "refId": "B"}
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Model load / unload",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+      "targets": [
+        {"expr": "platform_model_load_total", "legendFormat": "loads", "refId": "A"},
+        {"expr": "platform_model_unload_total", "legendFormat": "unloads", "refId": "B"},
+        {"expr": "platform_model_loaded", "legendFormat": "loaded", "refId": "C"}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "llama-server slots",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+      "targets": [
+        {"expr": "llamacpp:requests_processing", "legendFormat": "{{job}} processing", "refId": "A"},
+        {"expr": "llamacpp:requests_deferred", "legendFormat": "{{job}} deferred", "refId": "B"}
+      ]
+    }
+  ]
+}

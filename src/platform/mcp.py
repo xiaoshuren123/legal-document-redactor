@@ -66,16 +66,50 @@ def _call_tool(name: str, arguments: dict, principal=None) -> Any:
             raise RuntimeError(f"unsupported job capability: {capability_id}")
 
         runtime.queue.register_handler(capability_id, _handler)
-        job = runtime.queue.submit(user_id, capability_id, payload=payload)
-        return {"job_id": job.job_id, "status": job.status}
+        try:
+            job = runtime.queue.submit(
+                user_id,
+                capability_id,
+                payload=payload,
+                priority=arguments.get("priority") or "interactive",
+                model=arguments.get("model"),
+            )
+        except Exception as exc:
+            if hasattr(exc, "as_dict"):
+                return exc.as_dict()
+            raise
+        runtime.audit.emit(
+            "mcp_job_submit",
+            user_id=user_id,
+            job_id=job.job_id,
+            capability_or_workflow=capability_id,
+            status=job.status,
+        )
+        return {
+            "job_id": job.job_id,
+            "status": job.status,
+            "position": job.position,
+            "eta_seconds": job.eta_seconds,
+            "message": job.message or (f"queued, position {job.position}" if job.status == "queued" else job.status),
+        }
     if name in {"jobs.status", "jobs.result"}:
         user_id = getattr(principal, "user_id", None) or arguments.get("user_id") or "user01"
         job = runtime.queue.get(arguments["job_id"], user_id)
-        return {"job_id": job.job_id, "status": job.status, "result": job.result, "error": job.error}
+        return {
+            "job_id": job.job_id,
+            "status": job.status,
+            "result": job.result,
+            "error": job.error,
+            "position": job.position,
+            "eta_seconds": job.eta_seconds,
+            "message": job.message,
+            "priority": job.priority,
+        }
     if name == "jobs.cancel":
         user_id = getattr(principal, "user_id", None) or arguments.get("user_id") or "user01"
         job = runtime.queue.cancel(arguments["job_id"], user_id)
-        return {"job_id": job.job_id, "status": job.status}
+        runtime.audit.emit("mcp_job_cancel", user_id=user_id, job_id=job.job_id, status=job.status)
+        return {"job_id": job.job_id, "status": job.status, "message": job.message}
     if name.startswith("workflow."):
         from .workflow.envelope import DocumentEnvelope
 

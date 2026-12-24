@@ -115,8 +115,8 @@ Q8_0 dual-slot stays inside the **65–75 GB** envelope. BF16 dual-slot is feasi
 
 ## 5. Durable queue, audit, and workflows
 
-- Jobs persist in SQLite (`queued`, `running`, `completed`, `failed`, `canceled`). On startup, interrupted `running` jobs are re-queued.
-- Admission control checks the memory ceiling and active workers before starting heavy work. Overflow stays queued.
+- Jobs persist in SQLite (`queued`, `running`, `completed`, `failed`, `canceled`, `dead_letter`). Recovery runs after handlers are registered and requeues leased `running` jobs.
+- Admission control uses the whole-machine memory governor (resident llama-server processes, platform budget, per-job reservations, system pressure). Overflow stays queued with position and ETA. See `deploy/mac-studio-128g/README.md`.
 - Audit records go to SQLite + JSONL with `timestamp`, `request_id`, `job_id`, `user_id`, `capability_or_workflow`, `engine_mode`, `doc_type`, `doc_sha256`, `doc_size_bytes`, `entity_count_by_category`, `needs_review_count`, `latency_ms`, `status`, and `error_code`. Raw document text never enters the log.
 - Cross-capability pipelines use `DocumentEnvelope` (`blocks[]` with page/bbox/text/confidence, `annotations[]`, `artifacts[]`, `provenance[]`). Workflows are registered as `workflow.<name>` MCP tools. Built-ins: `scanned_pdf_redact` and `en_contract_safe_translate`.
 
