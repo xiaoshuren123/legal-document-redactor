@@ -99,6 +99,47 @@ def match_spans(predicted: list[dict], gold: list[dict]) -> dict:
     }
 
 
+def coreference_score(predicted: list[dict], gold: list[dict]) -> dict:
+    """H5 split/merge scoring against gold cluster ids.
+
+    A merge error joins mentions of two different gold clusters under one
+    predicted canonical. A split error gives mentions of one gold cluster
+    more than one predicted canonical. Mentions without a gold cluster id
+    are ignored.
+    """
+    gold_by_span = []
+    for item in gold:
+        if item.get("cluster_id") and "start" in item and "end" in item:
+            gold_by_span.append(item)
+    matched = []
+    for pred in predicted:
+        canonical = pred.get("canonical") or pred.get("alias_group") or pred.get("text")
+        for item in gold_by_span:
+            if pred.get("start") == item.get("start") and pred.get("end") == item.get("end"):
+                matched.append((item["cluster_id"], canonical, pred.get("text")))
+                break
+            if _canon(pred.get("text") or "") == _canon(item.get("text") or ""):
+                matched.append((item["cluster_id"], canonical, pred.get("text")))
+                break
+    merge_errors = 0
+    split_errors = 0
+    by_canonical: dict[str, set[str]] = defaultdict(set)
+    by_cluster: dict[str, set[str]] = defaultdict(set)
+    for cluster_id, canonical, _text in matched:
+        by_canonical[canonical].add(cluster_id)
+        by_cluster[cluster_id].add(canonical)
+    merge_errors = sum(1 for clusters in by_canonical.values() if len(clusters) > 1)
+    split_errors = sum(1 for canonicals in by_cluster.values() if len(canonicals) > 1)
+    compared = max(1, len(by_cluster))
+    return {
+        "H5_merge_errors": merge_errors,
+        "H5_split_errors": split_errors,
+        "H5_merge_rate": merge_errors / max(1, len(by_canonical)),
+        "H5_split_rate": split_errors / compared,
+        "H5_false_coreference_rate": (merge_errors + split_errors) / compared,
+    }
+
+
 def hallucination_scorecard(
     source: str,
     predicted: list[dict],

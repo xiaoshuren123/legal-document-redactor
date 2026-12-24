@@ -1,0 +1,18 @@
+{
+  "corpus": "zh_real_v1",
+  "total": 160,
+  "dev": 80,
+  "blind_test": 80,
+  "source": "china-ai-law-challenge/cail2018",
+  "source_splits": {
+    "dev": "exercise_contest_train",
+    "blind_test": "exercise_contest_test"
+  },
+  "license_notes": [
+    "Hugging Face card china-ai-law-challenge/cail2018 lists license unknown.",
+    "Upstream https://github.com/thunlp/CAIL is MIT, copyright 2018 THUNLP.",
+    "qundao/data-zh-legal-judgements is CC-BY-SA-4.0 but gated; it was not downloaded."
+  ],
+  "human_review": "audit_sample.json is a machine-selected spot check. User-team verification is still required.",
+  "sha256": "9ed6e3f3981ff2de8d312b2dcdf5ca3329f1773d985f76474b5eac9b2f179dfc"
+}

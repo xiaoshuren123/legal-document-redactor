@@ -47,6 +47,7 @@ COURT_OR_REGULATOR = re.compile(
     r"(?:"
     r"[\u4e00-\u9fff]{2,20}(?:人民法院|仲裁委员会|知识产权局|市场监督管理局|证监会|银保监会)"
     r"|最高人民法院|最高人民检察院"
+    r"|[\u4e00-\u9fff]{2,20}人民检察院"
     r"|United States District Court(?: for the [A-Za-z .]+)?"
     r"|SOUTHERN DISTRICT OF NEW YORK"
     r"|State of New York"

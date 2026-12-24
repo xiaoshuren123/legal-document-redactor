@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 
 from .coreference import verify_alias_link
 from .grounding import expand_verbatim_occurrences, ground_quote
@@ -53,7 +54,7 @@ def apply_guardrails(
         spans,
         key=lambda item: (
             0 if any(tag in getattr(item, "provenance", ()) for tag in ("rule", "ner")) else 1,
-            -(item.end - item.start),
+            (item.end - item.start) if getattr(item, "category", "") == "PERSON" else -(item.end - item.start),
             item.start,
         ),
     )
@@ -81,12 +82,35 @@ def apply_guardrails(
         start, end, text = normalized
         category = span.category
 
+        # Drop NER fragments that start inside an ASCII word, such as "y A" in "Party A".
+        if start > 0 and text[:1].isascii() and source[start - 1].isascii() and source[start - 1].isalpha() and text[:1].isalpha():
+            rejected.append({"text": text, "reason": "H3_mid_word_fragment", "gate": "H3"})
+            h3 += 1
+            continue
+
         if is_protected_span(text, allow_public_override=allow_public_override):
             rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
             h3 += 1
             continue
         if len(text) < 2:
             rejected.append({"text": text, "reason": "too_short", "gate": "H3"})
+            h3 += 1
+            continue
+        if category == "PERSON" and len(text) == 3 and not text.isascii():
+            if source.count(text[:2]) > source.count(text):
+                end = start + 2
+                text = text[:2]
+            elif source.count(text[1:]) > source.count(text):
+                start = start + 1
+                text = text[1:]
+        if category == "PERSON" and len(text) in {3, 4} and not text.isascii() and source.count(text) == 1:
+            for width in (3, 2):
+                if len(text) > width and source.count(text[:width]) >= 2:
+                    end = start + width
+                    text = text[:width]
+                    break
+        if category == "PERSON" and len(text) > 4 and not text.isascii():
+            rejected.append({"text": text, "reason": "H3_person_too_long", "gate": "H3"})
             h3 += 1
             continue
         if category != "ADDRESS" and (
@@ -103,6 +127,7 @@ def apply_guardrails(
             and not any(ch.isdigit() for ch in text)
             and len(text) <= 16
             and any("\u4e00" <= ch <= "\u9fff" for ch in text)
+            and not re.search(r"[市区县路街号巷]", text)
         ):
             rejected.append({"text": text, "reason": "H3_incomplete_address", "gate": "H3"})
             h3 += 1
@@ -111,7 +136,15 @@ def apply_guardrails(
             rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
             h3 += 1
             continue
-        if "人民法院" in text or "《" in text or "认为原告" in text or "认为被告" in text:
+        if len(text) > 8 and any(token in text for token in ("被害人", "被告人", "原告", "被告", "等人", "，")):
+            rejected.append({"text": text, "reason": "H3_sentence_span", "gate": "H3"})
+            h3 += 1
+            continue
+        if text in {"公诉机关", "公安机关"} or "人民法院" in text or "人民检察院" in text or "《" in text or "认为原告" in text or "认为被告" in text:
+            rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
+            h3 += 1
+            continue
+        if any(text in court and text != court for court in re.findall(r"[\u4e00-\u9fff]{4,30}人民法院", source)):
             rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
             h3 += 1
             continue

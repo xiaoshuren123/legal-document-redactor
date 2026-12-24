@@ -61,6 +61,7 @@ _pytest_tmp_*/
 /eval_suite/corpus/generated/
 /eval_suite/datasets/external/tab/*.json
 /eval_suite/datasets/external/cuad/*.json
+/eval_suite/datasets/external/cail/*.json
 !/eval_suite/datasets/external/tab/manifest.json
 !/eval_suite/datasets/external/cuad/manifest.json
 .cache/

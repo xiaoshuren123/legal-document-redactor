@@ -49,6 +49,7 @@ _DATE = re.compile(
     r"\s+\d{1,2},\s+\d{4}",
     re.IGNORECASE,
 )
+_STREET_NO = re.compile(r"[\u4e00-\u9fff]{1,12}路\d+号")
 _GUARANTOR = re.compile(
     r"(?:保证人|担保人|Guarantor)\s*[:：]\s*"
     r"([\u4e00-\u9fff]{2,4}|[\u4e00-\u9fff]{4,30}(?:有限公司|股份有限公司)|[A-Z][A-Za-z0-9&.,'’\- ]{2,50})"
@@ -97,6 +98,8 @@ def recognize_hardened_fields(text: str, *, include_dates: bool = True) -> list[
     if include_dates:
         for match in _DATE.finditer(text):
             _add(entities, text, match.start(), match.end(), "DATE")
+    for match in _STREET_NO.finditer(text):
+        _add(entities, text, match.start(), match.end(), "ADDRESS")
     for match in _GUARANTOR.finditer(text):
         value = match.group(1)
         category = "COMPANY" if re.search(r"(公司|Inc|Ltd|LLC)", value) else "PERSON"

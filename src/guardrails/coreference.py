@@ -65,8 +65,21 @@ def verify_alias_link(text: str, left: str, right: str, *, category: str = "COMP
         # Distinct people who share a surname must never be merged.
         if left != right and not _definition_evidence(text, left, right):
             return CoreferenceDecision(False, "person_no_definition", left, right)
+    if re.search(re.escape(right) + r"\s+Holdings\s+Ltd\.?", left) or re.search(re.escape(left) + r"\s+Holdings\s+Ltd\.?", right):
+        if _definition_evidence(text, left.replace(" Holdings Ltd.", "").replace(" Holdings Ltd", ""), right) or right in text:
+            canonical = left if len(left) >= len(right) else right
+            # Prefer the Chinese full name when one side is the Holdings form.
+            for candidate in (left, right):
+                if "有限公司" in candidate:
+                    canonical = candidate
+            alias = right if canonical == left else left
+            return CoreferenceDecision(True, "defined_acronym_holdings", canonical, alias)
     if _definition_evidence(text, left, right):
         canonical = left if len(left) >= len(right) else right
+        for candidate in (left, right):
+            if "有限公司" in candidate or candidate.endswith("公司"):
+                canonical = candidate
+                break
         alias = right if canonical == left else left
         return CoreferenceDecision(True, "definition_pattern", canonical, alias)
     if category != "PERSON" and _lexical_containment(left, right):

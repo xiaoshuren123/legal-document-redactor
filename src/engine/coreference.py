@@ -63,7 +63,10 @@ def extract_alias_clusters(text: str) -> tuple[AliasCluster, ...]:
             category = "COMPANY"
         _add(full, match.group("alias"), category)
         if match.groupdict().get("acronym"):
-            _add(full, match.group("acronym"), category)
+            acronym = match.group("acronym")
+            _add(full, acronym, category)
+            _add(full, f"{acronym} Holdings Ltd", category)
+            _add(full, f"{acronym} Holdings Ltd.", category)
 
     for pattern in (_EN_ALIAS, _EN_QUOTED):
         for match in pattern.finditer(text):

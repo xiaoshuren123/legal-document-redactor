@@ -1,0 +1,5714 @@
+[
+  {
+    "id": "zhv2_000",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n买卖合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街10号院1号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1000号\n合 同 编 号：HT-2026-0000\n联系电话：1 3 8 0 0 0 0 0 0 0 0  邮箱：party0@examplecorp.test\n身份证号：110101198501010009\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: XH Holdings Ltd. (\"XH\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 23,
+        "end": 33,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 39,
+        "end": 43,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 50,
+        "end": 52,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 343,
+        "end": 345,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 93,
+        "end": 105,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 111,
+        "end": 115,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 122,
+        "end": 124,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "张明远",
+        "start": 60,
+        "end": 63,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 299,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 132,
+        "end": 134,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 310,
+        "end": 312,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 139,
+        "end": 141,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街10号院1号楼",
+        "start": 67,
+        "end": 86,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1000号",
+        "start": 145,
+        "end": 161,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0000",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party0@examplecorp.test",
+        "start": 214,
+        "end": 237,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198501010009",
+        "start": 243,
+        "end": 261,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 0 0",
+        "start": 188,
+        "end": 209,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "XH Holdings Ltd",
+        "start": 324,
+        "end": 339,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_001",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n租赁合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街11号院2号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1001号\n合同编号：HT-2026-0001\n联系电话：13800000001  邮箱：party1@examplecorp.test\n身份证号：110101198502020014\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 289,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 134,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 300,
+        "end": 303,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 142,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街11号院2号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1001号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0001",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party1@examplecorp.test",
+        "start": 204,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198502020014",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000001",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_002",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n借款合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街12号院3号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1002号\n合同编号：HT-2026-0002\n联系电话：13800000002  邮箱：party2@examplecorp.test\n身份证号：11010119850303002X\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 97,
+        "end": 109,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 115,
+        "end": 119,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 126,
+        "end": 128,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "王启年",
+        "start": 64,
+        "end": 67,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 292,
+        "end": 295,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 136,
+        "end": 138,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 303,
+        "end": 305,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 143,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街12号院3号楼",
+        "start": 71,
+        "end": 90,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1002号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0002",
+        "start": 171,
+        "end": 183,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party2@examplecorp.test",
+        "start": 205,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "11010119850303002X",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000002",
+        "start": 189,
+        "end": 200,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_003",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n劳动合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街13号院4号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1003号\n合同编号：HT-2026-0003\n联系电话：13800000003  邮箱：party3@examplecorp.test\n身份证号：110101198504040035\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 287,
+        "end": 289,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 133,
+        "end": 135,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 297,
+        "end": 299,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 140,
+        "end": 142,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街13号院4号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1003号",
+        "start": 146,
+        "end": 162,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0003",
+        "start": 168,
+        "end": 180,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party3@examplecorp.test",
+        "start": 202,
+        "end": 225,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198504040035",
+        "start": 231,
+        "end": 249,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000003",
+        "start": 186,
+        "end": 197,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_004",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n保密协议\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街14号院5号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1004号\n合同编号：HT-2026-0004\n联系电话：13800000004  邮箱：party4@examplecorp.test\n身份证号：110101198505050040\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "锦江建设",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "JJ",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 288,
+        "end": 291,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 134,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 299,
+        "end": 301,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 141,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街14号院5号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1004号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0004",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party4@examplecorp.test",
+        "start": 203,
+        "end": 226,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198505050040",
+        "start": 232,
+        "end": 250,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000004",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_005",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n股权转让协议\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街15号院6号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1005号\n合同编号：HT-2026-0005\n联系电话：13800000005  邮箱：party5@examplecorp.test\n身份证号：110101198506060056\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: JJ Holdings Ltd. (\"JJ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 27,
+        "end": 39,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "锦江建设",
+        "start": 45,
+        "end": 49,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 56,
+        "end": 58,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 335,
+        "end": 337,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "start": 98,
+        "end": 108,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "星河科技",
+        "start": 114,
+        "end": 118,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "XH",
+        "start": 125,
+        "end": 127,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "周敏",
+        "start": 66,
+        "end": 68,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 292,
+        "end": 294,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 135,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 302,
+        "end": 304,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 142,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街15号院6号楼",
+        "start": 72,
+        "end": 91,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1005号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0005",
+        "start": 171,
+        "end": 183,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party5@examplecorp.test",
+        "start": 205,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198506060056",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000005",
+        "start": 189,
+        "end": 200,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "JJ Holdings Ltd",
+        "start": 316,
+        "end": 331,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_006",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n民事判决书\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街16号院7号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1006号\n合同编号：HT-2026-0006\n联系电话：13800000006  邮箱：party6@examplecorp.test\n身份证号：110101198507070061\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 24,
+        "end": 34,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 40,
+        "end": 44,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 51,
+        "end": 53,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 93,
+        "end": 105,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 111,
+        "end": 115,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 122,
+        "end": 124,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 61,
+        "end": 63,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 287,
+        "end": 289,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 132,
+        "end": 134,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 297,
+        "end": 299,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 139,
+        "end": 142,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街16号院7号楼",
+        "start": 67,
+        "end": 86,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1006号",
+        "start": 146,
+        "end": 162,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0006",
+        "start": 168,
+        "end": 180,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party6@examplecorp.test",
+        "start": 202,
+        "end": 225,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198507070061",
+        "start": 231,
+        "end": 249,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000006",
+        "start": 186,
+        "end": 197,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_007",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n买卖合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街17号院8号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1007号\n合 同 编 号：HT-2026-0007\n联系电话：1 3 8 0 0 0 0 0 0 0 7  邮箱：party7@examplecorp.test\n身份证号：110101198508080077\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 302,
+        "end": 304,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 312,
+        "end": 315,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 141,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街17号院8号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1007号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0007",
+        "start": 173,
+        "end": 185,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party7@examplecorp.test",
+        "start": 217,
+        "end": 240,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198508080077",
+        "start": 246,
+        "end": 264,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 0 7",
+        "start": 191,
+        "end": 212,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_008",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n租赁合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街18号院9号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1008号\n合同编号：HT-2026-0008\n联系电话：13800000008  邮箱：party8@examplecorp.test\n身份证号：110101198509090082\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 96,
+        "end": 108,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 114,
+        "end": 118,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 125,
+        "end": 127,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 292,
+        "end": 294,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 135,
+        "end": 138,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 302,
+        "end": 305,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 143,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街18号院9号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1008号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0008",
+        "start": 171,
+        "end": 183,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party8@examplecorp.test",
+        "start": 205,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198509090082",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000008",
+        "start": 189,
+        "end": 200,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_009",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n借款合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街19号院1号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1009号\n合同编号：HT-2026-0009\n联系电话：13800000009  邮箱：party9@examplecorp.test\n身份证号：11010119851010009X\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 289,
+        "end": 291,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 299,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 141,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街19号院1号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1009号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0009",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party9@examplecorp.test",
+        "start": 204,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "11010119851010009X",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000009",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_010",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n劳动合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街20号院2号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1010号\n合同编号：HT-2026-0010\n联系电话：13800000010  邮箱：party10@examplecorp.test\n身份证号：11010119851111010X\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: LZ Holdings Ltd. (\"LZ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 333,
+        "end": 335,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "锦江建设",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "JJ",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "张明远",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 289,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 134,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 300,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 141,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街20号院2号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1010号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0010",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party10@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "11010119851111010X",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000010",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "LZ Holdings Ltd",
+        "start": 314,
+        "end": 329,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_011",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n保密协议\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街21号院3号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1011号\n合同编号：HT-2026-0011\n联系电话：13800000011  邮箱：party11@examplecorp.test\n身份证号：110101198512120115\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "锦江建设",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "start": 97,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "星河科技",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "XH",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 64,
+        "end": 67,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 292,
+        "end": 295,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 134,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 303,
+        "end": 306,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 142,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街21号院3号楼",
+        "start": 71,
+        "end": 90,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1011号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0011",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party11@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198512120115",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000011",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_012",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n股权转让协议\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街22号院4号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1012号\n合同编号：HT-2026-0012\n联系电话：13800000012  邮箱：party12@examplecorp.test\n身份证号：110101198501130123\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 25,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "王启年",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 289,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 134,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 300,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 141,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街22号院4号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1012号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0012",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party12@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198501130123",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000012",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_013",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n民事判决书\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街23号院5号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1013号\n合同编号：HT-2026-0013\n联系电话：13800000013  邮箱：party13@examplecorp.test\n身份证号：110101198502140139\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 24,
+        "end": 36,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 42,
+        "end": 46,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 53,
+        "end": 55,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 63,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 289,
+        "end": 291,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 134,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 299,
+        "end": 301,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 141,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街23号院5号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1013号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0013",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party13@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198502140139",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000013",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_014",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n买卖合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街24号院6号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1014号\n合 同 编 号：HT-2026-0014\n联系电话：1 3 8 0 0 0 0 0 0 1 4  邮箱：party14@examplecorp.test\n身份证号：110101198503150144\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 97,
+        "end": 109,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 115,
+        "end": 119,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 126,
+        "end": 128,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 64,
+        "end": 67,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 306,
+        "end": 309,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 136,
+        "end": 138,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 317,
+        "end": 319,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 143,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街24号院6号楼",
+        "start": 71,
+        "end": 90,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1014号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0014",
+        "start": 174,
+        "end": 186,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party14@examplecorp.test",
+        "start": 218,
+        "end": 242,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198503150144",
+        "start": 248,
+        "end": 266,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 1 4",
+        "start": 192,
+        "end": 213,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_015",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n租赁合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街25号院7号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1015号\n合同编号：HT-2026-0015\n联系电话：13800000015  邮箱：party15@examplecorp.test\n身份证号：11010119850416015X\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: YQ Holdings Ltd. (\"YQ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 332,
+        "end": 334,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "周敏",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 289,
+        "end": 291,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 133,
+        "end": 135,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 299,
+        "end": 301,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 140,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街25号院7号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1015号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0015",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party15@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "11010119850416015X",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000015",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "YQ Holdings Ltd",
+        "start": 313,
+        "end": 328,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_016",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n借款合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街26号院8号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1016号\n合同编号：HT-2026-0016\n联系电话：13800000016  邮箱：party16@examplecorp.test\n身份证号：110101198505170165\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "锦江建设",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "JJ",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 289,
+        "end": 291,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 133,
+        "end": 135,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 299,
+        "end": 301,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 140,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街26号院8号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1016号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0016",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party16@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198505170165",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000016",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_017",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n劳动合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街27号院9号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1017号\n合同编号：HT-2026-0017\n联系电话：13800000017  邮箱：party17@examplecorp.test\n身份证号：110101198506180170\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "锦江建设",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "start": 96,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "星河科技",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "XH",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 292,
+        "end": 294,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 302,
+        "end": 305,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 141,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街27号院9号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1017号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0017",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party17@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198506180170",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000017",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_018",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n保密协议\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街28号院1号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1018号\n合同编号：HT-2026-0018\n联系电话：13800000018  邮箱：party18@examplecorp.test\n身份证号：110101198507190186\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 23,
+        "end": 33,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 39,
+        "end": 43,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 50,
+        "end": 52,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 92,
+        "end": 104,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 110,
+        "end": 114,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 121,
+        "end": 123,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 60,
+        "end": 62,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 287,
+        "end": 289,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 131,
+        "end": 134,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 297,
+        "end": 300,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 139,
+        "end": 141,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街28号院1号楼",
+        "start": 66,
+        "end": 85,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1018号",
+        "start": 145,
+        "end": 161,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0018",
+        "start": 167,
+        "end": 179,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party18@examplecorp.test",
+        "start": 201,
+        "end": 225,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198507190186",
+        "start": 231,
+        "end": 249,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000018",
+        "start": 185,
+        "end": 196,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_019",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n股权转让协议\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街29号院2号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1019号\n合同编号：HT-2026-0019\n联系电话：13800000019  邮箱：party19@examplecorp.test\n身份证号：110101198508200198\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 96,
+        "end": 108,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 114,
+        "end": 118,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 125,
+        "end": 127,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 292,
+        "end": 294,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 135,
+        "end": 138,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 302,
+        "end": 305,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 143,
+        "end": 146,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街29号院2号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1019号",
+        "start": 150,
+        "end": 166,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0019",
+        "start": 172,
+        "end": 184,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party19@examplecorp.test",
+        "start": 206,
+        "end": 230,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198508200198",
+        "start": 236,
+        "end": 254,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000019",
+        "start": 190,
+        "end": 201,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_020",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n民事判决书\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街30号院3号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1020号\n合同编号：HT-2026-0020\n联系电话：13800000020  邮箱：party20@examplecorp.test\n身份证号：110101198509210208\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: BC Holdings Ltd. (\"BC\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 26,
+        "end": 38,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 44,
+        "end": 48,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 55,
+        "end": 57,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 338,
+        "end": 340,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 98,
+        "end": 110,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 116,
+        "end": 120,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 127,
+        "end": 129,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "张明远",
+        "start": 65,
+        "end": 68,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 294,
+        "end": 297,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 137,
+        "end": 139,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 305,
+        "end": 307,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 144,
+        "end": 146,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街30号院3号楼",
+        "start": 72,
+        "end": 91,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1020号",
+        "start": 150,
+        "end": 166,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0020",
+        "start": 172,
+        "end": 184,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party20@examplecorp.test",
+        "start": 206,
+        "end": 230,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198509210208",
+        "start": 236,
+        "end": 254,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000020",
+        "start": 190,
+        "end": 201,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "BC Holdings Ltd",
+        "start": 319,
+        "end": 334,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_021",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n买卖合同\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街31号院4号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1021号\n合 同 编 号：HT-2026-0021\n联系电话：1 3 8 0 0 0 0 0 0 2 1  邮箱：party21@examplecorp.test\n身份证号：110101198510220219\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 303,
+        "end": 306,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 134,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 314,
+        "end": 317,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 142,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街31号院4号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1021号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0021",
+        "start": 173,
+        "end": 185,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party21@examplecorp.test",
+        "start": 217,
+        "end": 241,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198510220219",
+        "start": 247,
+        "end": 265,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 2 1",
+        "start": 191,
+        "end": 212,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_022",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n租赁合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街32号院5号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1022号\n合同编号：HT-2026-0022\n联系电话：13800000022  邮箱：party22@examplecorp.test\n身份证号：110101198511230224\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "锦江建设",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "JJ",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "王启年",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 289,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 134,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 300,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 141,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街32号院5号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1022号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0022",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party22@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198511230224",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000022",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_023",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n借款合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街33号院6号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1023号\n合同编号：HT-2026-0023\n联系电话：13800000023  邮箱：party23@examplecorp.test\n身份证号：11010119851224023X\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "锦江建设",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "start": 96,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "星河科技",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "XH",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 290,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 133,
+        "end": 135,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 300,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 140,
+        "end": 142,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街33号院6号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1023号",
+        "start": 146,
+        "end": 162,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0023",
+        "start": 168,
+        "end": 180,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party23@examplecorp.test",
+        "start": 202,
+        "end": 226,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "11010119851224023X",
+        "start": 232,
+        "end": 250,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000023",
+        "start": 186,
+        "end": 197,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_024",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n劳动合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街34号院7号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1024号\n合同编号：HT-2026-0024\n联系电话：13800000024  邮箱：party24@examplecorp.test\n身份证号：110101198501250248\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 23,
+        "end": 33,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 39,
+        "end": 43,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 50,
+        "end": 52,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 93,
+        "end": 105,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 111,
+        "end": 115,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 122,
+        "end": 124,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 60,
+        "end": 63,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 287,
+        "end": 290,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 132,
+        "end": 134,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 298,
+        "end": 300,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 139,
+        "end": 141,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街34号院7号楼",
+        "start": 67,
+        "end": 86,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1024号",
+        "start": 145,
+        "end": 161,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0024",
+        "start": 167,
+        "end": 179,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party24@examplecorp.test",
+        "start": 201,
+        "end": 225,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198501250248",
+        "start": 231,
+        "end": 249,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000024",
+        "start": 185,
+        "end": 196,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_025",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n保密协议\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街35号院8号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1025号\n合同编号：HT-2026-0025\n联系电话：13800000025  邮箱：party25@examplecorp.test\n身份证号：110101198502260253\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: CW Holdings Ltd. (\"CW\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 332,
+        "end": 334,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "周敏",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 289,
+        "end": 291,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 133,
+        "end": 135,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 299,
+        "end": 301,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 140,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街35号院8号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1025号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0025",
+        "start": 169,
+        "end": 181,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party25@examplecorp.test",
+        "start": 203,
+        "end": 227,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198502260253",
+        "start": 233,
+        "end": 251,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000025",
+        "start": 187,
+        "end": 198,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "CW Holdings Ltd",
+        "start": 313,
+        "end": 328,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_026",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n股权转让协议\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街36号院9号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1026号\n合同编号：HT-2026-0026\n联系电话：13800000026  邮箱：party26@examplecorp.test\n身份证号：110101198503270269\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 27,
+        "end": 39,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 45,
+        "end": 49,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 56,
+        "end": 58,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 98,
+        "end": 110,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 116,
+        "end": 120,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 127,
+        "end": 129,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 66,
+        "end": 68,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 295,
+        "end": 297,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 137,
+        "end": 139,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 305,
+        "end": 307,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 144,
+        "end": 147,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街36号院9号楼",
+        "start": 72,
+        "end": 91,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1026号",
+        "start": 151,
+        "end": 167,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0026",
+        "start": 173,
+        "end": 185,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party26@examplecorp.test",
+        "start": 207,
+        "end": 231,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198503270269",
+        "start": 237,
+        "end": 255,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000026",
+        "start": 191,
+        "end": 202,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_027",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n民事判决书\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街37号院1号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1027号\n合同编号：HT-2026-0027\n联系电话：13800000027  邮箱：party27@examplecorp.test\n身份证号：110101198504010274\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 24,
+        "end": 36,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 42,
+        "end": 46,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 53,
+        "end": 55,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 63,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 291,
+        "end": 293,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 134,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 301,
+        "end": 304,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 142,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街37号院1号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1027号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0027",
+        "start": 171,
+        "end": 183,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party27@examplecorp.test",
+        "start": 205,
+        "end": 229,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198504010274",
+        "start": 235,
+        "end": 253,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000027",
+        "start": 189,
+        "end": 200,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_028",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n买卖合同\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街38号院2号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1028号\n合 同 编 号：HT-2026-0028\n联系电话：1 3 8 0 0 0 0 0 0 2 8  邮箱：party28@examplecorp.test\n身份证号：11010119850502028X\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "锦江建设",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "JJ",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 302,
+        "end": 304,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 312,
+        "end": 315,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 141,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街38号院2号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1028号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0028",
+        "start": 172,
+        "end": 184,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party28@examplecorp.test",
+        "start": 216,
+        "end": 240,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "11010119850502028X",
+        "start": 246,
+        "end": 264,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 2 8",
+        "start": 190,
+        "end": 211,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_029",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n租赁合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街39号院3号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1029号\n合同编号：HT-2026-0029\n联系电话：13800000029  邮箱：party29@examplecorp.test\n身份证号：110101198506030295\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "锦江建设",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "start": 96,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "星河科技",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "XH",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 292,
+        "end": 294,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 302,
+        "end": 305,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 141,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街39号院3号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1029号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0029",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party29@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198506030295",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000029",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_030",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n借款合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：张明远\n住所：北京市海淀区中关村南大街40号院4号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：赵宁\n保证人：周敏\n案号：（2026）京01民终1030号\n合同编号：HT-2026-0030\n联系电话：13800000030  邮箱：party30@examplecorp.test\n身份证号：110101198507040305\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：张明远\n| 姓名 | 赵宁 |\nParty A: XH Holdings Ltd. (\"XH\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 23,
+        "end": 33,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 39,
+        "end": 43,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 50,
+        "end": 52,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 331,
+        "end": 333,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 93,
+        "end": 105,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 111,
+        "end": 115,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 122,
+        "end": 124,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "张明远",
+        "start": 60,
+        "end": 63,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 287,
+        "end": 290,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 132,
+        "end": 134,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 298,
+        "end": 300,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 139,
+        "end": 141,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街40号院4号楼",
+        "start": 67,
+        "end": 86,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1030号",
+        "start": 145,
+        "end": 161,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0030",
+        "start": 167,
+        "end": 179,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party30@examplecorp.test",
+        "start": 201,
+        "end": 225,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198507040305",
+        "start": 231,
+        "end": 249,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000030",
+        "start": 185,
+        "end": 196,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "XH Holdings Ltd",
+        "start": 312,
+        "end": 327,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_031",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n劳动合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：李秋白\n住所：北京市海淀区中关村南大街41号院5号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：陈嘉树\n保证人：刘洋\n案号：（2026）京01民终1031号\n合同编号：HT-2026-0031\n联系电话：13800000031  邮箱：party31@examplecorp.test\n身份证号：110101198508050310\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：李秋白\n| 姓名 | 陈嘉树 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 95,
+        "end": 107,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 113,
+        "end": 117,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 124,
+        "end": 126,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 62,
+        "end": 65,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 290,
+        "end": 293,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 134,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 301,
+        "end": 304,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 142,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街41号院5号楼",
+        "start": 69,
+        "end": 88,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1031号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0031",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party31@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198508050310",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000031",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_032",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n保密协议\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：王启年\n住所：北京市海淀区中关村南大街42号院6号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：周敏\n保证人：吴岚\n案号：（2026）京01民终1032号\n合同编号：HT-2026-0032\n联系电话：13800000032  邮箱：party32@examplecorp.test\n身份证号：110101198509060326\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：王启年\n| 姓名 | 周敏 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 97,
+        "end": 109,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 115,
+        "end": 119,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 126,
+        "end": 128,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "王启年",
+        "start": 64,
+        "end": 67,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 293,
+        "end": 296,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 136,
+        "end": 138,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "周敏",
+        "start": 304,
+        "end": 306,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 143,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街42号院6号楼",
+        "start": 71,
+        "end": 90,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1032号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0032",
+        "start": 171,
+        "end": 183,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party32@examplecorp.test",
+        "start": 205,
+        "end": 229,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198509060326",
+        "start": 235,
+        "end": 253,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000032",
+        "start": 189,
+        "end": 200,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_033",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "股权转让协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n股权转让协议\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：赵宁\n住所：北京市海淀区中关村南大街43号院7号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：刘洋\n保证人：郑浩\n案号：（2026）京01民终1033号\n合同编号：HT-2026-0033\n联系电话：13800000033  邮箱：party33@examplecorp.test\n身份证号：110101198510070337\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：赵宁\n| 姓名 | 刘洋 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 96,
+        "end": 108,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 114,
+        "end": 118,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 125,
+        "end": 127,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 290,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 135,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 300,
+        "end": 302,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 142,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街43号院7号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1033号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0033",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party33@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198510070337",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000033",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_034",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "民事判决书",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n民事判决书\n原告/甲方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：陈嘉树\n住所：北京市海淀区中关村南大街44号院8号楼\n被告/乙方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：吴岚\n保证人：孙倩\n案号：（2026）京01民终1034号\n合同编号：HT-2026-0034\n联系电话：13800000034  邮箱：party34@examplecorp.test\n身份证号：110101198511080342\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：陈嘉树\n| 姓名 | 吴岚 |\n",
+    "entities": [
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 24,
+        "end": 36,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 42,
+        "end": 46,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "LZ",
+        "start": 53,
+        "end": 55,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 96,
+        "end": 108,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "锦江建设",
+        "start": 114,
+        "end": 118,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "JJ",
+        "start": 125,
+        "end": 127,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 63,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 290,
+        "end": 293,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 135,
+        "end": 137,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 301,
+        "end": 303,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 142,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街44号院8号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1034号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0034",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party34@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198511080342",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000034",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_035",
+    "split": "dev",
+    "language": "bilingual",
+    "doc_type": "买卖合同",
+    "ocr_noise": true,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n买卖合同\n原告/甲方：成都锦江建设集团有限公司（以下简称“锦江建设”，英文缩写 JJ）\n法定代表人：周敏\n住所：北京市海淀区中关村南大街45号院9号楼\n被告/乙方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：郑浩\n保证人：张明远\n案号：（2026）京01民终1035号\n合 同 编 号：HT-2026-0035\n联系电话：1 3 8 0 0 0 0 0 0 3 5  邮箱：party35@examplecorp.test\n身份证号：110101198512090358\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：周敏\n| 姓名 | 郑浩 |\nParty A: JJ Holdings Ltd. (\"JJ\")\nGoverning Law: State of New York. Section 10(b) is cited only as a statute.\n",
+    "entities": [
+      {
+        "text": "成都锦江建设集团有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "锦江建设",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "JJ",
+        "start": 347,
+        "end": 349,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北京星河科技有限公司",
+        "start": 96,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "星河科技",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "XH",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "周敏",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "周敏",
+        "start": 304,
+        "end": 306,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 133,
+        "end": 135,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 314,
+        "end": 316,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 140,
+        "end": 143,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街45号院9号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1035号",
+        "start": 147,
+        "end": 163,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0035",
+        "start": 172,
+        "end": 184,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party35@examplecorp.test",
+        "start": 216,
+        "end": 240,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198512090358",
+        "start": 246,
+        "end": 264,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "1 3 8 0 0 0 0 0 0 3 5",
+        "start": 190,
+        "end": 211,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      },
+      {
+        "text": "JJ Holdings Ltd",
+        "start": 328,
+        "end": 343,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_036",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "租赁合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n租赁合同\n原告/甲方：北京星河科技有限公司（以下简称“星河科技”，英文缩写 XH）\n法定代表人：刘洋\n住所：北京市海淀区中关村南大街46号院1号楼\n被告/乙方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：孙倩\n保证人：李秋白\n案号：（2026）京01民终1036号\n合同编号：HT-2026-0036\n联系电话：13800000036  邮箱：party36@examplecorp.test\n身份证号：110101198501100362\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：刘洋\n| 姓名 | 孙倩 |\n",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 23,
+        "end": 33,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 39,
+        "end": 43,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 50,
+        "end": 52,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 92,
+        "end": 104,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 110,
+        "end": 114,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "CW",
+        "start": 121,
+        "end": 123,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "刘洋",
+        "start": 60,
+        "end": 62,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "刘洋",
+        "start": 287,
+        "end": 289,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 131,
+        "end": 133,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 297,
+        "end": 299,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 138,
+        "end": 141,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街46号院1号楼",
+        "start": 66,
+        "end": 85,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1036号",
+        "start": 145,
+        "end": 161,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0036",
+        "start": 167,
+        "end": 179,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party36@examplecorp.test",
+        "start": 201,
+        "end": 225,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198501100362",
+        "start": 231,
+        "end": 249,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000036",
+        "start": 185,
+        "end": 196,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_037",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "借款合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国公司法》",
+      "上海市浦东新区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "上海市浦东新区人民法院\n借款合同\n原告/甲方：上海澄湾数据服务有限公司（以下简称“澄湾数据”，英文缩写 CW）\n法定代表人：吴岚\n住所：北京市海淀区中关村南大街47号院2号楼\n被告/乙方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：张明远\n保证人：王启年\n案号：（2026）京01民终1037号\n合同编号：HT-2026-0037\n联系电话：13800000037  邮箱：party37@examplecorp.test\n身份证号：110101198502110378\n根据《中华人民共和国公司法》第五百零九条，当事人应当遵循诚信原则。\n签字：吴岚\n| 姓名 | 张明远 |\n",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "北辰医药",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "BC",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "吴岚",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 290,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "张明远",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "张明远",
+        "start": 300,
+        "end": 303,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 141,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街47号院2号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1037号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0037",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party37@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198502110378",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000037",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_038",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "劳动合同",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国劳动合同法》",
+      "广东省深圳市南山区人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "广东省深圳市南山区人民法院\n劳动合同\n原告/甲方：杭州北辰生物医药有限公司（以下简称“北辰医药”，英文缩写 BC）\n法定代表人：郑浩\n住所：北京市海淀区中关村南大街48号院3号楼\n被告/乙方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：李秋白\n保证人：赵宁\n案号：（2026）京01民终1038号\n合同编号：HT-2026-0038\n联系电话：13800000038  邮箱：party38@examplecorp.test\n身份证号：110101198503120383\n根据《中华人民共和国劳动合同法》第五百零九条，当事人应当遵循诚信原则。\n签字：郑浩\n| 姓名 | 李秋白 |\n",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 25,
+        "end": 37,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 43,
+        "end": 47,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 54,
+        "end": 56,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 96,
+        "end": 108,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "云启投资",
+        "start": 114,
+        "end": 118,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "YQ",
+        "start": 125,
+        "end": 127,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "郑浩",
+        "start": 64,
+        "end": 66,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 293,
+        "end": 295,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "李秋白",
+        "start": 135,
+        "end": 138,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "李秋白",
+        "start": 303,
+        "end": 306,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "赵宁",
+        "start": 143,
+        "end": 145,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街48号院3号楼",
+        "start": 70,
+        "end": 89,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1038号",
+        "start": 149,
+        "end": 165,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0038",
+        "start": 171,
+        "end": 183,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party38@examplecorp.test",
+        "start": 205,
+        "end": 229,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198503120383",
+        "start": 235,
+        "end": 253,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000038",
+        "start": 189,
+        "end": 200,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  },
+  {
+    "id": "zhv2_039",
+    "split": "dev",
+    "language": "zh",
+    "doc_type": "保密协议",
+    "ocr_noise": false,
+    "negative_protected": [
+      "《中华人民共和国民法典》",
+      "北京市第一中级人民法院",
+      "原告",
+      "被告",
+      "法定代表人",
+      "Governing Law",
+      "Section 10(b)",
+      "Party A"
+    ],
+    "text": "北京市第一中级人民法院\n保密协议\n原告/甲方：深圳前海云启投资有限公司（以下简称“云启投资”，英文缩写 YQ）\n法定代表人：孙倩\n住所：北京市海淀区中关村南大街49号院4号楼\n被告/乙方：南京澜舟智能科技有限公司（以下简称“澜舟智能”，英文缩写 LZ）\n法定代表人：王启年\n保证人：陈嘉树\n案号：（2026）京01民终1039号\n合同编号：HT-2026-0039\n联系电话：13800000039  邮箱：party39@examplecorp.test\n身份证号：110101198504130399\n根据《中华人民共和国民法典》第五百零九条，当事人应当遵循诚信原则。\n签字：孙倩\n| 姓名 | 王启年 |\n",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 23,
+        "end": 35,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 41,
+        "end": 45,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 52,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "南京澜舟智能科技有限公司",
+        "start": 94,
+        "end": 106,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "澜舟智能",
+        "start": 112,
+        "end": 116,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "LZ",
+        "start": 123,
+        "end": 125,
+        "category": "COMPANY",
+        "cluster_id": "party_b"
+      },
+      {
+        "text": "孙倩",
+        "start": 62,
+        "end": 64,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "孙倩",
+        "start": 290,
+        "end": 292,
+        "category": "PERSON",
+        "cluster_id": "person_a"
+      },
+      {
+        "text": "王启年",
+        "start": 133,
+        "end": 136,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "王启年",
+        "start": 300,
+        "end": 303,
+        "category": "PERSON",
+        "cluster_id": "person_b"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 141,
+        "end": 144,
+        "category": "PERSON",
+        "cluster_id": "guarantor"
+      },
+      {
+        "text": "北京市海淀区中关村南大街49号院4号楼",
+        "start": 68,
+        "end": 87,
+        "category": "ADDRESS",
+        "cluster_id": "address_a"
+      },
+      {
+        "text": "（2026）京01民终1039号",
+        "start": 148,
+        "end": 164,
+        "category": "CASE_NO",
+        "cluster_id": "case_no"
+      },
+      {
+        "text": "HT-2026-0039",
+        "start": 170,
+        "end": 182,
+        "category": "CONTRACT_NO",
+        "cluster_id": "contract_no"
+      },
+      {
+        "text": "party39@examplecorp.test",
+        "start": 204,
+        "end": 228,
+        "category": "EMAIL",
+        "cluster_id": "email"
+      },
+      {
+        "text": "110101198504130399",
+        "start": 234,
+        "end": 252,
+        "category": "ID_CARD",
+        "cluster_id": "id_card"
+      },
+      {
+        "text": "13800000039",
+        "start": 188,
+        "end": 199,
+        "category": "PHONE",
+        "cluster_id": "phone"
+      }
+    ],
+    "corpus": "zh_synth_v2"
+  }
+]

@@ -184,13 +184,57 @@ python -m src.cli --server http://<mac-studio-ip>:8765 --token "$LEGAL_TOKEN" re
 
 Memory budget for co-hosted services stays inside 66 GB (`balanced-8b`) or 71 GB (`high-accuracy-14b`), below the 65–75 GB planning envelope and well below 128 GB. Capabilities must request `llm:instruct-shared`, `ner:legal-zh-en`, and `ocr:default` from the shared router.
 
+## Round 5: complete gold, real-text Chinese set, and H5
+
+Tuning used only `zh_synth_v2/dev` and `zh_real_v1/dev`. Locked blind splits and TAB test were scored after the rules were frozen. v1 datasets were left unchanged.
+
+### Datasets and licenses
+
+| Corpus | Docs | Split | Notes |
+|---|---:|---|---|
+| ZH synth v1 | 108 | dev 40 / blind 68 | Historical. Gold omits some document-defined parties. |
+| ZH synth v2 | 108 | dev 40 / blind 68 | Gold includes aliases, acronyms, guarantors, bilingual Holdings forms, and `cluster_id`. |
+| ZH real-text v1 | 160 | dev 80 / blind 80 | CAIL facts plus synthetic PII backfill. Blind uses a different official CAIL split and seed. |
+
+CAIL source: `china-ai-law-challenge/cail2018`. The Hugging Face card lists the license as unknown. The upstream `thunlp/CAIL` repository is MIT. `qundao/data-zh-legal-judgements` is CC-BY-SA-4.0 but gated, and it was not downloaded.
+
+The real-text audit sample is `eval_suite/datasets/zh_real_v1/AUDIT.md`. It is a machine-selected spot check. Human verification by the legal team is still required.
+
+### Before and after
+
+Previous locked numbers are from the round 4 report. New numbers are `non_llm` on the same locked sets unless noted. Leakage is `1 - Recall`.
+
+| Set | Scorer | P | R | F1 | Leakage | Over-redaction | H1 | H2 | H5 legacy | H5 split | H5 merge |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| v1 ZH blind, round 4 | old | 0.793 | 1.000 | 0.884 | 0 | 0.207 | 0 | 0 | 0.162 | n/a | n/a |
+| v1 ZH blind, this round | old | 0.794 | 1.000 | 0.885 | 0 | 0.206 | 0 | 0 | 0.162 | n/a | n/a |
+| v1 ZH blind, round 4 | corrected | 0.999 | 1.000 | 1.000 | 0 | 0.001 | 0 | 0 | 0.162 | n/a | n/a |
+| v1 ZH blind, this round | corrected | 0.989 | 1.000 | 0.994 | 0 | 0.011 | 0 | 0 | 0.162 | n/a | n/a |
+| v2 synth blind | strict | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0 | 0.162 | 0 | 0 |
+| real-text blind | strict | 0.895 | 0.991 | 0.938 | 0.009 | 0.105 | 0 | 0 | 0.625 | 0 | 0 |
+| bilingual v1 blind, round 4 | old | 0.720 | 1.000 | 0.837 | 0 | 0.280 | 0 | 0 | 0.143 | n/a | n/a |
+| bilingual v1 blind, this round | old | 0.722 | 1.000 | 0.839 | 0 | 0.278 | 0 | 0 | 0.143 | n/a | n/a |
+| TAB test, round 4 | strict / overlap | 0.488 / 0.543 | 0.705 / 0.788 | 0.565 / 0.630 | 0.295 / 0.212 | 0.377 | 0 | 0 | 0.055 | n/a | n/a |
+| TAB test, this round | strict / overlap | 0.500 / 0.541 | 0.707 / 0.765 | 0.575 / 0.622 | 0.293 / 0.235 | 0.500 / 0.459 | 0 | 0 | 0.008 | n/a | n/a |
+
+v1 gold has no cluster ids, so H5 split/merge are not defined there. The legacy H5 rate on v2 is still 0.162 because that older scorer does not use cluster ids and treats non-substring co-mentions as false coreference. The cluster-aware scorer reports 0 split errors and 0 merge errors on v2 blind and real-text blind.
+
+`y A` was reproduced on a constructed OCR bilingual case with the `Party A` pattern. The span started inside the ASCII word `Party`. The guardrail now drops that mid-word fragment. The fix was checked on the constructed case, not by tuning on `zh_105`.
+
+Dev checks after tuning: v2 dev strict P/R 1.000/1.000 and H5 split/merge 0; real-text dev strict recall 1.000, precision 0.926, H5 split/merge 0. `local_llm` and `hybrid` smoke on one v2 dev document: P/R/F1 0.950/1.000/0.974.
+
+Real-text blind recall is 0.991, so the zero-leakage rule is not met on that locked set. Those misses were not used for further tuning. Full pytest: **522 passed**.
+
 ## Reproduce
 
 ```bash
 python -m pytest
 python -m eval_suite.fetch_tab
 python -m eval_suite.build_zh_corpus
+python -m eval_suite.build_zh_corpus_v2
+python -m eval_suite.build_real_zh_corpus
 PYTHONPATH=. python -m eval_suite.run_public_benchmark
+PYTHONPATH=. python -m eval_suite.run_round5_benchmark
 PYTHONPATH=. python eval_suite/run_eval.py
 python -m src.cli serve --host 127.0.0.1 --port 8765
 PYTHONPATH=. python eval_suite/load_test.py

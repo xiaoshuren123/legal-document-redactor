@@ -100,6 +100,136 @@ def _apply_aliases(text: str, spans: list[DetectedSpan]) -> list[DetectedSpan]:
     return updated
 
 
+def _link_defined_party_forms(text: str, spans: list[DetectedSpan]) -> list[DetectedSpan]:
+    """Give one canonical id to a party whose alias, acronym, and Holdings form are defined."""
+    import re
+
+    links: dict[str, str] = {}
+    for match in re.finditer(
+        r"([\u4e00-\u9fff]{4,40}(?:有限公司|股份有限公司|集团有限公司))"
+        r"（以下简称“([^”]{2,16})”(?:，英文缩写\s*([A-Z]{2,8}))?",
+        text,
+    ):
+        full, alias, acronym = match.group(1), match.group(2), match.group(3)
+        links[full] = full
+        links[alias] = full
+        if acronym:
+            links[acronym] = full
+            links[f"{acronym} Holdings Ltd"] = full
+            links[f"{acronym} Holdings Ltd."] = full
+    updated = []
+    for span in spans:
+        canonical = links.get(span.text) or links.get(span.text.rstrip(".")) or span.canonical or span.text
+        updated.append(
+            DetectedSpan(
+                text=span.text,
+                start=span.start,
+                end=span.end,
+                category=span.category,
+                provenance=span.provenance,
+                confidence=span.confidence,
+                alias_group=canonical,
+                canonical=canonical,
+                needs_review=span.needs_review,
+            )
+        )
+    return updated
+
+
+def _link_split_addresses(text: str, spans: list[DetectedSpan]) -> list[DetectedSpan]:
+    addresses = sorted((span for span in spans if span.category == "ADDRESS"), key=lambda item: item.start)
+    canonical_for: dict[tuple[int, int], str] = {}
+    for left, right in zip(addresses, addresses[1:]):
+        gap = text[left.end:right.start]
+        if gap.strip() == "":
+            canonical_for[(left.start, left.end)] = left.text
+            canonical_for[(right.start, right.end)] = left.text
+    updated = []
+    for span in spans:
+        canonical = canonical_for.get((span.start, span.end), span.canonical or span.text)
+        updated.append(
+            DetectedSpan(
+                text=span.text,
+                start=span.start,
+                end=span.end,
+                category=span.category,
+                provenance=span.provenance,
+                confidence=span.confidence,
+                alias_group=canonical,
+                canonical=canonical,
+                needs_review=span.needs_review,
+            )
+        )
+    return updated
+
+
+def _expand_repeated_mentions(text: str, spans: list[DetectedSpan]) -> list[DetectedSpan]:
+    """Tag every later exact occurrence of an already accepted party mention."""
+    occupied = {(span.start, span.end) for span in spans}
+    extra: list[DetectedSpan] = []
+    known_people = sorted({span.text for span in spans if span.category == "PERSON" and 2 <= len(span.text) <= 4}, key=len, reverse=True)
+    for name in known_people:
+        start = 0
+        while True:
+            index = text.find(name, start)
+            if index < 0:
+                break
+            end = index + len(name)
+            if (index, end) not in occupied:
+                extra.append(DetectedSpan(name, index, end, "PERSON", ("repeat",), 0.9, name, name))
+                occupied.add((index, end))
+            start = index + len(name)
+    for span in spans:
+        if span.category not in {"PERSON", "COMPANY", "ORG"} or len(span.text) < 2:
+            continue
+        start = 0
+        while True:
+            index = text.find(span.text, start)
+            if index < 0:
+                break
+            end = index + len(span.text)
+            if (index, end) not in occupied:
+                extra.append(
+                    DetectedSpan(
+                        text=span.text,
+                        start=index,
+                        end=end,
+                        category=span.category,
+                        provenance=tuple(dict.fromkeys((*span.provenance, "repeat"))),
+                        confidence=span.confidence,
+                        alias_group=span.canonical or span.text,
+                        canonical=span.canonical or span.text,
+                    )
+                )
+                occupied.add((index, end))
+            start = index + len(span.text)
+    combined = spans + extra
+    # Prefer the exact shorter mention when a longer span only adds a trailing character.
+    trimmed = []
+    for span in combined:
+        if any(
+            other.start == span.start
+            and other.end < span.end
+            and span.text.startswith(other.text)
+            and other.category == "PERSON"
+            and len(other.text) >= 3
+            for other in combined
+        ):
+            continue
+        trimmed.append(span)
+    # If only the two-character prefix was detected, extend it when the three-character form is already known.
+    known_long = {item.text for item in trimmed if item.category == "PERSON" and len(item.text) == 3}
+    extended = []
+    for span in trimmed:
+        if span.category == "PERSON" and len(span.text) == 2:
+            longer = text[span.start:span.start + 3]
+            if longer in known_long:
+                extended.append(DetectedSpan(longer, span.start, span.start + 3, "PERSON", span.provenance, span.confidence, span.canonical, span.canonical))
+                continue
+        extended.append(span)
+    return extended
+
+
 def _expand_llm_context(text: str, spans: list[DetectedSpan]) -> list[DetectedSpan]:
     """Use source context to recover truncated names, aliases, and addresses."""
     expanded: list[DetectedSpan] = []
@@ -324,6 +454,9 @@ def detect_entities(
             spans = cross_validate(lock_format_categories(non_llm_spans), lock_format_categories(llm_spans))
 
     spans = _apply_aliases(text, spans)
+    spans = _link_defined_party_forms(text, spans)
+    spans = _link_split_addresses(text, spans)
+    spans = _expand_repeated_mentions(text, spans)
     if use_llm:
         spans = _expand_llm_context(text, spans)
     spans = _merge_provenance(spans)
@@ -332,6 +465,31 @@ def detect_entities(
 
         spans = lock_format_categories(spans)
     guarded = apply_guardrails(text, spans)
+    # Re-expand repeated party mentions after guardrails so a rejected long span
+    # cannot suppress the exact name inside it.
+    expanded = _expand_repeated_mentions(text, list(guarded.accepted))
+    if len(expanded) != len(guarded.accepted):
+        guarded = apply_guardrails(text, expanded)
+    names = sorted({span.text for span in guarded.accepted if span.category == "PERSON" and 2 <= len(span.text) <= 4}, key=len, reverse=True)
+    repaired = []
+    occupied_person = set()
+    for span in guarded.accepted:
+        hit = None
+        if span.category != "PERSON":
+            for name in names:
+                index = span.text.find(name)
+                if index >= 0 and text.count(name) >= 2:
+                    hit = (span.start + index, span.start + index + len(name), name)
+                    break
+        if hit is None:
+            repaired.append(span)
+        elif hit[0] not in occupied_person:
+            repaired.append(DetectedSpan(hit[2], hit[0], hit[1], "PERSON", span.provenance, span.confidence, hit[2], hit[2]))
+            occupied_person.add(hit[0])
+    if len(repaired) != len(guarded.accepted) or any(a.text != b.text for a, b in zip(repaired, guarded.accepted)):
+        guarded = apply_guardrails(text, repaired)
+    linked = _link_split_addresses(text, list(guarded.accepted))
+    guarded.accepted = tuple(linked)
     rejected.extend(guarded.rejected)
     report = DetectionReport(
         engine=engine,
