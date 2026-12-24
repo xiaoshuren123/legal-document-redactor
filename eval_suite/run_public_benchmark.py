@@ -80,7 +80,15 @@ def _score_docs(docs: list[dict], engine: str, *, require_models: bool) -> dict:
         else:
             gold = _expand_gold_occurrences(doc["text"], doc.get("entities") or [])
             matched = match_spans(predicted, gold)
-            corrected = matched
+            if doc.get("language") in {"zh", "bilingual"} or str(doc.get("id", "")).startswith("zh_"):
+                from .zh_gold import corrected_zh_gold
+
+                corrected_gold = _expand_gold_occurrences(
+                    doc["text"], corrected_zh_gold(doc["text"], doc.get("entities") or [])
+                )
+                corrected = match_spans(predicted, corrected_gold)
+            else:
+                corrected = matched
         ordered = sorted(report.spans, key=lambda item: item.start)
         replacements = ["█" * max(1, span.end - span.start) for span in ordered]
         redacted = _apply_spans(doc["text"], ordered)
@@ -153,7 +161,9 @@ def _score_docs(docs: list[dict], engine: str, *, require_models: bool) -> dict:
 
 def main() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
-    build_zh()
+    # Do not regenerate locked blind files. Build only when the split is missing.
+    if not (ROOT / "datasets" / "blind_test" / "gold.json").is_file():
+        build_zh()
     tab_docs = load_unique_docs("test")
     zh_dev = json.loads((ROOT / "datasets" / "dev" / "gold.json").read_text(encoding="utf-8"))
     zh_blind = json.loads((ROOT / "datasets" / "blind_test" / "gold.json").read_text(encoding="utf-8"))

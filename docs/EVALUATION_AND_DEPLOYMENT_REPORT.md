@@ -58,6 +58,28 @@ After freeze, corrected scoring left 1191 missed mask mentions out of 5161. Top 
 
 Demographic, kinship, occupation, and miscellaneous quasi-identifiers are 209 of the 1191 misses, 17.5% of remaining misses and 4.0% of all mask mentions. That is the hard floor for rules. The practical ceiling is higher: many remaining organization and quantity decisions depend on whether the mention identifies the applicant, which a non-LLM engine cannot reliably decide. Pattern rules recovered most dates and application numbers; they do not close TAB.
 
+## Round 4: Chinese precision audit
+
+ZH `dev` was audited before any locked re-score. All 136 `non_llm` false positives were annotation omissions, not public-body over-redaction:
+
+| Bucket | ZH dev count |
+| --- | ---: |
+| Counterparty short name, English acronym, or alias missing from gold | 88 |
+| Guarantor name missing from gold | 40 |
+| Bilingual `Holdings Ltd` name missing from gold | 8 |
+| Court, statute, role word, generic place, or non-identifying date | 0 |
+
+The locked gold files were not edited. The corrected ZH scorer credits a prediction when the document itself introduces that party with `以下简称`, `英文缩写`, `保证人：`, or `Party A: … Holdings Ltd`. Old and corrected numbers are both reported. The engine was not changed to drop these party mentions, because that would trade leakage for precision.
+
+| Dataset | Old scorer P/R/F1 | Corrected scorer P/R/F1 | Leakage | H3 |
+| --- | --- | --- | ---: | ---: |
+| ZH dev | 0.794 / 1.000 / 0.885 | **1.000 / 1.000 / 1.000** | 0.000 | 0.000 |
+| ZH blind_test | 0.793 / 1.000 / 0.884 | **0.999 / 1.000 / 1.000** | 0.000 | 0.000 |
+| Bilingual blind | 0.720 / 1.000 / 0.837 | **0.996 / 1.000 / 0.998** | 0.000 | 0.000 |
+| TAB EN test | 0.488 / 0.705 / 0.565 | 0.543 / 0.788 / 0.630 | 0.295 | 0.377 |
+
+H1 and H2 stayed 0.00% on every row. `local_llm` and `hybrid` smoke recall stayed 1.000. The corrected-scorer gain transferred from ZH dev to the locked blind sets. One residual corrected-scorer false positive remains on locked `zh_105`: the span `y A`. It did not appear on ZH dev, so it was not tuned away after the blind run.
+
 The earlier self-built hard suite remains in the sections below. It is useful for regression, but it is not a substitute for TAB or the locked Chinese blind split.
 
 ## Head-to-head recognition
