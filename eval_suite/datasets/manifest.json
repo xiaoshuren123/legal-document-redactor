@@ -1,0 +1,7 @@
+{
+  "total": 108,
+  "dev": 40,
+  "blind_test": 68,
+  "sha256": "8b3002c903b5dbb6260e6a898a116ab0d893250e3abb64317b80180705cddc32",
+  "tuning_policy": "Tune only on dev. Never inspect blind_test errors while changing rules."
+}

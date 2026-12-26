@@ -1,0 +1,8 @@
+{
+  "corpus": "zh_real_v2",
+  "dev": 40,
+  "blind_test": 40,
+  "source": "china-ai-law-challenge/cail2018 first_stage_train",
+  "disjoint_from": "zh_real_v1 uses exercise_contest_train/test",
+  "sha256": "28b83a56f5ceefb54ea655519ecac234f51bf99d0633c5a991e5814c0a2305aa"
+}

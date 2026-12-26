@@ -52,8 +52,8 @@ def test_docx_comments_are_reported_as_blocking_before_recognition(tmp_path):
 
     report = preflight_document(source)
 
-    assert report.can_continue is False
-    assert report.blocked_items == ("检测到Word批注，当前无法自动处理。",)
+    assert report.can_continue is True
+    assert "批注" in "".join(report.automatic_items)
 
 
 def test_docx_images_are_reported_for_manual_review_without_claiming_ocr(tmp_path):
@@ -113,7 +113,7 @@ def test_docx_preflight_lists_all_unsupported_text_carriers(tmp_path):
         "检测到Word嵌入对象，当前无法自动处理。",
     )
     assert report.automatic_items == (
-        "正文、表格、默认页眉页脚、脚注和尾注中的文本",
+        "正文、表格、默认页眉页脚、脚注、尾注、批注和外部超链接中的文本",
     )
 
 
@@ -181,13 +181,14 @@ def test_pdf_preflight_allows_digital_text_but_blocks_scanned_pages(tmp_path):
     scanned_report = preflight_document(scanned)
 
     assert digital_report.can_continue is True
-    assert digital_report.prepared_format == ".docx"
+    assert digital_report.prepared_format == ".pdf"
     assert digital_report.review_items == (
-        "数字PDF将从现有文本层生成DOCX；版式可能重排，最终输出为DOCX。",
+        "数字PDF将直接在文本层执行物理脱敏并保留版式；也可选择转换为DOCX。",
     )
-    assert scanned_report.can_continue is False
-    assert scanned_report.blocked_items == (
-        "检测到扫描PDF或无可用文本层；当前不提供OCR，已阻断处理。",
+    assert scanned_report.can_continue is True
+    assert scanned_report.prepared_format == ".pdf"
+    assert scanned_report.automatic_items == (
+        "扫描PDF将通过本地OCR提取文本并按像素框脱敏",
     )
 
 
@@ -215,7 +216,7 @@ def test_only_digital_pdf_is_prepared_as_docx(tmp_path):
     scanned_pdf.add_page()
     scanned_pdf.output(scanned)
 
-    with pytest.raises(DocumentPreparationBlockedError, match="不提供OCR"):
+    with pytest.raises(DocumentPreparationBlockedError, match="原生PDF/OCR"):
         prepare_document(
             scanned,
             tmp_path / "prepared-scanned",

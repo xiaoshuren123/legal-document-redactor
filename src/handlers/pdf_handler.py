@@ -26,6 +26,11 @@ _CN_FONT_CANDIDATES = [
     "C:/Windows/Fonts/Deng.ttf",      # 等线
     "C:/Windows/Fonts/simsun.ttc",    # 宋体（ttc，备用）
     "C:/Windows/Fonts/msyh.ttc",      # 微软雅黑（ttc，备用）
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
 ]
 
 

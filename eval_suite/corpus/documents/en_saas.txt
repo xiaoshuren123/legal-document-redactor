@@ -1,0 +1,6 @@
+SAAS AND IP LICENSE AGREEMENT
+Licensor: Contoso Limited ("Contoso")
+Licensee: Fabrikam LLC ("Fabrikam")
+The Licensee shall not reverse engineer the software. Force Majeure applies.
+Authorized Signatory: Alice Chen
+Email: alice.chen@contoso.example  Phone: +1 (415) 555-0199

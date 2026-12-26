@@ -853,7 +853,11 @@ class DesensitizeWindow(QWidget):
                 return
 
         prepared_path = path
-        if Path(path).suffix.lower() in {".doc", ".pdf"}:
+        suffix = Path(path).suffix.lower()
+        # 数字/扫描 PDF 走原生文本层或 OCR 工作流；仅旧版 DOC 仍需转换。
+        if suffix == ".doc" or (
+            suffix == ".pdf" and preflight.prepared_format == ".docx"
+        ):
             if self._prepared_temp_dir is not None:
                 self._prepared_temp_dir.cleanup()
             self._prepared_temp_dir = tempfile.TemporaryDirectory(
@@ -2125,11 +2129,13 @@ class DesensitizeWindow(QWidget):
             ".txt": "文本文件 (*.txt)",
             ".docx": "Word文档 (*.docx)",
             ".xlsx": "Excel工作簿 (*.xlsx)",
+            ".pdf": "PDF文档 (*.pdf)",
         }
         output_label = {
             ".txt": "TXT",
             ".docx": "DOCX",
             ".xlsx": "XLSX",
+            ".pdf": "PDF",
         }.get(self.output_extension, self.output_extension.upper())
         out_path, _ = QFileDialog.getSaveFileName(
             self, f"保存{output_label}脱敏版（拒绝覆盖已存在文件）",

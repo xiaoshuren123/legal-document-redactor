@@ -1,0 +1,6 @@
+{
+  "dataset": "ildpil/text-anonymization-benchmark",
+  "split": "test",
+  "unique_docs": 127,
+  "license": "MIT"
+}

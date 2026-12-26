@@ -1,0 +1,51 @@
+{
+  "machine": "Mac Studio Apple Silicon 128GB unified memory",
+  "concurrent_colleagues": "20-30",
+  "cohosted_capabilities": ["redaction", "ocr", "translation", "asr", "rag", "skill_agent"],
+  "disallowed_default": "32B instruct LLM",
+  "profiles": {
+    "balanced-8b": {
+      "models": ["Qwen3-8B-Instruct", "Qwen2.5-7B-Instruct"],
+      "quantization": ["Q4_K_M", "Q5_K_M"],
+      "llm_weights_plus_kv_gb": 14.5
+    },
+    "high-accuracy-14b": {
+      "models": ["Qwen3-14B-Instruct", "Qwen2.5-14B-Instruct"],
+      "quantization": ["Q4_K_M"],
+      "llm_weights_plus_kv_gb": 19.5
+    },
+    "ci-3b": {
+      "models": ["Qwen2.5-3B-Instruct"],
+      "quantization": ["Q4_K_M"],
+      "purpose": "Linux CPU verification VMs"
+    }
+  },
+  "budget_gb": {
+    "macos_overhead": 8.0,
+    "llm_instruct_shared_8b": 14.5,
+    "llm_instruct_shared_14b": 19.5,
+    "ner_legal_zh_en": 4.0,
+    "ocr_default": 2.0,
+    "asr_default": 4.0,
+    "rag_embedding": 2.5,
+    "rag_reranker": 2.5,
+    "rag_vectordb": 6.0,
+    "api_mcp_workers": 4.0,
+    "concurrency_kv_and_batch_headroom": 8.0,
+    "future_skills_reserve": 10.0
+  },
+  "totals_gb": {
+    "balanced-8b": 66.0,
+    "high-accuracy-14b": 71.0
+  },
+  "envelope_gb": [65, 75],
+  "logical_slots": [
+    "llm:instruct-shared",
+    "ner:legal-zh-en",
+    "ocr:default",
+    "asr:default",
+    "rag:embedding",
+    "rag:reranker",
+    "rag:vectordb"
+  ]
+}

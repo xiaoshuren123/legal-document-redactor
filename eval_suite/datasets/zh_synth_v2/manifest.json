@@ -1,0 +1,9 @@
+{
+  "corpus": "zh_synth_v2",
+  "total": 108,
+  "dev": 40,
+  "blind_test": 68,
+  "sha256": "71a8e254c742d3f78e9f1996658b4fd1857b0d47d15d33333f79caf27ff7f45c",
+  "gold_policy": "Every party mention is annotated, including aliases, acronyms, guarantors, and bilingual Holdings forms.",
+  "v1_preserved": "eval_suite/datasets/dev and eval_suite/datasets/blind_test"
+}

@@ -1,0 +1,830 @@
+[
+  {
+    "id": "real_dev_029",
+    "split": "dev",
+    "entities": [
+      {
+        "text": "上海澄湾数据服务有限公司",
+        "start": 42,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "澄湾数据",
+        "start": 60,
+        "end": 64,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "CW",
+        "start": 71,
+        "end": 73,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "周敏",
+        "start": 89,
+        "end": 91,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "周敏",
+        "start": 225,
+        "end": 227,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "周敏",
+        "start": 306,
+        "end": 308,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "周敏",
+        "start": 313,
+        "end": 315,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "周敏",
+        "start": 339,
+        "end": 341,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "四川省成都市中级人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_blind_test_020",
+    "split": "blind_test",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 42,
+        "end": 52,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 58,
+        "end": 62,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 69,
+        "end": 71,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 612,
+        "end": 614,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "郑浩",
+        "start": 87,
+        "end": 89,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "郑浩",
+        "start": 224,
+        "end": 226,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "郑浩",
+        "start": 302,
+        "end": 304,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "郑浩",
+        "start": 341,
+        "end": 343,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "四川省成都市中级人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_blind_test_046",
+    "split": "blind_test",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 41,
+        "end": 53,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 59,
+        "end": 63,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 70,
+        "end": 72,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "高峰",
+        "start": 88,
+        "end": 90,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 225,
+        "end": 227,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 462,
+        "end": 464,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 465,
+        "end": 467,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 484,
+        "end": 486,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "上海市浦东新区人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_blind_test_074",
+    "split": "blind_test",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 42,
+        "end": 54,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 60,
+        "end": 64,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 71,
+        "end": 73,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "王启年",
+        "start": 89,
+        "end": 92,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "王启年",
+        "start": 226,
+        "end": 229,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "王启年",
+        "start": 364,
+        "end": 367,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "王启年",
+        "start": 387,
+        "end": 390,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "王启年",
+        "start": 403,
+        "end": 406,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "四川省成都市中级人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_blind_test_052",
+    "split": "blind_test",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 41,
+        "end": 51,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 57,
+        "end": 61,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 68,
+        "end": 70,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 543,
+        "end": 545,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 86,
+        "end": 89,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 223,
+        "end": 226,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 302,
+        "end": 305,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 321,
+        "end": 324,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "上海市浦东新区人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_dev_070",
+    "split": "dev",
+    "entities": [
+      {
+        "text": "杭州北辰生物医药有限公司",
+        "start": 41,
+        "end": 53,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "北辰医药",
+        "start": 59,
+        "end": 63,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "BC",
+        "start": 70,
+        "end": 72,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "高峰",
+        "start": 88,
+        "end": 90,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 225,
+        "end": 227,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 294,
+        "end": 296,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 341,
+        "end": 343,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "高峰",
+        "start": 357,
+        "end": 359,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "上海市浦东新区人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_dev_007",
+    "split": "dev",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 41,
+        "end": 53,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 59,
+        "end": 63,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 70,
+        "end": 72,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 88,
+        "end": 90,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 224,
+        "end": 226,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 304,
+        "end": 306,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 345,
+        "end": 347,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 352,
+        "end": 354,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "上海市浦东新区人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_blind_test_000",
+    "split": "blind_test",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 41,
+        "end": 51,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 57,
+        "end": 61,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 68,
+        "end": 70,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 557,
+        "end": 559,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "张明远",
+        "start": 86,
+        "end": 89,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "张明远",
+        "start": 232,
+        "end": 235,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "张明远",
+        "start": 317,
+        "end": 320,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "张明远",
+        "start": 341,
+        "end": 344,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "北京市第一中级人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_dev_043",
+    "split": "dev",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 41,
+        "end": 53,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 59,
+        "end": 63,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 70,
+        "end": 72,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "吴岚",
+        "start": 88,
+        "end": 90,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 225,
+        "end": 227,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 295,
+        "end": 297,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 330,
+        "end": 332,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "吴岚",
+        "start": 445,
+        "end": 447,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "上海市浦东新区人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_dev_000",
+    "split": "dev",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 41,
+        "end": 51,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 57,
+        "end": 61,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 68,
+        "end": 70,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 612,
+        "end": 614,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "张明远",
+        "start": 86,
+        "end": 89,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "张明远",
+        "start": 232,
+        "end": 235,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "张明远",
+        "start": 385,
+        "end": 388,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "张明远",
+        "start": 390,
+        "end": 393,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "北京市第一中级人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_blind_test_063",
+    "split": "blind_test",
+    "entities": [
+      {
+        "text": "深圳前海云启投资有限公司",
+        "start": 41,
+        "end": 53,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "云启投资",
+        "start": 59,
+        "end": 63,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "YQ",
+        "start": 70,
+        "end": 72,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "赵宁",
+        "start": 88,
+        "end": 90,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "赵宁",
+        "start": 224,
+        "end": 226,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "赵宁",
+        "start": 331,
+        "end": 333,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "赵宁",
+        "start": 337,
+        "end": 339,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "赵宁",
+        "start": 340,
+        "end": 342,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "北京市第一中级人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  },
+  {
+    "id": "real_dev_052",
+    "split": "dev",
+    "entities": [
+      {
+        "text": "北京星河科技有限公司",
+        "start": 41,
+        "end": 51,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "星河科技",
+        "start": 57,
+        "end": 61,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 68,
+        "end": 70,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "XH",
+        "start": 591,
+        "end": 593,
+        "category": "COMPANY",
+        "cluster_id": "party_a"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 86,
+        "end": 89,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 223,
+        "end": 226,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 325,
+        "end": 328,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      },
+      {
+        "text": "陈嘉树",
+        "start": 357,
+        "end": 360,
+        "category": "PERSON",
+        "cluster_id": "defendant"
+      }
+    ],
+    "negative_protected": [
+      "上海市浦东新区人民法院",
+      "《中华人民共和国民法典》",
+      "审判员",
+      "公诉机关",
+      "本院"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "dataset": "theatticusproject/cuad",
+  "split": "train",
+  "sample": 30,
+  "fetch": "python -m eval_suite.fetch_cuad",
+  "notes": "CUAD has no official test split on HuggingFace; the adapter samples the train split for commercial-contract smoke checks."
+}
