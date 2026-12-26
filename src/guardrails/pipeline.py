@@ -53,8 +53,9 @@ def apply_guardrails(
     spans = sorted(
         spans,
         key=lambda item: (
-            0 if any(tag in getattr(item, "provenance", ()) for tag in ("rule", "ner")) else 1,
-            (item.end - item.start) if getattr(item, "category", "") == "PERSON" else -(item.end - item.start),
+            0 if any(tag in getattr(item, "provenance", ()) for tag in ("rule", "ner", "repeat")) else 1,
+            0 if getattr(item, "category", "") == "PERSON" and not str(getattr(item, "text", "")).isascii() else 1,
+            (item.end - item.start) if getattr(item, "category", "") == "PERSON" and not str(getattr(item, "text", "")).isascii() else -(item.end - item.start),
             item.start,
         ),
     )

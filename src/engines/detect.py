@@ -167,7 +167,12 @@ def _expand_repeated_mentions(text: str, spans: list[DetectedSpan]) -> list[Dete
     """Tag every later exact occurrence of an already accepted party mention."""
     occupied = {(span.start, span.end) for span in spans}
     extra: list[DetectedSpan] = []
-    known_people = sorted({span.text for span in spans if span.category == "PERSON" and 2 <= len(span.text) <= 4}, key=len, reverse=True)
+    # Repeat expansion is for CJK party mentions. Latin repeats without word
+    # boundaries copied English false positives such as role words across TAB text.
+    known_people = sorted({
+        span.text for span in spans
+        if span.category == "PERSON" and 2 <= len(span.text) <= 4 and any("\u4e00" <= ch <= "\u9fff" for ch in span.text)
+    }, key=len, reverse=True)
     for name in known_people:
         start = 0
         while True:
@@ -181,6 +186,8 @@ def _expand_repeated_mentions(text: str, spans: list[DetectedSpan]) -> list[Dete
             start = index + len(name)
     for span in spans:
         if span.category not in {"PERSON", "COMPANY", "ORG"} or len(span.text) < 2:
+            continue
+        if not any("\u4e00" <= ch <= "\u9fff" for ch in span.text):
             continue
         start = 0
         while True:
@@ -468,9 +475,12 @@ def detect_entities(
     # Re-expand repeated party mentions after guardrails so a rejected long span
     # cannot suppress the exact name inside it.
     expanded = _expand_repeated_mentions(text, list(guarded.accepted))
-    if len(expanded) != len(guarded.accepted):
+    if {(span.start, span.end, span.text) for span in expanded} != {(span.start, span.end, span.text) for span in guarded.accepted}:
         guarded = apply_guardrails(text, expanded)
-    names = sorted({span.text for span in guarded.accepted if span.category == "PERSON" and 2 <= len(span.text) <= 4}, key=len, reverse=True)
+    names = sorted({
+        span.text for span in guarded.accepted
+        if span.category == "PERSON" and 2 <= len(span.text) <= 4 and any("\u4e00" <= ch <= "\u9fff" for ch in span.text)
+    }, key=len, reverse=True)
     repaired = []
     occupied_person = set()
     for span in guarded.accepted:
@@ -489,8 +499,12 @@ def detect_entities(
     if len(repaired) != len(guarded.accepted) or any(a.text != b.text for a, b in zip(repaired, guarded.accepted)):
         guarded = apply_guardrails(text, repaired)
     linked = _link_split_addresses(text, list(guarded.accepted))
+    from .telemetry import drift_snapshot, mark_uncertain_spans
+
+    linked = mark_uncertain_spans(linked)
     guarded.accepted = tuple(linked)
     rejected.extend(guarded.rejected)
+    drift = drift_snapshot(text, guarded.accepted, rejected)
     report = DetectionReport(
         engine=engine,
         spans=guarded.accepted,
@@ -504,6 +518,7 @@ def detect_entities(
             "h3_drops": guarded.h3_drops,
             "h4_drops": guarded.h4_drops,
             "h5_drops": guarded.h5_drops,
+            "drift": drift,
         },
     )
     return report

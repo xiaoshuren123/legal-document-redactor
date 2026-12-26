@@ -225,6 +225,40 @@ Dev checks after tuning: v2 dev strict P/R 1.000/1.000 and H5 split/merge 0; rea
 
 Real-text blind recall is 0.991, so the zero-leakage rule is not met on that locked set. Those misses were not used for further tuning. Full pytest: **522 passed**.
 
+## Round 6: TAB regression, split hygiene, and invariance
+
+### TAB EN root cause
+
+Round 5 added substring repeat expansion for every detected person, company, and organization. On TAB validation, that copied English false positives such as `police`, `child`, `director`, and `third applicant` to every later occurrence. A 12-document TAB validation sample moved from Round 4 P/R 0.550/0.823 to Round 5 P/R 0.539/0.801, with 53 repeat-expansion false positives. Repeat expansion is now limited to CJK mentions. Latin shortest-person ordering was also restored so English names are not displaced by shorter fragments.
+
+After that gate, the same validation sample scored P/R 0.549/0.812. The locked TAB test was scored once after freeze. Overlap recall recovered from 0.765 to 0.773, still below the Round 4 overlap recall of 0.788. Strict over-redaction stayed 0.501, not the Round 4 value 0.377. No further tuning was done after the locked score.
+
+### Locked scores after freeze
+
+| Set | P | R | F1 | Leakage | Over-redaction | H1 | H2 | H5 split | H5 merge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| zh_synth_v2 blind | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0 | 0 | 0 |
+| zh_real_v1 blind | 0.900 | 1.000 | 0.945 | 0 | 0.100 | 0 | 0 | 0 | 0 |
+| zh_real_v2 OOD blind | 0.821 | 1.000 | 0.898 | 0 | 0.179 | 0 | 0 | 0 | 0 |
+| bilingual v1 blind | 0.722 | 1.000 | 0.839 | 0 | 0.278 | 0 | 0 | n/a | n/a |
+| TAB test strict | 0.499 | 0.702 | 0.573 | 0.298 | 0.501 | 0 | 0 | n/a | n/a |
+| TAB test overlap | 0.548 | 0.773 | 0.630 | 0.227 | 0.452 | 0 | 0 | n/a | n/a |
+| MSRA NER zero-shot, 40 sentences | n/a | 0.530 overlap recall | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+
+MSRA was not used for tuning. Hugging Face `levow/msra_ner` lists the license as unknown. A Tianchi redistribution states CC BY 4.0. The original SIGHAN 2006 terms are not clearly restated. CLUENER2020 was not used because its repository has no license file.
+
+### Invariance, hygiene, and gates
+
+On 4 `zh_real_v2` dev documents, `non_llm` recall stayed 1.000 after entity swap and after OCR/format perturbation. Swap recall delta 0. Perturb recall delta 0. Perturb precision fell on every sampled document. `hybrid` on one v2 dev document also kept recall 1.000 under swap and perturbation. A short `local_llm` smoke found the company name and missed the common-word person name `文明`.
+
+`zh_real_v2` dev/blind: document overlap 0, entity-surface overlap 0. Lockfile verification passed for `zh_synth_v2`, `zh_real_v1`, `zh_real_v2`, and TAB test. Legacy `zh_synth_v2` still has 34 shared entity surfaces, and `zh_real_v1` has 509, because those locked blinds were not rewritten.
+
+The regression gate on an 8-document TAB validation slice passed recall, ZH, bilingual, and negative-control checks, and failed TAB validation over-redaction 0.440 against the 0.420 cap.
+
+Eval and CLI both call `src.engines.detect.detect_entities`. Detection extras now include a zero-PII drift snapshot: density per 1k chars, entity-type ratios, guardrail trigger rate, and low-confidence / review counts.
+
+Full pytest: **526 passed**.
+
 ## Reproduce
 
 ```bash
@@ -235,6 +269,9 @@ python -m eval_suite.build_zh_corpus_v2
 python -m eval_suite.build_real_zh_corpus
 PYTHONPATH=. python -m eval_suite.run_public_benchmark
 PYTHONPATH=. python -m eval_suite.run_round5_benchmark
+PYTHONPATH=. python -m eval_suite.run_round6_benchmark
+python -m eval_suite.check_split_hygiene
+python -m eval_suite.regression_gate
 PYTHONPATH=. python eval_suite/run_eval.py
 python -m src.cli serve --host 127.0.0.1 --port 8765
 PYTHONPATH=. python eval_suite/load_test.py

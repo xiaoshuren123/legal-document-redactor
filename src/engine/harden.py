@@ -32,7 +32,11 @@ _ZH_ACRONYM = re.compile(
     r"[（(]\s*(?:以下简称|简称)\s*[\"'“]?(?P<alias>[A-Z]{2,8}|[\u4e00-\u9fff]{2,8})[\"'”]?\s*[)）]"
 )
 _CASE_FULL = re.compile(
-    r"[（(]\d{4}[）)][\u4e00-\u9fff0-9]{1,16}(?:民|刑|行|执|赔|破|知)[\u4e00-\u9fff0-9]{0,8}\d+号"
+    r"[（(〔]\d{4}[）)〕][\u4e00-\u9fff0-9]{1,16}(?:民|刑|行|执|赔|破|知)[\u4e00-\u9fff0-9]{0,8}\d+号"
+)
+_LABELED_PARTY = re.compile(
+    r"(?:原告|被告|第三人|申请执行人|被执行人|委托诉讼代理人|委托代理人)\s*[:：]\s*"
+    r"([\u4e00-\u9fff]{2,4})(?![\u4e00-\u9fff])"
 )
 _OCR_ID = re.compile(r"(?<!\d)(\d{6}\s*\d{4}\s*\d{2}\s*\d{2}\s*\d{3}[\dXx])(?!\d)")
 _OCR_PHONE = re.compile(r"(?<!\d)(1[3-9]\d[\s\-]?\d{4}[\s\-]?\d{4})(?!\d)")
@@ -83,6 +87,8 @@ def recognize_hardened_fields(text: str, *, include_dates: bool = True) -> list[
             _add(entities, text, match.start("alias"), match.end("alias"), "COMPANY")
     for match in _CASE_FULL.finditer(text):
         _add(entities, text, match.start(), match.end(), "CASE_NO")
+    for match in _LABELED_PARTY.finditer(text):
+        _add(entities, text, match.start(1), match.end(1), "PERSON")
     for match in _OCR_ID.finditer(text):
         _add(entities, text, match.start(1), match.end(1), "ID_CARD")
     for match in _OCR_PHONE.finditer(text):
@@ -121,7 +127,7 @@ def expand_person_and_case_spans(text: str, entities: list[RecognizedEntity]) ->
                 value = text[start:end]
         if ("民终" in value or "民初" in value) and start > 0:
             window = text[max(0, start - 10):start]
-            open_at = max(window.rfind("（"), window.rfind("("))
+            open_at = max(window.rfind("（"), window.rfind("("), window.rfind("〔"))
             if open_at >= 0:
                 start = max(0, start - 10) + open_at
                 value = text[start:end]
