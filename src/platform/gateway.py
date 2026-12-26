@@ -7,6 +7,7 @@ import json
 from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from .auth import AuthError
@@ -24,6 +25,26 @@ def _principal_from_header(authorization: str | None):
         return runtime.auth.authenticate(token)
     except AuthError as exc:
         raise HTTPException(status_code=401, detail=str(exc)) from exc
+
+
+async def _bounded_json(request: Request, limit: int) -> dict:
+    """Read authenticated input without multipart spooling or unbounded buffering."""
+    if request.headers.get("content-type", "").partition(";")[0].strip().lower() != "application/json":
+        raise HTTPException(415, "expected_json")
+    try:
+        if int(request.headers.get("content-length", "0")) > limit:
+            raise HTTPException(413, "request_too_large")
+        body = bytearray()
+        async for chunk in request.stream():
+            if len(body) + len(chunk) > limit:
+                raise HTTPException(413, "request_too_large")
+            body.extend(chunk)
+        payload = json.loads(body.decode("utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError
+        return payload
+    except (ValueError, RecursionError):
+        raise HTTPException(400, "invalid_json") from None
 
 
 def create_app() -> FastAPI:
@@ -149,6 +170,11 @@ def create_app() -> FastAPI:
                 principal = None
                 if bound_route.auth_required:
                     principal = _principal_from_header(authorization)
+                if bound_route.max_json_bytes is not None:
+                    body = await _bounded_json(request, bound_route.max_json_bytes)
+                    return await run_in_threadpool(
+                        bound_route.handler, principal=principal, payload=body, query=dict(request.query_params),
+                    )
                 body = {}
                 if request.method in {"POST", "PUT", "PATCH"}:
                     try:

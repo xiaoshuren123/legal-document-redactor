@@ -1,0 +1,215 @@
+"""Synthetic reviews via the authenticated platform, without model downloads."""
+
+import base64
+from hashlib import sha256
+from io import BytesIO
+import json
+import os
+
+from docx import Document
+from fastapi.testclient import TestClient
+import pytest
+
+from src.capabilities.redaction import documents
+from src.engines.types import DetectedSpan, DetectionReport
+from src.platform.gateway import create_app
+from src.platform.registry import reset_registry
+from src.platform.runtime import get_runtime, reset_runtime
+
+
+_ANALYZE = "/v1/redaction/documents/analyze"
+_EXPORT = "/v1/redaction/documents/export"
+_TOKEN = "doc-test-service-token"
+_AUTH = {"Authorization": "Bearer " + _TOKEN}
+_SECRET = "PrivateFixture"
+_TEXT = "📝 " + _SECRET + " signs"
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("LEGAL_PLATFORM_DATA", str(tmp_path))
+    monkeypatch.setenv("LEGAL_PLATFORM_TOKENS", f"redactor_svc:{_TOKEN}")
+    reset_runtime()
+    reset_registry()
+    with TestClient(create_app()) as client:
+        yield client
+    reset_runtime()
+    reset_registry()
+
+
+@pytest.fixture
+def request_body():
+    document = Document()
+    document.add_paragraph(_TEXT)
+    document.add_paragraph(_TEXT)
+    output = BytesIO()
+    document.save(output)
+    return {"engine": "non_llm", "format": "docx",
+            "data_base64": base64.b64encode(output.getvalue()).decode("ascii")}
+
+
+def _export_request(body, ranges):
+    digest = sha256(base64.b64decode(body["data_base64"])).hexdigest()
+    return {**body, "sha256": digest, "redactions": ranges}
+
+
+def _span():
+    return DetectedSpan(_SECRET, 2, 2 + len(_SECRET), "PERSON", ("ner",))
+
+
+def test_review_uses_one_shared_slot_and_only_applies_selected_occurrence(
+        client, request_body, monkeypatch, tmp_path, caplog, capsys):
+    runtime = get_runtime()
+    handle = object()
+    loads, calls = [], []
+
+    def load():
+        loads.append(1)
+        return handle, "test-ner"
+
+    def detect(text, *, engine, recognizer, require_models):
+        calls.append((text, engine, recognizer, require_models))
+        return DetectionReport(engine, (_span(),))
+
+    monkeypatch.setattr(runtime.models, "_load_ner", load)
+    monkeypatch.setattr(documents, "detect_entities", detect)
+    response = client.post(_ANALYZE, json=request_body, headers=_AUTH)
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    result = response.json()
+    assert set(result) == {"format", "engine", "sha256", "blocks", "spans"}
+    assert result["engine"] == "non_llm" and result["format"] == "docx"
+    assert result["sha256"] == _export_request(request_body, [])["sha256"]
+    assert len(result["blocks"]) == len(result["spans"]) == 2
+    for i, (block, span) in enumerate(zip(result["blocks"], result["spans"])):
+        assert set(block) == {"id", "label", "text"}
+        assert block["text"] == _TEXT and block["label"]
+        assert span == {"id": f"s{i}", "block_id": block["id"],
+                        "start": 2, "end": 2 + len(_SECRET), "category": "PERSON"}
+    mask = {key: result["spans"][1][key] for key in ("block_id", "start", "end")}
+    response = client.post(_EXPORT, json=_export_request(request_body, [mask]), headers=_AUTH)
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    result = response.json()
+    assert set(result) == {"format", "engine", "data_base64", "applied_count"}
+    assert (result["format"], result["engine"], result["applied_count"]) == ("docx", "non_llm", 1)
+    doc = Document(BytesIO(base64.b64decode(result["data_base64"])))
+    assert [p.text for p in doc.paragraphs] == [_TEXT, _TEXT.replace(_SECRET, "█" * len(_SECRET))]
+    assert loads == [1] and calls == [(_TEXT, "non_llm", handle, True)] * 2
+    assert [m["slot_id"] for m in runtime.models.snapshot()["loaded"]] == ["ner:legal-zh-en"]
+    records = runtime.audit.query(user_id="redactor_svc", capability="redaction")
+    assert [(r["event"], r["entity_count"]) for r in records] == [
+        ("document_export", 1), ("document_analyze", 2),
+    ]
+    assert all(r["engine_mode"] == "non_llm" and r["status"] == "ok" for r in records)
+    assert not list(tmp_path.rglob("*.docx"))
+    stdout, stderr = capsys.readouterr()
+    for marker in (_SECRET, _TOKEN, "data_base64", "redactions", "PERSON", mask["block_id"]):
+        assert marker not in caplog.text + stdout + stderr + json.dumps(records)
+        for path in (runtime.audit.db_path, runtime.audit.jsonl_path):
+            assert marker.encode() not in path.read_bytes()
+
+
+def test_export_empty_review_needs_no_model_or_server_session(client, request_body):
+    result = client.post(_EXPORT, json=_export_request(request_body, []), headers=_AUTH).json()
+    assert result["applied_count"] == 0
+    assert Document(BytesIO(base64.b64decode(result["data_base64"]))).paragraphs[0].text == _TEXT
+    assert not get_runtime().models.snapshot()["loaded"]
+
+
+@pytest.mark.parametrize("route", [_ANALYZE, _EXPORT])
+def test_auth_and_body_limits_before_decoding(route, client):
+    size = str(documents._MAX_REQUEST + 1)
+    assert client.post(route, content=_SECRET, headers={"Content-Length": size}).status_code == 401
+    req = {"Content-Type": "application/json", **_AUTH}
+    assert client.post(route, content=_SECRET, headers=req).status_code == 400
+    assert client.post(route, content=_SECRET, headers=_AUTH).status_code == 415
+    assert client.post(route, json={}, headers={**_AUTH, "Content-Length": size}).status_code == 413
+    # Streaming HTTP clients can omit Content-Length.
+    assert client.post(route, content=iter([b"a" * int(size)]), headers=req).status_code == 413
+    assert not get_runtime().models.snapshot()["loaded"]
+
+
+@pytest.mark.skipif(
+    os.environ.get("HF_HUB_OFFLINE") != "1" or not os.environ.get("LEGAL_REDACTOR_NER_MODEL"),
+    reason="requires the offline NER cache and GLiNER snapshot",
+)
+def test_offline_pdf_detection_and_review_with_real_ner(client):
+    import pymupdf
+
+    email = "syntheticcanary@example.invalid"
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((60, 80), f"Email: {email}")
+        body = {"format": "pdf", "engine": "non_llm",
+                "data_base64": base64.b64encode(pdf.tobytes()).decode("ascii")}
+    result = client.post(_ANALYZE, json=body, headers=_AUTH)
+    assert result.status_code == 200
+    review = result.json()
+    block, = review["blocks"]
+    start = block["text"].index(email)
+    mask = {"block_id": block["id"], "start": start, "end": start + len(email)}
+    assert any(mask.items() <= span.items() for span in review["spans"])
+    assert [m["slot_id"] for m in get_runtime().models.snapshot()["loaded"]] == ["ner:legal-zh-en"]
+    response = client.post(_EXPORT, json={**body, "redactions": [mask], "sha256": review["sha256"]},
+                           headers=_AUTH)
+    assert response.status_code == 200
+    with pymupdf.open(stream=base64.b64decode(response.json()["data_base64"]), filetype="pdf") as clean:
+        text = clean[0].get_text()
+        assert "Email:" in text and email not in text
+    assert email not in get_runtime().audit.jsonl_path.read_text()
+
+
+@pytest.mark.parametrize(("override", "status"), [
+    ({"engine": "hybrid"}, 400), ({"mode": "local_llm"}, 400), ({"user_id": _SECRET}, 400),
+    ({"format": "doc"}, 400), ({"data_base64": "!"}, 400),
+    ({"data_base64": base64.b64encode(_SECRET.encode()).decode()}, 422),
+])
+def test_fixed_error_and_no_implicit_mode_or_identity(client, request_body, override, status):
+    response = client.post(_ANALYZE, json={**request_body, **override}, headers=_AUTH)
+    assert response.status_code == status and _SECRET not in response.text
+    assert _SECRET not in get_runtime().audit.jsonl_path.read_text()
+    assert not get_runtime().models.snapshot()["loaded"]
+
+
+def test_only_export_explicit_and_valid_review(client, request_body):
+    request = _export_request(request_body, [])
+    valid = {"block_id": "docx-document-p0", "start": 1, "end": 3}
+    for body in (request_body, {**request, "sha256": "0" * 64},
+                 {**request, "redactions": [valid, valid]}):
+        assert client.post(_EXPORT, json=body, headers=_AUTH).status_code in (400, 422)
+    for bad in ({"start": True}, {"start": -1}, {"end": 1}, {"end": len(_TEXT) + 1},
+                {"replacement": _SECRET}, {"block_id": _SECRET}):
+        response = client.post(_EXPORT, json={**request, "redactions": [{**valid, **bad}]}, headers=_AUTH)
+        assert response.status_code == 422 and _SECRET not in response.text
+    assert _SECRET not in get_runtime().audit.jsonl_path.read_text()
+
+
+def test_backend_failure_never_falls_back_or_discloses_text(client, request_body, monkeypatch, caplog):
+    def fail():
+        raise RuntimeError(_SECRET)
+
+    runtime = get_runtime()
+    monkeypatch.setattr(runtime.models, "_load_ner", fail)
+    response = client.post(_ANALYZE, json=request_body, headers=_AUTH)
+    assert response.status_code == 503 and response.json() == {"detail": "detector_unavailable"}
+    assert _SECRET not in runtime.audit.jsonl_path.read_text() + caplog.text
+    assert runtime.audit.query()[0]["status"] == "error"
+
+
+@pytest.mark.parametrize("report", [
+    DetectionReport("local_llm", ()), DetectionReport("non_llm", (), raw_llm_mentions=1),
+    DetectionReport("non_llm", (DetectedSpan(_SECRET, 0, 1, "PERSON", ("rule",)),)),
+    DetectionReport("non_llm", (DetectedSpan(_SECRET, 2, 2 + len(_SECRET), "PERSON", ("local_llm",)),)),
+])
+def test_reject_untrustworthy_detection(client, request_body, monkeypatch, report):
+    monkeypatch.setattr(get_runtime().models, "_load_ner", lambda: (object(), "test-ner"))
+    monkeypatch.setattr(documents, "detect_entities", lambda *a, **kw: report)
+    response = client.post(_ANALYZE, json=request_body, headers=_AUTH)
+    assert response.status_code == 503 and response.json() == {"detail": "invalid_detection"}
+
+
+def test_fail_closed_when_audit_unavailable(client, request_body, monkeypatch):
+    def fail(*args, **kwargs):
+        raise OSError(_SECRET)
+
+    monkeypatch.setattr(get_runtime().audit, "emit", fail)
+    response = client.post(_EXPORT, json=_export_request(request_body, []), headers=_AUTH)
+    assert response.status_code == 503 and response.json() == {"detail": "audit_unavailable"}

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ...engines.detect import detect_entities
 from ...engines.redact import redact_file, redact_text, restore_file, restore_text
+from .documents import DOCUMENT_ROUTES
 from ...platform.runtime import get_runtime
 from ...platform.spec import (
     BaseCapability,
@@ -292,6 +293,7 @@ class RedactionCapability(BaseCapability):
                 HttpRoute("POST", "/v1/redaction/redact_text", _http_redact_text),
                 HttpRoute("POST", "/v1/redaction/restore_text", _http_restore_text),
                 HttpRoute("POST", "/v1/redaction/workspace", _http_workspace),
+                *DOCUMENT_ROUTES,
             ),
             cli_commands=(
                 CliCommand("detect", "Detect entities", tool_detect_entities),
