@@ -25,6 +25,7 @@ class HttpRoute:
     path: str
     handler: Handler
     auth_required: bool = True
+    max_json_bytes: int | None = None
 
 
 @dataclass(frozen=True)
