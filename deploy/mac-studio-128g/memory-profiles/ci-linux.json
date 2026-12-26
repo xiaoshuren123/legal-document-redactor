@@ -1,0 +1,31 @@
+{
+  "profile_id": "ci-linux",
+  "machine_gb": 16,
+  "gpu_wired_limit_gb": 12,
+  "safety_margin_gb": 1,
+  "platform_rss_budget_gb": 0.4,
+  "admit_ceiling_gb": 8.0,
+  "weights_gb": 0.2,
+  "all_capability_peak_gb": 2.0,
+  "notes": "Linux CI / verification VM. Fake model servers consume configurable memory; ceiling stays well below host RAM.",
+  "models": {
+    "llm:zh-core": {"memory_gb": 0.15, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "llm:en-translate": {"memory_gb": 0.15, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "ner:legal-zh-en": {"memory_gb": 0.05, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "ocr:default": {"memory_gb": 0.08, "resident": false, "on_demand": true, "idle_ttl_s": 2},
+    "asr:default": {"memory_gb": 0.12, "resident": false, "on_demand": true, "idle_ttl_s": 2},
+    "rag:embedding": {"memory_gb": 0.06, "resident": false, "on_demand": true, "idle_ttl_s": 2}
+  },
+  "capabilities": {
+    "redaction": {"memory_gb": 0.05, "models": ["llm:zh-core"], "concurrency": 2, "priority": "interactive"},
+    "translation": {"memory_gb": 0.05, "models": ["llm:en-translate"], "concurrency": 2, "priority": "interactive"},
+    "ocr": {"memory_gb": 0.04, "models": ["ocr:default"], "concurrency": 2, "priority": "interactive"},
+    "asr": {"memory_gb": 0.05, "models": ["asr:default"], "concurrency": 1, "priority": "interactive"},
+    "rag": {"memory_gb": 0.04, "models": ["rag:embedding"], "concurrency": 2, "priority": "interactive"},
+    "skill": {"memory_gb": 0.04, "models": ["llm:zh-core"], "concurrency": 2, "priority": "interactive"},
+    "workflow": {"memory_gb": 0.05, "models": ["ocr:default"], "concurrency": 2, "priority": "batch"},
+    "example_echo": {"memory_gb": 0.02, "models": [], "concurrency": 8, "priority": "interactive"},
+    "echo": {"memory_gb": 0.02, "models": [], "concurrency": 8, "priority": "interactive"},
+    "default": {"memory_gb": 0.03, "models": [], "concurrency": 4, "priority": "interactive"}
+  }
+}

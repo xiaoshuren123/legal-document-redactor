@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.legal.grafana</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/grafana-server</string>
+    <string>--homepath</string>
+    <string>/usr/local/share/grafana</string>
+    <string>--config</string>
+    <string>/opt/legal-platform/deploy/mac-studio-128g/grafana.ini</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/var/log/legal-platform/grafana.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/legal-platform/grafana.err.log</string>
+</dict>
+</plist>

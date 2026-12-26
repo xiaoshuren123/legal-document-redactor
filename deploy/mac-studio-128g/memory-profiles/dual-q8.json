@@ -1,0 +1,33 @@
+{
+  "profile_id": "dual-q8",
+  "machine_gb": 128,
+  "gpu_wired_limit_gb": 96,
+  "safety_margin_gb": 8,
+  "platform_rss_budget_gb": 4.0,
+  "admit_ceiling_gb": 88.0,
+  "weights_gb": 22.2,
+  "all_capability_peak_gb": 71.5,
+  "notes": "Default production. Qwen3.5-9B + Gemma 4 12B Q8_0 resident. Peak ~71.5 GB vs ~96 GB wired limit.",
+  "models": {
+    "llm:zh-core": {"memory_gb": 12.4, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "llm:en-translate": {"memory_gb": 14.8, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "ner:legal-zh-en": {"memory_gb": 4.0, "resident": true, "on_demand": false, "idle_ttl_s": 0},
+    "ocr:default": {"memory_gb": 2.0, "resident": false, "on_demand": true, "idle_ttl_s": 180},
+    "ocr:heavy": {"memory_gb": 6.0, "resident": false, "on_demand": true, "idle_ttl_s": 120},
+    "asr:default": {"memory_gb": 4.0, "resident": false, "on_demand": true, "idle_ttl_s": 180},
+    "rag:embedding": {"memory_gb": 2.5, "resident": false, "on_demand": true, "idle_ttl_s": 300},
+    "rag:reranker": {"memory_gb": 2.5, "resident": false, "on_demand": true, "idle_ttl_s": 180},
+    "rag:vectordb": {"memory_gb": 6.0, "resident": true, "on_demand": false, "idle_ttl_s": 0}
+  },
+  "capabilities": {
+    "redaction": {"memory_gb": 1.5, "models": ["llm:zh-core", "ner:legal-zh-en"], "concurrency": 3, "priority": "interactive"},
+    "translation": {"memory_gb": 1.5, "models": ["llm:en-translate"], "concurrency": 2, "priority": "interactive"},
+    "ocr": {"memory_gb": 1.0, "models": ["ocr:default"], "concurrency": 2, "priority": "interactive"},
+    "asr": {"memory_gb": 1.5, "models": ["asr:default"], "concurrency": 1, "priority": "interactive"},
+    "rag": {"memory_gb": 1.0, "models": ["rag:embedding", "rag:reranker"], "concurrency": 2, "priority": "interactive"},
+    "skill": {"memory_gb": 1.0, "models": ["llm:zh-core"], "concurrency": 2, "priority": "interactive"},
+    "workflow": {"memory_gb": 2.0, "models": ["ocr:default", "ner:legal-zh-en"], "concurrency": 2, "priority": "batch"},
+    "example_echo": {"memory_gb": 0.1, "models": [], "concurrency": 8, "priority": "interactive"},
+    "default": {"memory_gb": 0.5, "models": [], "concurrency": 2, "priority": "interactive"}
+  }
+}

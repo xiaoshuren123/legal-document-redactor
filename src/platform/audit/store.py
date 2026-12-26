@@ -18,18 +18,26 @@ _BLOCKED_KEYS = {
     "text", "quote", "source_text", "redacted_text", "password", "token", "mapping",
     "content", "raw", "document_text",
 }
+_IDENTIFIER_KEYS = {
+    "user_id", "job_id", "request_id", "doc_sha256", "capability", "capability_or_workflow",
+    "capability_id", "model", "status", "error_code", "event", "engine", "engine_mode",
+    "workspace_id", "priority", "doc_type",
+}
 
 
-def scrub_value(value):
+def scrub_value(value, *, key: str | None = None):
     if isinstance(value, dict):
-        return {key: scrub_value(item) for key, item in value.items() if key not in _BLOCKED_KEYS}
+        return {item_key: scrub_value(item, key=item_key) for item_key, item in value.items() if item_key not in _BLOCKED_KEYS}
     if isinstance(value, (list, tuple)):
-        return [scrub_value(item) for item in value]
+        return [scrub_value(item, key=key) for item in value]
+    if isinstance(value, float):
+        return round(value, 3)
     if isinstance(value, str):
         cleaned = _EMAIL.sub("[redacted-email]", value)
         cleaned = _PHONE.sub("[redacted-phone]", cleaned)
         cleaned = _ID.sub("[redacted-id]", cleaned)
-        cleaned = _LONG_TOKEN.sub("[redacted-token]", cleaned)
+        if key not in _IDENTIFIER_KEYS:
+            cleaned = _LONG_TOKEN.sub("[redacted-token]", cleaned)
         return cleaned
     return value
 
@@ -82,7 +90,7 @@ class AuditStore:
             "doc_size_bytes": cleaned.get("doc_size_bytes"),
             "entity_count_by_category": cleaned.get("entity_count_by_category") or {},
             "needs_review_count": cleaned.get("needs_review_count") or 0,
-            "latency_ms": cleaned.get("latency_ms"),
+            "latency_ms": None if cleaned.get("latency_ms") is None else round(float(cleaned.get("latency_ms")), 3),
             "status": cleaned.get("status") or "ok",
             "error_code": cleaned.get("error_code"),
             **cleaned,

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.legal.llama-swap</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/llama-swap</string>
+    <string>--config</string>
+    <string>/opt/legal-platform/deploy/mac-studio-128g/llama-swap.yaml</string>
+    <string>--listen</string>
+    <string>127.0.0.1:8080</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/opt/legal-platform</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/var/log/legal-platform/llama-swap.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/legal-platform/llama-swap.err.log</string>
+</dict>
+</plist>

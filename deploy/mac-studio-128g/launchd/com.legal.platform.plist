@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.legal.platform</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/legal-platform/.venv/bin/python</string>
+    <string>-m</string>
+    <string>src.cli</string>
+    <string>serve</string>
+    <string>--host</string>
+    <string>0.0.0.0</string>
+    <string>--port</string>
+    <string>8765</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/opt/legal-platform</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PYTHONPATH</key>
+    <string>/opt/legal-platform</string>
+    <key>LEGAL_PLATFORM_PROFILE</key>
+    <string>dual-q8</string>
+    <key>LEGAL_PLATFORM_MEMORY_PROFILE</key>
+    <string>dual-q8</string>
+    <key>LEGAL_PLATFORM_DATA</key>
+    <string>/var/legal-platform</string>
+    <key>LEGAL_PLATFORM_WORKERS</key>
+    <string>12</string>
+    <key>LEGAL_PLATFORM_MAX_QUEUE</key>
+    <string>240</string>
+    <key>LEGAL_REDACTOR_LLM_BACKEND</key>
+    <string>llama-server</string>
+    <key>LEGAL_LLM_ZH_BASE</key>
+    <string>http://127.0.0.1:8081</string>
+    <key>LEGAL_LLM_EN_BASE</key>
+    <string>http://127.0.0.1:8082</string>
+    <key>LEGAL_PLATFORM_LLAMA_SWAP_URL</key>
+    <string>http://127.0.0.1:8080</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/var/log/legal-platform/platform.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/legal-platform/platform.err.log</string>
+</dict>
+</plist>

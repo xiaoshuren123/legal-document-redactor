@@ -1,0 +1,16 @@
+# On-demand models. Resident zh-core / en-translate stay on dedicated llama-server ports.
+healthCheckTimeout: 120
+logLevel: info
+models:
+  asr-default:
+    cmd: llama-server -m /opt/legal-platform/models/asr-default.gguf --host 127.0.0.1 --port 8091 -ngl 99 --metrics
+    ttl: 180
+  ocr-heavy:
+    cmd: llama-server -m /opt/legal-platform/models/ocr-heavy.gguf --host 127.0.0.1 --port 8092 -ngl 99 --metrics
+    ttl: 120
+  rag-embedding:
+    cmd: llama-server -m /opt/legal-platform/models/rag-embedding.gguf --host 127.0.0.1 --port 8093 -ngl 99 --embeddings --metrics
+    ttl: 300
+  rag-reranker:
+    cmd: llama-server -m /opt/legal-platform/models/rag-reranker.gguf --host 127.0.0.1 --port 8094 -ngl 99 --metrics
+    ttl: 180

@@ -298,6 +298,11 @@ class RedactionCapability(BaseCapability):
                 CliCommand("redact-text", "Redact text", tool_redact_text),
             ),
             tags=("reference", "redaction", "zh", "en"),
+            memory_budget_gb=1.5,
+            concurrency=3,
+            priority="interactive",
+            model_slots=("llm:zh-core", "ner:legal-zh-en"),
+            audit_fields=("user_id", "capability_id", "status", "latency_ms", "model"),
         )
 
     def eval_gates(self, context: dict | None = None) -> EvalGateResult:
