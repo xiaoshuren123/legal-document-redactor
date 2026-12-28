@@ -277,3 +277,133 @@ def test_recovery_audit_failure_withholds_material_and_restored_data(client, req
     for path, payload in ((_REVERSIBLE, request), (_RESTORE, valid)):
         response = client.post(path, json=payload, headers=_AUTH)
         assert response.status_code == 503 and response.json() == {"detail": "audit_unavailable"}
+
+
+@pytest.fixture
+def resident(monkeypatch):
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from threading import Thread
+
+    class Completion(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            self.server.calls.append((self.path, payload))
+            result = self.server.answer
+            self.send_response(self.server.code)
+            if self.server.code == 307:
+                self.send_header("Location", self.server.url + "/not-allowed")
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(result).encode())
+
+    with HTTPServer(("127.0.0.1", 0), Completion) as server:
+        server.url = f"http://127.0.0.1:{server.server_port}"
+        server.calls = []
+        server.code = 200
+        server.answer = {
+            "model": "review-fixture",
+            "choices": [{"index": 0, "finish_reason": "stop", "message": {
+                "role": "assistant",
+                "content": json.dumps({"entities": [{"quote": _SECRET, "category": "PERSON"}]}),
+            }}],
+        }
+        for lang in ("ZH", "EN"):
+            monkeypatch.delenv("LEGAL_REVIEW_LLM_" + lang + "_URL", raising=False)
+            monkeypatch.delenv("LEGAL_REVIEW_LLM_" + lang + "_MODEL", raising=False)
+        monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:1")
+        monkeypatch.setenv("NO_PROXY", "")
+        worker = Thread(target=server.serve_forever, args=(0.05,), daemon=True)
+        worker.start()
+        try:
+            yield server
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+@pytest.mark.parametrize(("engine", "language"), [("local_llm", "en"), ("hybrid", "zh")])
+def test_resident_llm_review_reversible_round_trip(client, request_body, monkeypatch, resident, engine, language):
+    class NER:
+        def healthcheck(self):
+            pass
+
+        def recognize(self, text, lang):
+            return []
+
+    models = get_runtime().models
+    monkeypatch.setattr(models, "_load_ner", lambda: (NER(), "synthetic"))
+    prefix = f"LEGAL_REVIEW_LLM_{language.upper()}"
+    monkeypatch.setenv(prefix + "_URL", resident.url)
+    monkeypatch.setenv(prefix + "_MODEL", resident.answer["model"])
+    request = {**request_body, "engine": engine, "language": language}
+    response = client.post(_ANALYZE, headers=_AUTH, json=request)
+    assert response.status_code == 200
+    detection = response.json()
+    assert detection["engine"] == engine
+    assert len(detection["spans"]) == 2
+    assert [item["slot_id"] for item in models.snapshot()["loaded"]] == (
+        ["ner:legal-zh-en"] if engine == "hybrid" else [])
+    assert len(resident.calls) == 2
+    for path, payload in resident.calls:
+        assert path == "/v1/chat/completions" and payload["model"] == resident.answer["model"]
+        assert payload["response_format"]["type"] == "json_schema"
+        assert _SECRET in payload["messages"][1]["content"]
+    masks = [{k: s[k] for k in ("block_id", "start", "end")} for s in detection["spans"]]
+    assert all(_TEXT[s["start"]:s["end"]] == _SECRET for s in masks)
+    monkeypatch.delenv(prefix + "_URL")
+    output = client.post(_REVERSIBLE, headers=_AUTH, json=_export_request(request_body, masks)).json()
+    assert output.pop("applied_count") == 2
+    recovered = client.post(_RESTORE, headers=_AUTH, json=output).json()
+    assert all(p.text == _TEXT for p in Document(BytesIO(base64.b64decode(recovered["data_base64"]))).paragraphs)
+    assert len(resident.calls) == 2
+    runtime = get_runtime()
+    assert runtime.audit.query()[-1]["engine_mode"] == engine
+    for marker in (_SECRET, resident.url, resident.answer["model"], output["mapping_base64"]):
+        assert marker not in runtime.audit.jsonl_path.read_text()
+        assert marker.encode() not in runtime.audit.db_path.read_bytes()
+
+
+def test_llm_requires_opt_in_and_rejects_untrusted_routes(client, request_body, monkeypatch, resident):
+    request = {**request_body, "engine": "local_llm", "language": "en"}
+    assert client.post(_ANALYZE, json=request, headers=_AUTH).status_code == 400
+    monkeypatch.setenv("LEGAL_REVIEW_LLM_EN_MODEL", "review-fixture")
+    for url in ("http://example.invalid:8000", "http://127.0.0.1:8080@localhost:8080",
+                resident.url + "/anything", resident.url + "?token=x", "http://127.0.0.1:65536"):
+        monkeypatch.setenv("LEGAL_REVIEW_LLM_EN_URL", url)
+        assert client.post(_ANALYZE, json=request, headers=_AUTH).status_code == 400
+    monkeypatch.setenv("LEGAL_REVIEW_LLM_EN_URL", resident.url)
+    for language in ("zh", "auto", None):
+        assert client.post(_ANALYZE, json={**request, "language": language}, headers=_AUTH).status_code == 400
+    for path in (_REVERSIBLE, _EXPORT, _RESTORE):
+        assert client.post(path, json=request, headers=_AUTH).status_code == 400
+    assert resident.calls == []
+
+
+def test_llm_rejects_redirects_wrong_model_truncation_and_invalid_entities(
+        client, request_body, monkeypatch, resident, caplog):
+    monkeypatch.setenv("LEGAL_REVIEW_LLM_EN_MODEL", "review-fixture")
+    monkeypatch.setenv("LEGAL_REVIEW_LLM_EN_URL", resident.url)
+    request = {**request_body, "engine": "local_llm", "language": "en"}
+    valid = resident.answer
+    first = valid["choices"][0]
+    for reply in (
+        {**valid, "model": "another-model"},
+        {"choices": valid["choices"]},
+        {**valid, "choices": [{**first, "finish_reason": "length"}]},
+        {**valid, "choices": []},
+        *({**valid, "choices": [{**first, "message": {"role": "assistant", "content": bad}}]}
+          for bad in ("", '{"entities":[', '{"entities":[{}]}', '{"entities":[],"entities":[]}',
+                      '{"entities":[],"output_text":"rewritten"}')),
+        None,
+    ):
+        resident.answer = reply
+        resident.code = 200 if reply else 307
+        response = client.post(_ANALYZE, json=request, headers=_AUTH)
+        assert response.status_code == 503 and response.json() == {"detail": "detector_unavailable"}
+    assert len(resident.calls) == 10
+    assert all(r["engine_mode"] == "local_llm" and r["status"] == "error"
+               for r in get_runtime().audit.query())
+    assert _SECRET not in caplog.text + get_runtime().audit.jsonl_path.read_text()

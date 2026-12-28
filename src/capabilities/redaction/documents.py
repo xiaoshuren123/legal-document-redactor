@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+from contextlib import ExitStack
 from hashlib import sha256
 import re
 from time import perf_counter
@@ -14,6 +15,7 @@ from ...engines.reviewed_documents import DocumentError, export_document, read_d
 from ...engines.reversible_documents import MAX_MAPPING, export_reversible, restore_document
 from ...platform.runtime import get_runtime
 from ...platform.spec import HttpRoute
+from .review_llm import ReviewLLM
 
 _MAX_FILE = 12 * 1024 * 1024
 _MAX_BASE64 = 4 * ((_MAX_FILE + 2) // 3)
@@ -46,26 +48,39 @@ def _decode(encoded, limit=_MAX_FILE) -> bytes:
     return data
 
 
-def _detect(blocks: list[dict]) -> list[dict]:
+def _detect(blocks: list[dict], engine: str, llm: ReviewLLM | None) -> list[dict]:
     models = get_runtime().models
     spans = []
-    with models.acquire(_SLOT):
-        recognizer = models.request_slot(_SLOT, owner="redaction")
-        if recognizer is None:
-            raise _Rejected(503, "detector_unavailable")
+    allowed = {"rule", "repeat"}
+    options = {}
+    with ExitStack() as slots:
+        if llm is not None:
+            slots.enter_context(models.acquire(llm.slot))
+            options["adapter"] = llm
+            allowed.update(("local_llm", "llm:zh-core", "llm:en-translate"))
+        if engine != "local_llm":
+            slots.enter_context(models.acquire(_SLOT))
+            options["recognizer"] = models.request_slot(_SLOT, owner="redaction")
+            if options["recognizer"] is None:
+                raise _Rejected(503, "detector_unavailable")
+            allowed.add("ner")
+        if engine == "hybrid":
+            allowed.add("disagreement")
         for block in blocks:
             text = block["text"]
             if not text.strip():
                 continue
-            report = detect_entities(text, engine="non_llm", recognizer=recognizer, require_models=True)
-            if report.engine != "non_llm" or report.raw_llm_mentions != 0 or report.model_name:
+            report = detect_entities(text, engine=engine, require_models=True, **options)
+            if (report.engine != engine
+                    or (llm is None and (report.raw_llm_mentions != 0 or report.model_name))
+                    or (llm is not None and report.model_name != llm.name)):
                 raise _Rejected(503, "invalid_detection")
             previous = 0
             for hit in sorted(report.spans, key=lambda item: item.start):
                 if (not previous <= hit.start < hit.end <= len(text)
                         or text[hit.start:hit.end] != hit.text
                         or not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", hit.category)
-                        or any(tag not in ("ner", "rule", "repeat") for tag in hit.provenance)):
+                        or any(tag not in allowed for tag in hit.provenance)):
                     raise _Rejected(503, "invalid_detection")
                 if len(spans) >= _MAX_SPANS:
                     raise _Rejected(422, "too_many_spans")
@@ -77,12 +92,21 @@ def _detect(blocks: list[dict]) -> list[dict]:
 
 def _process(payload: dict, operation: str) -> tuple[dict, int]:
     keys = _INPUT
+    engine = payload.get("engine")
+    llm = None
+    if operation == "analyze" and engine in ("local_llm", "hybrid"):
+        keys = _INPUT | {"language"}
+        try:
+            llm = ReviewLLM(payload.get("language"))
+        except ValueError:
+            raise _Rejected(400, "invalid_document_request") from None
+    elif engine != "non_llm":
+        raise _Rejected(400, "invalid_document_request")
     if operation in ("export", "reversible"):
         keys = _INPUT | {"sha256", "redactions"}
     elif operation == "restore":
         keys = _INPUT | {"mapping_base64"}
-    if (payload.keys() != keys or payload["format"] not in ("docx", "pdf")
-            or payload["engine"] != "non_llm"):
+    if payload.keys() != keys or payload["format"] not in ("docx", "pdf"):
         raise _Rejected(400, "invalid_document_request")
     data = _decode(payload["data_base64"])
     fmt = payload["format"]
@@ -107,12 +131,12 @@ def _process(payload: dict, operation: str) -> tuple[dict, int]:
                 "data_base64": base64.b64encode(output).decode("ascii"), **extra}, len(ranges)
     blocks = read_document(data, fmt)
     try:
-        spans = _detect(blocks)
+        spans = _detect(blocks, engine, llm)
     except _Rejected:
         raise
     except Exception:
         raise _Rejected(503, "detector_unavailable") from None
-    return {"format": fmt, "engine": "non_llm", "sha256": digest,
+    return {"format": fmt, "engine": engine, "sha256": digest,
             "blocks": blocks, "spans": spans}, len(spans)
 
 
@@ -133,10 +157,13 @@ def _handle(*, principal, payload, query, operation: str) -> JSONResponse:
         response = JSONResponse({"detail": code}, status_code=422)
     except Exception:
         response = JSONResponse({"detail": "document_processing_failed"}, status_code=500)
+    engine = "non_llm"
+    if operation == "analyze" and payload.get("engine") in ("local_llm", "hybrid"):
+        engine = payload["engine"]
     try:
         get_runtime().audit.emit(
             f"document_{operation}", user_id=principal.user_id,
-            capability="redaction", engine="non_llm", entity_count=count,
+            capability="redaction", engine=engine, entity_count=count,
             latency_ms=round((perf_counter() - started) * 1000, 3),
             status="ok" if response.status_code == 200 else "error",
         )
