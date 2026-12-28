@@ -15,6 +15,7 @@ PDF 文件处理器
 """
 
 import os
+from contextlib import ExitStack
 
 import pdfplumber
 
@@ -42,15 +43,27 @@ def _find_cn_font() -> str:
     return ""
 
 
+def _pages_with_text(path, pages, stack):
+    """Some embedded CJK subsets have text that pdfminer cannot decode."""
+    native = None
+    for index, page in enumerate(pages):
+        text = page.extract_text() or ""
+        if not text.strip():
+            if native is None:
+                import pymupdf
+                native = stack.enter_context(pymupdf.open(path))
+            text = native[index].get_text()
+        yield page, text
+
+
 def read_text(path: str) -> str:
     """读取数字版 PDF 的全部文本（含表格）"""
     lines = []
-    with pdfplumber.open(path) as pdf:
-        for i, page in enumerate(pdf.pages, 1):
+    with pdfplumber.open(path) as pdf, ExitStack() as stack:
+        for i, (page, text) in enumerate(_pages_with_text(path, pdf.pages, stack), 1):
             lines.append(f"=== 第 {i} 页 ===")
 
             # 先提取普通文本
-            text = page.extract_text()
             if text:
                 lines.append(text)
 
@@ -72,12 +85,11 @@ def is_scanned(path: str) -> bool:
     判断标准：页数 > 0，但所有页面提取到的文本都不足 10 个字符。
     """
     try:
-        with pdfplumber.open(path) as pdf:
+        with pdfplumber.open(path) as pdf, ExitStack() as stack:
             if len(pdf.pages) == 0:
                 return False  # 空文件不算扫描件
             total_chars = 0
-            for page in pdf.pages[:3]:  # 只看前 3 页，够判断
-                text = page.extract_text() or ""
+            for _, text in _pages_with_text(path, pdf.pages[:3], stack):
                 total_chars += len(text.strip())
             return total_chars < 10
     except Exception:
