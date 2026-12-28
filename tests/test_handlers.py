@@ -117,6 +117,8 @@ def test_pdf(tmp_path):
     read_back = read_any(pdf_path)
     print(f"  读取内容预览:\n{read_back}")
 
+    assert "技术服务合同" in read_back and "张明远" in read_back
+
     # 检测是否扫描件（应该不是，因为我们刚生成的有文本）
     is_scan = check_pdf_scanned(str(pdf_path))
     assert not is_scan, "刚生成的 PDF 不应被判为扫描件"
