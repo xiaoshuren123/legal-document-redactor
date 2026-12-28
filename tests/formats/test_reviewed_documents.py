@@ -12,6 +12,7 @@ import pytest
 
 from src.engines import reviewed_documents as documents
 from src.engines.reviewed_documents import DocumentError, export_document, read_document
+from src.engines.reversible_documents import export_reversible, restore_document
 
 
 def _word(doc):
@@ -281,3 +282,101 @@ def test_pdf_embedded_cjk_font_and_compressed_objects_keep_unselected_duplicate(
     output = export_document(data, "pdf", [_mask(block, "王明远")])
     with fitz.open(stream=data) as source, fitz.open(stream=output) as result:
         assert result[0].search_for("王明远") == source[0].search_for("王明远")[1:]
+
+
+def test_reversible_word_preserves_mixed_runs_and_edited_surroundings():
+    doc = Document()
+    p = doc.add_paragraph()
+    p.add_run("📝 甲方：张").bold = True
+    p.add_run("三，张三签名。").italic = True
+    doc.add_table(1, 1).cell(0, 0).text = "Plan 470"
+    doc.sections[0].header.paragraphs[0].text = "HeaderCanary"
+    doc.core_properties.author = "MetaCanary"
+    source = _word(doc)
+    blocks = read_document(source, "docx")
+    masks = [_mask(blocks[0], "张三"), _mask(blocks[0], "张三", last=True),
+             _mask(blocks[1], "470"), _mask(blocks[2], "HeaderCanary")]
+    masked, mapping = export_reversible(source, "docx", masks[::-1])
+    assert b"MetaCanary" not in mapping and "甲方".encode() not in mapping
+    masked_text = [b["text"] for b in read_document(masked, "docx")]
+    assert all("〔R" in text for text in masked_text)
+    assert all(word not in "".join(masked_text) for word in ["张三", "HeaderCanary"])
+    assert masked_text[1].startswith("Plan ")
+    restored, count = restore_document(masked, "docx", mapping)
+    assert count == 4 and read_document(restored, "docx") == blocks
+    p = Document(BytesIO(restored)).paragraphs[0]
+    assert p.runs[0].bold and p.runs[0].text == "📝 甲方：张"
+    assert p.runs[1].italic and p.runs[1].text == "三，张三签名。"
+    edited = Document(BytesIO(masked))
+    edited.paragraphs[0].text = masked_text[0].replace("甲方", "受让人") + " 待核。"
+    restored, count = restore_document(_word(edited), "docx", mapping)
+    assert count == 4
+    assert read_document(restored, "docx")[0]["text"] == "📝 受让人：张三，张三签名。 待核。"
+
+
+def test_reversible_word_rejects_wrong_key_and_marker_ambiguities():
+    source = _paragraphs("ALPHA and BETA", "unchanged")
+    block = read_document(source, "docx")[0]
+    masks = [_mask(block, "ALPHA"), _mask(block, "BETA")]
+    masked, mapping = export_reversible(source, "docx", masks)
+    _, other = export_reversible(source, "docx", masks)
+    with pytest.raises(DocumentError):
+        restore_document(masked, "docx", other)
+    first, second = read_document(masked, "docx")[0]["text"].split(" and ")
+    assert first != second
+    for text, extra in [
+        (" and " + second, ""),  # missing
+        (" and " + first + second, ""),  # moved within the original paragraph
+        (second + " and " + first, ""),  # swapped
+        (first + " and " + second, second),  # duplicated
+        (first + " and ", second),  # moved across paragraphs
+        (first + " and " + second[:-1], ""),  # truncated
+        (first + " and " + second + "〔Runknown〕", ""),  # foreign
+    ]:
+        with pytest.raises(DocumentError):
+            restore_document(_paragraphs(text, "unchanged" + extra), "docx", mapping)
+    for bad in ([], [masks[0]] * 2, [dict(masks[0], start=True)]):
+        with pytest.raises(DocumentError):
+            export_reversible(source, "docx", bad)
+    for broken in (b"", b"{}", mapping[:-1], b"!" * ((13 << 20) + 1)):
+        with pytest.raises(DocumentError):
+            restore_document(masked, "docx", broken)
+    with pytest.raises(DocumentError):
+        export_reversible(masked, "docx", masks)
+
+
+def test_reversible_pdf_recovers_exact_original_only():
+    source = _pdf()
+    block = read_document(source, "pdf")[0]
+    masks = [_mask(block, "repeat", last=True)]
+    masked, mapping = export_reversible(source, "pdf", masks)
+    assert masked != source
+    assert restore_document(masked, "pdf", mapping) == (source, 1)
+    for data, key in ((masked + b" ", mapping), (masked, mapping[:-1]), (source, mapping)):
+        with pytest.raises(DocumentError):
+            restore_document(data, "pdf", key)
+    with pytest.raises(DocumentError):
+        export_reversible(source, "pdf", [])
+
+
+@pytest.mark.parametrize("engine", ["non_llm", "local_llm", "hybrid"])
+def test_reviewed_recovery_is_independent_of_detector(engine):
+    from src.engines.detect import detect_entities
+
+    class LocalAnswer:
+        name = "fixture"
+
+        def complete(self, *args, **kwargs):
+            return '{"entities":[{"quote":"Arden Moon","category":"PERSON"}]}'
+
+    source = _paragraphs("Arden Moon signed. Email: example@example.invalid")
+    block, = read_document(source, "docx")
+    report = detect_entities(block["text"], engine=engine, adapter=LocalAnswer(), require_models=False)
+    assert any(span.category == "EMAIL" for span in report.spans)
+    if engine != "non_llm":
+        assert any("local_llm" in s.provenance and s.text == "Arden Moon" for s in report.spans)
+    masks = [{"block_id": block["id"], "start": s.start, "end": s.end} for s in report.spans]
+    masked, mapping = export_reversible(source, "docx", masks)
+    restored, count = restore_document(masked, "docx", mapping)
+    assert count == len(masks)
+    assert read_document(restored, "docx") == [block]

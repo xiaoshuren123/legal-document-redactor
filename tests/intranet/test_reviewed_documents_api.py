@@ -19,6 +19,8 @@ from src.platform.runtime import get_runtime, reset_runtime
 
 _ANALYZE = "/v1/redaction/documents/analyze"
 _EXPORT = "/v1/redaction/documents/export"
+_REVERSIBLE = "/v1/redaction/documents/reversible"
+_RESTORE = "/v1/redaction/documents/restore"
 _TOKEN = "doc-test-service-token"
 _AUTH = {"Authorization": "Bearer " + _TOKEN}
 _SECRET = "PrivateFixture"
@@ -115,9 +117,9 @@ def test_export_empty_review_needs_no_model_or_server_session(client, request_bo
     assert not get_runtime().models.snapshot()["loaded"]
 
 
-@pytest.mark.parametrize("route", [_ANALYZE, _EXPORT])
+@pytest.mark.parametrize("route", [_ANALYZE, _EXPORT, _REVERSIBLE, _RESTORE])
 def test_auth_and_body_limits_before_decoding(route, client):
-    size = str(documents._MAX_REQUEST + 1)
+    size = str((documents._MAX_RESTORE if route == _RESTORE else documents._MAX_REQUEST) + 1)
     assert client.post(route, content=_SECRET, headers={"Content-Length": size}).status_code == 401
     req = {"Content-Type": "application/json", **_AUTH}
     assert client.post(route, content=_SECRET, headers=req).status_code == 400
@@ -154,6 +156,13 @@ def test_offline_pdf_detection_and_review_with_real_ner(client):
     with pymupdf.open(stream=base64.b64decode(response.json()["data_base64"]), filetype="pdf") as clean:
         text = clean[0].get_text()
         assert "Email:" in text and email not in text
+    output = client.post(_REVERSIBLE, headers=_AUTH,
+                         json={**body, "redactions": [mask], "sha256": review["sha256"]})
+    assert output.status_code == 200
+    recovered = client.post(_RESTORE, headers=_AUTH,
+                            json={k: v for k, v in output.json().items() if k != "applied_count"})
+    assert recovered.status_code == 200
+    assert recovered.json() == {**body, "applied_count": 1}
     assert email not in get_runtime().audit.jsonl_path.read_text()
 
 
@@ -213,3 +222,58 @@ def test_fail_closed_when_audit_unavailable(client, request_body, monkeypatch):
     monkeypatch.setattr(get_runtime().audit, "emit", fail)
     response = client.post(_EXPORT, json=_export_request(request_body, []), headers=_AUTH)
     assert response.status_code == 503 and response.json() == {"detail": "audit_unavailable"}
+
+
+def test_reversible_word_http_audit_and_failures(client, request_body, caplog, capsys, tmp_path):
+    hit = _span()
+    masks = [{"block_id": f"docx-document-p{i}", "start": hit.start, "end": hit.end} for i in (0, 1)]
+    request = _export_request(request_body, masks)
+    export = client.post(_REVERSIBLE, headers=_AUTH, json=request)
+    assert export.status_code == 200 and export.headers["cache-control"] == "no-store"
+    view = export.json()
+    assert view.pop("applied_count") == 2 and set(view) == set(request_body) | {"mapping_base64"}
+    doc = Document(BytesIO(base64.b64decode(view["data_base64"])))
+    assert all("〔R" in p.text and _SECRET not in p.text for p in doc.paragraphs)
+    restore = client.post(_RESTORE, headers=_AUTH, json=view)
+    assert restore.status_code == 200 and restore.headers["cache-control"] == "no-store"
+    result = restore.json()
+    assert result["applied_count"] == 2 and "mapping_base64" not in result
+    doc = Document(BytesIO(base64.b64decode(result["data_base64"])))
+    assert [p.text for p in doc.paragraphs] == [_TEXT, _TEXT]
+    for path, body, code in (
+        (_REVERSIBLE, {**request, "sha256": "0" * 64}, 422),
+        (_REVERSIBLE, {**request, "redactions": []}, 422),
+        (_RESTORE, {**view, "mapping_base64": "!!"}, 400),
+        (_RESTORE, {**view, "mapping_base64": request["data_base64"]}, 422),
+        (_RESTORE, {**view, "password": _SECRET}, 400),
+        (_RESTORE, {**view, "engine": "hybrid"}, 400),
+    ):
+        failure = client.post(path, json=body, headers=_AUTH)
+        assert failure.status_code == code and set(failure.json()) == {"detail"}
+        assert _SECRET not in failure.text
+    runtime = get_runtime()
+    assert not runtime.models.snapshot()["loaded"]
+    records = runtime.audit.query(user_id="redactor_svc", capability="redaction")
+    assert [(r["event"], r["entity_count"]) for r in records if r["status"] == "ok"] == [
+        ("document_restore", 2), ("document_reversible", 2)]
+    assert len([r for r in records if r["status"] == "error"]) == 6
+    stdout, stderr = capsys.readouterr()
+    for marker in (_SECRET, _TOKEN, "mapping_base64", view["mapping_base64"], "data_base64", masks[0]["block_id"]):
+        assert marker not in caplog.text + stdout + stderr + json.dumps(records)
+        for path in (runtime.audit.db_path, runtime.audit.jsonl_path):
+            assert marker.encode() not in path.read_bytes()
+    assert not list(tmp_path.rglob("*.docx"))
+
+
+def test_recovery_audit_failure_withholds_material_and_restored_data(client, request_body, monkeypatch):
+    request = _export_request(request_body, [{"block_id": "docx-document-p0", "start": 2, "end": 5}])
+    valid = client.post(_REVERSIBLE, json=request, headers=_AUTH).json()
+    valid.pop("applied_count")
+
+    def fail(*args, **kwargs):
+        raise OSError(_SECRET)
+
+    monkeypatch.setattr(get_runtime().audit, "emit", fail)
+    for path, payload in ((_REVERSIBLE, request), (_RESTORE, valid)):
+        response = client.post(path, json=payload, headers=_AUTH)
+        assert response.status_code == 503 and response.json() == {"detail": "audit_unavailable"}

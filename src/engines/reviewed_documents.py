@@ -246,7 +246,7 @@ def _save_word(parts, rels):
     return target.getvalue()
 
 
-def _docx(data, masks):
+def _word_blocks(data):
     from docx.text.paragraph import Paragraph
 
     parts, rels = _word_package(data)
@@ -265,6 +265,11 @@ def _docx(data, masks):
             title = labels[kind] + ("表格" if element.getparent().tag == _W + "tc" else "")
             blocks.add(key, f"{title} · 第 {index + 1} 段", text)
             paragraphs[key] = paragraph
+    return parts, rels, blocks, paragraphs
+
+
+def _docx(data, masks):
+    parts, rels, blocks, paragraphs = _word_blocks(data)
     edits = blocks.selections(masks or [])
     if masks is None:
         return blocks.items
