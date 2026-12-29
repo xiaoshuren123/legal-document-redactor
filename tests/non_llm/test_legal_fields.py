@@ -123,3 +123,24 @@ def test_city_and_region_without_postcode(street):
     result = redact_text(text, engine="non_llm", require_models=False)
     assert [v["original"] for v in result.mapping["groups"]] == ["Astra Plum", street]
     assert "File within 3 days." in result.redacted_text
+
+
+@pytest.mark.parametrize("label, address, next_field", [
+    ("寄送地址：", "星雾市北川区翎月路8号", "｜电话："),
+    ("Mailing address: ", "742 Bronze Road, Lake Grove", " / Email: "),
+    ("Address: ", "2 Iris Place, Blue Valley", "\nPhone: "),
+    ("Address: ", "14 Crescent Street", ", Contact: "),
+])
+def test_address_stops_at_the_next_form_label(label, address, next_field):
+    result = redact_text(label + address + next_field, engine="non_llm", require_models=False)
+    assert [v["original"] for v in result.mapping["groups"]] == [address]
+
+
+def test_missing_values_are_not_people_or_addresses():
+    text = "姓名：未填写　电话：待补\nWitness name: pending\nAddress: unavailable\n姓名：罗寒星"
+    guessed = []
+    for value, category in (("Witness name", "PERSON"), ("Address", "ADDRESS"), ("unavailable", "ADDRESS")):
+        start = text.index(value)
+        guessed.append(RecognitionCandidate(value, start, start + len(value), category, "model", ("model:stub",), .9))
+    report = detect_entities(text, engine="non_llm", recognizer=StubRecognizer(tuple(guessed)))
+    assert [s.text for s in report.spans] == ["罗寒星"]

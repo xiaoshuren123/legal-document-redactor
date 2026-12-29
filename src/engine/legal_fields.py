@@ -55,7 +55,7 @@ _ZH_PERSON = re.compile(
     r"申请人|委托人|权利人|受让人|法定代表人|原告|被告|证人|审查员|检测员|检测人员|工程师|"
     r"注册人|填报人|填表人|承办人|收款人|签收人|代理师|审核员|检验员|律师|专员|授权代表|持卡人|开户名|付款人|签署人|申请者|咨询人|联络人|代理律师|承办律师|专利代理师|项目经理|签名|报告人|技术联系人|被申请人|确认人|核准人|受托人|审核人员|检验人员)"
     r"[ \t]*(?:[为是:：][ \t]*)?(?P<value>[\u4e00-\u9fff]{2,4}?)"
-    r"(?=$|[\s，,、。;；：:（）()【】/]|于|在|已|将|提交|签署|确认|的|诉被告|负责|收到|签发)"
+    r"(?=$|[\s，,、。;；：:（）()【】/|｜]|于|在|已|将|提交|签署|确认|的|诉被告|负责|收到|签发)"
 )
 _ZH_ADDRESS = re.compile(
     r"(?:地址|送达地点|收件地点|住所地?|住址|户籍地|送至|邮寄至|寄往|寄至|送达至|居住于|所在地|位于|发至|迁至|交付至)"
@@ -63,7 +63,7 @@ _ZH_ADDRESS = re.compile(
     r"(?:路|街|道|巷|弄|里|村|园|区|镇|座|楼)[A-Za-z0-9\u4e00-\u9fff-]{1,30}?"
     r"(?:号|室|层|幢|单元|楼|座|栋|房)"
     r"(?:(?:[，,][ \t]*|[ \t]+)(?:邮(?:政编|编)码?[:：]?[ \t]*)?"
-    r"(?:\d{5,6}(?:-\d{4})?|[A-Z]\d[A-Z][ \t]?\d[A-Z]\d|[A-Z]{1,2}\d[A-Z0-9]?[ \t]+\d[A-Z]{2}))?)(?=$|[\s。;；，,、)）])"
+    r"(?:\d{5,6}(?:-\d{4})?|[A-Z]\d[A-Z][ \t]?\d[A-Z]\d|[A-Z]{1,2}\d[A-Z0-9]?[ \t]+\d[A-Z]{2}))?)(?=$|[\s。;；，,、)）|｜/])"
 )
 _UNIT = r"(?:Suite|Room|Unit|Apt\.?|Floor|Building)[ \t]+[A-Za-z0-9-]{1,10}"
 _EN_ADDRESS = re.compile(
@@ -74,7 +74,8 @@ _EN_ADDRESS = re.compile(
     rf"(?:,[ \t]+{_CAP}(?:[ \t]+{_CAP}){{0,3}}?"
     r"(?:,?[ \t]+(?:[A-Z]{2}[ \t]+(?:\d{5}(?:-\d{4})?|[A-Z]\d[A-Z][ \t]?\d[A-Z]\d)"
     r"|[A-Z]{1,2}\d[A-Z0-9]?[ \t]+\d[A-Z]{2})(?!\w)"
-    r"|,[ \t]+[A-Z]{2}(?=[ \t]*(?:$|[\r\n.;,|])))"
+    r"|,[ \t]+[A-Z]{2}(?=[ \t]*(?:$|[\r\n.;,|｜/]))"
+    r"|(?=[ \t]*(?:$|[\r\n.;|｜/])))"
     r"(?:,[ \t]+(?:United States(?: of America)?|United Kingdom|Canada|USA|UK|US)\b)?)?)"
 )
 
@@ -130,10 +131,26 @@ def field_candidates(text: str, language: str) -> Iterable[RecognitionCandidate]
             yield RecognitionCandidate(value, start, end, category, "rule", ("rule:legal-field",), 0.97, language=language)
 
 
+_EMPTY_FIELD = re.compile(
+    rf"(?i:(?:\b(?:{_ROLES}|phone|email|address|company|telephone)(?:[ \t]+name)?"
+    r"|姓名|联系人|电话|手机|邮箱|地址|公司|企业名称|公司名称|发明人|申请人|代理人)"
+    r"[ \t]*[:：][ \t]*(?:暂缺|待补|未填写|未提供|待确认|暂无|pending|unconfirmed|unavailable|not provided))"
+    r"(?=[ \t]*(?:$|[\u3000\r\n。;；，,|｜]))"
+)
+
+
 def add_fields(text: str, language: str, candidates: list[RecognitionCandidate]) -> None:
     """Retain evidence from a recognizer that already found the entire field."""
+    # Both a label and the absence marker can be guessed as entities by NER.
+    # Never suppress a populated value or a user-specified dictionary entry.
+    empty = [m.span() for m in _EMPTY_FIELD.finditer(text)]
+    if empty:
+        candidates[:] = [c for c in candidates if c.origin == "dictionary"
+                         or not any(a <= c.start and c.end <= b for a, b in empty)]
     exact = {(c.start, c.end, c.category): c for c in candidates}
     for item in field_candidates(text, language):
+        if any(a <= item.start and item.end <= b for a, b in empty):
+            continue
         previous = exact.get((item.start, item.end, item.category))
         if previous:
             item = RecognitionCandidate(
