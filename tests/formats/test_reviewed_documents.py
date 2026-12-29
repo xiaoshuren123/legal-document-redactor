@@ -1,5 +1,6 @@
 """Synthetic round trips, reviewed occurrences and rejection boundaries."""
 from io import BytesIO
+import json
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from docx import Document
@@ -309,9 +310,13 @@ def test_reversible_word_preserves_mixed_runs_and_edited_surroundings():
     assert p.runs[1].italic and p.runs[1].text == "三，张三签名。"
     edited = Document(BytesIO(masked))
     edited.paragraphs[0].text = masked_text[0].replace("甲方", "受让人") + " 待核。"
+    # A role relabel is ambiguous, even with the original marker order.
+    with pytest.raises(DocumentError, match="invalid_recovery"):
+        restore_document(_word(edited), "docx", mapping)
+    edited.paragraphs[0].text = "已核对 " + masked_text[0] + " 待核。"
     restored, count = restore_document(_word(edited), "docx", mapping)
     assert count == 4
-    assert read_document(restored, "docx")[0]["text"] == "📝 受让人：张三，张三签名。 待核。"
+    assert read_document(restored, "docx")[0]["text"] == "已核对 📝 甲方：张三，张三签名。 待核。"
 
 
 def test_reversible_word_rejects_wrong_key_and_marker_ambiguities():
@@ -380,3 +385,42 @@ def test_reviewed_recovery_is_independent_of_detector(engine):
     restored, count = restore_document(masked, "docx", mapping)
     assert count == len(masks)
     assert read_document(restored, "docx") == [block]
+
+
+def test_recovery_anchors_prevent_rebinding_even_with_same_marker_order():
+    source = _paragraphs("Buyer: ALPHA / Seller: BETA")
+    block, = read_document(source, "docx")
+    masked, mapping = export_reversible(source, "docx", [_mask(block, k) for k in ("ALPHA", "BETA")])
+    assert b"Buyer" not in mapping and b"Seller" not in mapping
+    text = read_document(masked, "docx")[0]["text"]
+    first, second = text.removeprefix("Buyer: ").split(" / Seller: ")
+    for edited in (
+        f"New agent: {first} / Buyer:  / Seller: {second}",
+        f"Agent: {first} / Seller: {second}",
+        f"Buyer: Agent {first} / Seller: {second}",
+        f"Buyer:  / Agent: {first} / Seller: {second}",
+        f"Buyer: {first} / Guarantor: {second}",
+        f"Buyer: {first} / Seller:  / Agent: {second}",
+    ):
+        with pytest.raises(DocumentError, match="invalid_recovery"):
+            restore_document(_paragraphs(edited), "docx", mapping)
+    for edit in ("Revised buyer: ", "Buyer: Reviewed. "):
+        restored, _ = restore_document(_paragraphs(text.replace("Buyer: ", edit)), "docx", mapping)
+        assert read_document(restored, "docx")[0]["text"] == edit + "ALPHA / Seller: BETA"
+
+
+def test_legacy_key_requires_unchanged_marked_paragraph_but_allows_other_edits():
+    source = _paragraphs("Buyer: ALPHA", "Note")
+    block = read_document(source, "docx")[0]
+    masked, mapping = export_reversible(source, "docx", [_mask(block, "ALPHA")])
+    legacy = json.loads(mapping)
+    del legacy["groups"][block["id"]]["anchors"]
+    with pytest.raises(DocumentError):
+        restore_document(masked, "docx", json.dumps(legacy).encode())
+    legacy["schema"] = "docx-1"
+    key = json.dumps(legacy).encode()
+    text = read_document(masked, "docx")[0]["text"]
+    output, _ = restore_document(_paragraphs(text, "Note updated"), "docx", key)
+    assert [b["text"] for b in read_document(output, "docx")] == ["Buyer: ALPHA", "Note updated"]
+    with pytest.raises(DocumentError, match="invalid_recovery"):
+        restore_document(_paragraphs(text.replace("Buyer", "Agent"), "Note"), "docx", key)

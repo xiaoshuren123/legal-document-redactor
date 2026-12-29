@@ -34,6 +34,10 @@ _PRIORITY = {
 
 
 def _priority(candidate: RecognitionCandidate) -> int:
+    # Complete labelled fields outrank fragments, but never outrank phone,
+    # email, identity or payment identifiers.
+    if "rule:legal-field" in candidate.sources:
+        return {"ADDRESS": 87, "COMPANY": 86, "PERSON": 85}[candidate.category]
     base = _PRIORITY.get(candidate.category, 10)
     if candidate.origin == "rule":
         base += 3

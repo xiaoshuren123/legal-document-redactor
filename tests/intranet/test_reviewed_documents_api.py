@@ -407,3 +407,24 @@ def test_llm_rejects_redirects_wrong_model_truncation_and_invalid_entities(
     assert all(r["engine_mode"] == "local_llm" and r["status"] == "error"
                for r in get_runtime().audit.query())
     assert _SECRET not in caplog.text + get_runtime().audit.jsonl_path.read_text()
+
+
+def test_ambiguous_text_recovery_refused_without_logging_values(client, caplog, capsys):
+    alias = "邮箱1〔E01〕"
+    body = {"redacted_text": alias + alias, "mapping": {"schema": "text-mapping-v1",
+            "groups": [{"alias": alias, "original": _SECRET}]}}
+    response = client.post("/v1/redaction/restore_text", headers=_AUTH, json=body)
+    assert response.status_code == 422 and response.json() == {"detail": "invalid_text_recovery"}
+    assert response.headers["cache-control"] == "no-store"
+    audit = get_runtime().audit
+    row, = audit.query(user_id="redactor_svc", capability="redaction")
+    assert row["status"] == "error" and row["event"] == "restore_text"
+    response = client.post("/v1/redaction/restore_text", headers=_AUTH,
+                           json={**body, "redacted_text": alias})
+    assert response.status_code == 200 and response.json() == {"restored_text": _SECRET}
+    assert response.headers["cache-control"] == "no-store"
+    stdout, stderr = capsys.readouterr()
+    for value in (_TOKEN, _SECRET, alias):
+        assert value not in caplog.text + stdout + stderr
+        for path in (audit.db_path, audit.jsonl_path):
+            assert value.encode() not in path.read_bytes()

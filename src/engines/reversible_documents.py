@@ -129,9 +129,10 @@ def _mask_word(data, masks):
             entries.append([ordinal, text[start:end], lengths, start])
             edits.append((start, end, marker, widths))
         _rewrite(paragraph, edits)
-        groups[key] = {"entries": entries, "context": _context(paragraph.text)}
+        groups[key] = {"entries": entries, "context": _context(paragraph.text),
+                       "anchors": _anchors(paragraph.text, nonce)}
     return _verified(parts, rels, paragraphs), json.dumps(
-        {"schema": "docx-1", "nonce": nonce, "groups": groups}, ensure_ascii=False,
+        {"schema": "docx-2", "nonce": nonce, "groups": groups}, ensure_ascii=False,
     ).encode("utf-8")
 
 
@@ -139,9 +140,53 @@ def _context(text):
     return sha256(_MARK.sub("", text).encode("utf-8")).hexdigest()
 
 
+def _gaps(text):
+    cursor = 0
+    for marker in _MARK.finditer(text):
+        yield text[cursor:marker.start()]
+        cursor = marker.end()
+    yield text[cursor:]
+
+
+def _anchor(nonce, text):
+    # Bind the field without copying its unselected text into the mapping.
+    return [len(text), sha256((nonce + text).encode("utf-8")).hexdigest()]
+
+
+def _anchors(text, nonce):
+    gaps = list(_gaps(text))
+    gaps[0] = gaps[0].casefold()
+    return [_anchor(nonce, gap) for gap in gaps]
+
+
+def _validate_edits(text, anchors, nonce):
+    """Allow additions around a stable field frame, not a rewritten binding."""
+    gaps = list(_gaps(text))
+    _require(len(gaps) == len(anchors), "invalid_recovery")
+    # Exact inner gaps bind separators, labels and roles to both adjacent markers.
+    for gap, anchor in zip(gaps[1:-1], anchors[1:-1]):
+        _require(_anchor(nonce, gap) == anchor, "invalid_recovery")
+    # Keep the original trailing text. Appending a note is safe.
+    _require(_anchor(nonce, gaps[-1][:anchors[-1][0]]) == anchors[-1], "invalid_recovery")
+    # The first field may have an introductory modifier, or a short plain
+    # annotation after its label. Never permit the addition of a new field.
+    prefix = gaps[0].casefold()
+    size = anchors[0][0]
+    if not size:
+        _require(not prefix, "invalid_recovery")
+        return
+    if _anchor(nonce, prefix[-size:]) == anchors[0]:
+        addition = prefix[:-size]
+    else:
+        _require(_anchor(nonce, prefix[:size]) == anchors[0], "invalid_recovery")
+        addition = prefix[size:]
+        _require(addition.rstrip().endswith((".", "。")), "invalid_recovery")
+    _require(len(addition) <= 128 and not re.search(r"[:：=＝;/；|｜、\n\r\t]", addition), "invalid_recovery")
+
+
 def _restore_word(data, mapping):
     parts, rels, _, paragraphs = _word_blocks(data)
-    _require(mapping["schema"] == "docx-1" and re.fullmatch("[a-f0-9]{16}", mapping["nonce"]))
+    _require(mapping["schema"] in ("docx-1", "docx-2") and re.fullmatch("[a-f0-9]{16}", mapping["nonce"]))
     groups = mapping["groups"]
     _require(type(groups) is dict and groups and groups.keys() <= paragraphs.keys())
     seen = set()
@@ -155,9 +200,13 @@ def _restore_word(data, mapping):
         matches = list(_MARK.finditer(text))
         entries = group["entries"]
         _require(0 < len(entries) == len(matches) == text.count("〔R"))
-        # If the non-marker text hasn't changed, catch moves even within one
-        # paragraph. With edits, the paragraph and order must still match.
         unchanged = _context(text) == group["context"]
+        if mapping["schema"] == "docx-2":
+            _validate_edits(text, group["anchors"], mapping["nonce"])
+        else:
+            # Legacy keys have no field anchors, so only unchanged marked
+            # paragraphs can be verified. Other paragraphs may still be edited.
+            _require(unchanged, "invalid_recovery")
         shift, edits = 0, []
         for match, (ordinal, original, lengths, start) in zip(matches, entries):
             _require(match.group(1) == mapping["nonce"] and int(match.group(2)) == ordinal

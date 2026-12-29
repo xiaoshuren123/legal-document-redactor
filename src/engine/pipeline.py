@@ -21,6 +21,7 @@ from .coreference import alias_lookup, extract_alias_clusters
 from .dictionaries import DictionaryStore
 from .english_rules import recognize_english_fields
 from .english_triggers import recognize_english_triggers
+from .legal_fields import add_fields, sharing_fields
 from .fusion import drop_whitelisted, merge_candidates
 from .presets import RedactionPreset, get_preset
 from .recognizer import NeuralRecognizer, get_default_recognizer
@@ -168,6 +169,7 @@ class NonLlmPipeline:
             else:
                 rebuilt.append(original)
         tagged = rebuilt
+        add_fields(text, language, tagged)
         if language in {"en", "zh-en"}:
             from .english_tab_rules import expand_english_person_mentions
 
@@ -235,6 +237,8 @@ class NonLlmPipeline:
         if preset and preset.categories is not None:
             allowed = set(preset.categories)
             merged = tuple(item for item in merged if item.category in allowed)
+        if preset and preset.id == "court_sharing":
+            merged = sharing_fields(text, merged)
         if preset and not preset.include_money:
             merged = tuple(item for item in merged if item.category != "MONEY")
         return merged
@@ -249,6 +253,8 @@ _ROLE_WORDS = (
 def _clean_candidate(text: str, candidate: RecognitionCandidate) -> RecognitionCandidate | None:
     start, end = candidate.start, candidate.end
     value = text[start:end]
+    if candidate.category == "PHONE" and re.fullmatch(r"\(\d{3}\)[ .-]?\d{3}[ .-]?\d{4}", value):
+        return candidate
     while value and value[0] in " \t\"'“”‘’（(":
         start += 1
         value = text[start:end]

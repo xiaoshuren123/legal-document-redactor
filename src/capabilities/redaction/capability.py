@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from fastapi.responses import JSONResponse
+
 from ...engines.detect import detect_entities
 from ...engines.redact import redact_file, redact_text, restore_file, restore_text
 from .documents import DOCUMENT_ROUTES
@@ -129,8 +131,13 @@ def tool_restore_text(redacted_text: str, mapping: dict, password: str | None = 
     runtime = get_runtime()
     user_id = _user_id(_principal)
     runtime.isolation.workspace_root(user_id, workspace_id)
-    restored = restore_text(redacted_text, mapping, password=password)
-    runtime.audit.emit("restore_text", user_id=user_id, workspace_id=workspace_id, capability="redaction")
+    try:
+        restored = restore_text(redacted_text, mapping, password=password)
+    except ValueError:
+        runtime.audit.emit("restore_text", user_id=user_id, capability="redaction",
+                           status="error", error_code="invalid_text_recovery")
+        raise ValueError("invalid_text_recovery") from None
+    runtime.audit.emit("restore_text", user_id=user_id, capability="redaction")
     return {"restored_text": restored}
 
 
@@ -227,7 +234,12 @@ def _http_redact_text(*, principal, payload, query):
 
 
 def _http_restore_text(*, principal, payload, query):
-    return tool_restore_text(_principal=principal, **payload)
+    try:
+        result = tool_restore_text(_principal=principal, **payload)
+        return JSONResponse(result, headers={"Cache-Control": "no-store"})
+    except (TypeError, ValueError):
+        return JSONResponse({"detail": "invalid_text_recovery"}, status_code=422,
+                            headers={"Cache-Control": "no-store"})
 
 
 def _http_workspace(*, principal, payload, query):
