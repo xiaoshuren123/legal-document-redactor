@@ -30,12 +30,14 @@ def apply_guardrails(
     alias_proposals: list[tuple[str, str, str]] | None = None,
     allow_public_override: bool = False,
     require_verbatim: bool = True,
+    fields: set[tuple[int, int, str]] | None = None,
 ) -> GuardrailReport:
     from ..engines.types import DetectedSpan
 
     accepted: list[DetectedSpan] = []
     rejected: list[dict] = []
     h1 = h3 = h4 = h5 = 0
+    fields = fields or set()
     occupied: list[tuple[int, int]] = []
 
     # Prefer tighter rule/NER spans so a wider LLM quote cannot occupy the range first.
@@ -53,6 +55,7 @@ def apply_guardrails(
     spans = sorted(
         spans,
         key=lambda item: (
+            0 if (item.start, item.end, item.category) in fields else 1,
             0 if any(tag in getattr(item, "provenance", ()) for tag in ("rule", "ner", "repeat")) else 1,
             0 if getattr(item, "category", "") == "PERSON" and not str(getattr(item, "text", "")).isascii() else 1,
             (item.end - item.start) if getattr(item, "category", "") == "PERSON" and not str(getattr(item, "text", "")).isascii() else -(item.end - item.start),
@@ -75,7 +78,14 @@ def apply_guardrails(
                 h1 += 1
                 continue
 
-        normalized = normalize_span_boundaries(source, start, end)
+        field = (start, end, span.category) in fields
+        # Opening area-code parentheses and legal abbreviation dots are
+        # intrinsic to these recognized values, not surrounding punctuation.
+        if field or ((span.category == "PHONE" and re.fullmatch(r"\(\d{3}\)[ .-]?\d{3}[ .-]?\d{4}", text))
+                or (span.category == "COMPANY" and re.search(r"\b(?:Ltd|Corp|Inc|L\.L\.C|S\.A|L\.P)\.$", text))):
+            normalized = (start, end, text)
+        else:
+            normalized = normalize_span_boundaries(source, start, end)
         if normalized is None:
             rejected.append({"text": span.text, "reason": "empty_after_normalize", "gate": "H3"})
             h3 += 1
@@ -89,7 +99,11 @@ def apply_guardrails(
             h3 += 1
             continue
 
-        if is_protected_span(text, allow_public_override=allow_public_override):
+        # Court can be the street type in a numbered postal address. The
+        # exception requires a matched street, not just a model classification.
+        street = (field and category == "ADDRESS" and re.search(r"(?:^|, )\d", text)
+                  and re.search(r"\bCourt(?:,|$)", text))
+        if not street and is_protected_span(text, allow_public_override=allow_public_override):
             rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
             h3 += 1
             continue
@@ -97,25 +111,25 @@ def apply_guardrails(
             rejected.append({"text": text, "reason": "too_short", "gate": "H3"})
             h3 += 1
             continue
-        if category == "PERSON" and len(text) == 3 and not text.isascii():
+        if not field and category == "PERSON" and len(text) == 3 and not text.isascii():
             if source.count(text[:2]) > source.count(text):
                 end = start + 2
                 text = text[:2]
             elif source.count(text[1:]) > source.count(text):
                 start = start + 1
                 text = text[1:]
-        if category == "PERSON" and len(text) in {3, 4} and not text.isascii() and source.count(text) == 1:
+        if not field and category == "PERSON" and len(text) in {3, 4} and not text.isascii() and source.count(text) == 1:
             for width in (3, 2):
                 if len(text) > width and source.count(text[:width]) >= 2:
                     end = start + width
                     text = text[:width]
                     break
-        if category == "PERSON" and len(text) > 4 and not text.isascii():
+        if category == "PERSON" and len(text) > 4 and re.search(r"[\u4e00-\u9fff]", text):
             rejected.append({"text": text, "reason": "H3_person_too_long", "gate": "H3"})
             h3 += 1
             continue
         if category != "ADDRESS" and (
-            len(text) > 40
+            len(text) > (120 if field and category == "COMPANY" else 40)
             or any(mark in text for mark in "。；;\n《》")
             or ("，" in text and len(text) > 12)
             or text.startswith(("本院", "审判员", "根据"))
@@ -137,7 +151,11 @@ def apply_guardrails(
             rejected.append({"text": text, "reason": "H3_protected", "gate": "H3"})
             h3 += 1
             continue
-        if len(text) > 8 and any(token in text for token in ("被害人", "被告人", "原告", "被告", "等人", "，")):
+        # Only the bounded postal rule can attach a comma-delimited postcode.
+        if len(text) > 8 and (
+            any(token in text for token in ("被害人", "被告人", "原告", "被告", "等人"))
+            or ("，" in text and not (field and category == "ADDRESS"))
+        ):
             rejected.append({"text": text, "reason": "H3_sentence_span", "gate": "H3"})
             h3 += 1
             continue
@@ -202,7 +220,9 @@ def apply_guardrails(
             for extra_start, extra_end in expand_verbatim_occurrences(source, text):
                 if any(extra_start < other_end and extra_end > other_start for other_start, other_end in occupied):
                     continue
-                if is_protected_span(text, allow_public_override=allow_public_override):
+                # Repeats may not claim an occurrence inside a longer
+                # independent field (e.g. a surname inside a company).
+                if any(extra_start < b and a < extra_end for a, b, _ in fields):
                     continue
                 accepted.append(
                     DetectedSpan(

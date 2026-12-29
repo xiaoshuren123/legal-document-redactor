@@ -163,7 +163,7 @@ def _link_split_addresses(text: str, spans: list[DetectedSpan]) -> list[Detected
     return updated
 
 
-def _expand_repeated_mentions(text: str, spans: list[DetectedSpan]) -> list[DetectedSpan]:
+def _expand_repeated_mentions(text: str, spans: list[DetectedSpan], fields=()) -> list[DetectedSpan]:
     """Tag every later exact occurrence of an already accepted party mention."""
     occupied = {(span.start, span.end) for span in spans}
     extra: list[DetectedSpan] = []
@@ -214,7 +214,7 @@ def _expand_repeated_mentions(text: str, spans: list[DetectedSpan]) -> list[Dete
     # Prefer the exact shorter mention when a longer span only adds a trailing character.
     trimmed = []
     for span in combined:
-        if any(
+        if (span.start, span.end, span.category) not in fields and any(
             other.start == span.start
             and other.end < span.end
             and span.text.startswith(other.text)
@@ -228,7 +228,7 @@ def _expand_repeated_mentions(text: str, spans: list[DetectedSpan]) -> list[Dete
     known_long = {item.text for item in trimmed if item.category == "PERSON" and len(item.text) == 3}
     extended = []
     for span in trimmed:
-        if span.category == "PERSON" and len(span.text) == 2:
+        if span.category == "PERSON" and len(span.text) == 2 and (span.start, span.end, span.category) not in fields:
             longer = text[span.start:span.start + 3]
             if longer in known_long:
                 extended.append(DetectedSpan(longer, span.start, span.start + 3, "PERSON", span.provenance, span.confidence, span.canonical, span.canonical))
@@ -441,8 +441,12 @@ def detect_entities(
     )
     if engine == "local_llm":
         pipeline = NonLlmPipeline(recognizer=None, dictionaries=store, require_model=False)
+    # Keep private match boundaries out of the public provenance vocabulary.
+    fields = set()
     non_llm_spans: list[DetectedSpan] = []
     for candidate in pipeline.recognize(text, language=language, preset_id=preset_id):
+        if "rule:legal-field" in candidate.sources:
+            fields.add((candidate.start, candidate.end, candidate.category))
         non_llm_spans.append(_from_candidate(candidate))
     spans.extend(non_llm_spans)
 
@@ -463,7 +467,7 @@ def detect_entities(
     spans = _apply_aliases(text, spans)
     spans = _link_defined_party_forms(text, spans)
     spans = _link_split_addresses(text, spans)
-    spans = _expand_repeated_mentions(text, spans)
+    spans = _expand_repeated_mentions(text, spans, fields)
     if use_llm:
         spans = _expand_llm_context(text, spans)
     spans = _merge_provenance(spans)
@@ -471,12 +475,12 @@ def detect_entities(
         from .hybrid import lock_format_categories
 
         spans = lock_format_categories(spans)
-    guarded = apply_guardrails(text, spans)
+    guarded = apply_guardrails(text, spans, fields=fields)
     # Re-expand repeated party mentions after guardrails so a rejected long span
     # cannot suppress the exact name inside it.
-    expanded = _expand_repeated_mentions(text, list(guarded.accepted))
+    expanded = _expand_repeated_mentions(text, list(guarded.accepted), fields)
     if {(span.start, span.end, span.text) for span in expanded} != {(span.start, span.end, span.text) for span in guarded.accepted}:
-        guarded = apply_guardrails(text, expanded)
+        guarded = apply_guardrails(text, expanded, fields=fields)
     names = sorted({
         span.text for span in guarded.accepted
         if span.category == "PERSON" and 2 <= len(span.text) <= 4 and any("\u4e00" <= ch <= "\u9fff" for ch in span.text)
@@ -485,7 +489,7 @@ def detect_entities(
     occupied_person = set()
     for span in guarded.accepted:
         hit = None
-        if span.category != "PERSON":
+        if span.category != "PERSON" and (span.start, span.end, span.category) not in fields:
             for name in names:
                 index = span.text.find(name)
                 if index >= 0 and text.count(name) >= 2:
@@ -497,7 +501,7 @@ def detect_entities(
             repaired.append(DetectedSpan(hit[2], hit[0], hit[1], "PERSON", span.provenance, span.confidence, hit[2], hit[2]))
             occupied_person.add(hit[0])
     if len(repaired) != len(guarded.accepted) or any(a.text != b.text for a, b in zip(repaired, guarded.accepted)):
-        guarded = apply_guardrails(text, repaired)
+        guarded = apply_guardrails(text, repaired, fields=fields)
     linked = _link_split_addresses(text, list(guarded.accepted))
     from .telemetry import drift_snapshot, mark_uncertain_spans
 

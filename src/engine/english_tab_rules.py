@@ -88,6 +88,7 @@ def expand_english_person_mentions(text: str, entities: list[RecognizedEntity]) 
     extra: list[RecognizedEntity] = []
     seen = {(item.start, item.end) for item in entities}
     surnames: dict[str, str] = {}
+    full_names: set[str] = set()
     for item in entities:
         if item.category != "PERSON":
             continue
@@ -102,9 +103,16 @@ def expand_english_person_mentions(text: str, entities: list[RecognizedEntity]) 
                 seen.add((start, item.end))
         parts = [part for part in re.split(r"\s+", value) if part and part.lower() not in {"mr", "mrs", "ms", "miss", "dr"}]
         if len(parts) >= 2:
+            if len(value) <= 40 and all(part[0].isupper() for part in parts):
+                full_names.add(value)
             surname = parts[-1].strip(".,")
             if len(surname) >= 4 and surname[0].isupper() and surname.isalpha():
                 surnames.setdefault(surname, value)
+    for name in sorted(full_names):
+        for match in re.finditer(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+            if match.span() not in seen:
+                extra.append(RecognizedEntity(name, match.start(), match.end(), "PERSON"))
+                seen.add(match.span())
     # Only expand a surname when it maps to exactly one full name in this document.
     counts: dict[str, int] = {}
     for surname in surnames:
